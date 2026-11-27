@@ -1,28 +1,6 @@
 ---
-name: odoo-20
-description: >-
-  Odoo 20 development knowledge base with 19 specialized guides covering
-  Unified Security & ACL (ir.access, security/ir.access.csv, permissions vs
-  restrictions, 'access' operator), OWL 3 Components (useProps, proxy, signals,
-  plugins replacing services, this. template syntax, t-call-slot, t-out),
-  Models & ORM (models.CachedModel, compute_sql, init_storage, Domain AST,
-  _rec_names_search tuple, transaction cache invalidation), Actions
-  (ir.actions.*, cron _commit_progress, server actions), Controllers (HTTP
-  routing, type='jsonrpc', object-based GeoIP), Data files (type='bytes'
-  replacing base64, parametric t-call, dynamic dates in domains), API
-  Decorators (@api.depends, @api.constrains, @api.ondelete, @api.model_create_multi,
-  @api.private, @api.readonly, @api.ormcache from odoo.api), SQL Constraints
-  and Indexes (models.Constraint, models.Index, models.UniqueIndex), Module
-  development (manifest, wizards, reports), Field types (Char, Monetary,
-  relational, Json, Properties), Mixins (mail.thread, mail.activity.mixin,
-  mail.alias.mixin, utm.mixin), Migration scripts (upgrade_code, v19 to v20
-  conversions), Performance optimization (search_fetch, _read_group, N+1
-  prevention), QWeb Reports (parametric t-call, t-out, barcodes), Testing
-  (TransactionCase, HttpCase, @odoo/hoot JS test framework), Transactions
-  (savepoints, transaction.clear), Translations (i18n, PO files, translatable
-  fields), XML Views (list tag, direct-expression attrs, kanban card templates,
-  search view date filters without range attrs). Use when writing, reviewing,
-  or debugging any Odoo 20 Python, JS, XML or CSV code.
+name: odoo-20.0
+description: "Odoo 20 development reference (use when ODOO_VERSION=20.0 or the target is Odoo 20). Covers unified ACL (ir.access, no ir.rule), OWL 3, CachedModel/compute_sql/Domain AST, models.Constraint/Index, <list> views with direct-expression attrs, migration v19 to v20, performance. Use BEFORE writing, reviewing or debugging any Odoo 20 Python/XML/JS/CSV code. Dùng khi viết module odoo, tạo model, thêm field, sửa view, phân quyền, viết test, lỗi odoo 20."
 globs: "**/*.{py,xml,csv,js,ts,css,scss}"
 ---
 

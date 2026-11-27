@@ -25,7 +25,7 @@ description: Anti-fabrication + planner-first gate. The planner classifies every
 
 ## 3. Planner is the gatekeeper — always invoke planner first
 
-**Before any subagent does work, the `planner` must run.**
+**Before any subagent does work, the `planner` must run (call it with the `invoke_subagent` tool).** See also `rules/odoo-bootstrap.md`.
 
 The planner:
 1. Reads `.agents/skills/odoo-routing/SKILL.md` for the full pipeline execution rules.

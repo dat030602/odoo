@@ -1,13 +1,6 @@
 ---
-name: odoo-17
-description: >
-  Odoo 17 development reference for Python models and ORM (search, domain, read_group, compute fields),
-  XML/CSV data and views, OWL/JS client code, QWeb reports, security (ACL, record rules, groups),
-  cron and server actions, migrations and module upgrades, tests, i18n, and performance.
-  Use this skill whenever work involves Odoo 17 or custom addons—even if the user only pastes a traceback,
-  mentions addons/ or __manifest__.py, describes form/tree/kanban/XML errors, HTTP controllers, or
-  business rules on models—including building features, fixing bugs, refactoring, or reviewing addon code.
-  Includes CSS/SCSS asset authoring and review for Odoo addons.
+name: odoo-17.0
+description: "Odoo 17 development reference for Python models and ORM (search, domain, read_group, compute fields), XML/CSV data and views, OWL/JS client code, QWeb reports, security (ACL, record rules, groups), cron and server actions, migrations and module upgrades, tests, i18n, and performance. Use this skill whenever work involves Odoo 17 or custom addons—even if the user only pastes a traceback, mentions addons/ or __manifest__.py, describes form/tree/kanban/XML errors, HTTP controllers, or business rules on models—including building features, fixing bugs, refactoring, or reviewing addon code. Includes CSS/SCSS asset authoring and review for Odoo addons. Dùng khi viết module odoo, tạo model, thêm field, sửa view, phân quyền, viết test, lỗi odoo 17."
 globs: "**/*.{py,xml,csv,js,ts,css,scss}"
 ---
 

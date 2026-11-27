@@ -1,6 +1,16 @@
 ---
 name: odoo-code-review
 description: Review Odoo code for correctness, security, performance, and version-specific standards (Odoo 16, 17, 18, 19, or 20). Use when reviewing Odoo modules, diffs, or pull requests; produce a scored report with weighted criteria.
+tools:
+  - view_file
+  - grep_search
+  - find_by_name
+  - run_command
+subagent: true
+mainAgent: false
+model: inherit
+skills:
+  - skills/odoo-19.0
 ---
 
 # Odoo Code Review

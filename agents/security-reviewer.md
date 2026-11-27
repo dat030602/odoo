@@ -6,6 +6,8 @@ tools:
   - grep_search
   - find_by_name
   - run_command
+subagent: true
+mainAgent: false
 model: pro
 ---
 

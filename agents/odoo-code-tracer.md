@@ -1,9 +1,17 @@
 ---
 name: odoo-code-tracer
 description: Trace Odoo code execution flow from entry point to end. Use proactively when planning tasks, reviewing code, or understanding how features work end-to-end. Follows all function calls, method overrides, inheritance chains, and callbacks without missing any execution path.
+tools:
+  - view_file
+  - grep_search
+  - find_by_name
+  - run_command
+subagent: true
+mainAgent: false
 model: inherit
-readonly: true
-is_background: false
+skills:
+  - skills/odoo-19.0
+  - skills/odoo-workflow
 ---
 
 # Odoo Code Tracer Agent
