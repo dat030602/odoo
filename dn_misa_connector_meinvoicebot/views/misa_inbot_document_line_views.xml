@@ -9,11 +9,11 @@
                 <field name="line_number"/>
                 <field name="item_name"/>
                 <field name="quantity"/>
-                <field name="unit_name"/>
-                <field name="unit_price"/>
-                <field name="vat_rate"/>
-                <field name="vat_amount"/>
-                <field name="discount_amount"/>
+                <field name="unit_name" optional="show"/>
+                <field name="unit_price" optional="show"/>
+                <field name="vat_rate" optional="show"/>
+                <field name="vat_amount" optional="show"/>
+                <field name="discount_amount" optional="hide"/>
                 <field name="amount"/>
             </list>
         </field>
@@ -31,20 +31,20 @@
                             <field name="line_number"/>
                             <field name="item_id"/>
                             <field name="item_name"/>
-                            <field name="unit_name"/>
+                            <field name="unit_name" optional="show"/>
                             <field name="kind"/>
                         </group>
-                        <group string="Pricing &amp; Tax">
+                        <group string="Price and Tax">
                             <field name="quantity"/>
-                            <field name="unit_price"/>
+                            <field name="unit_price" optional="show"/>
                             <field name="amount_without_vat"/>
-                            <field name="vat_rate"/>
-                            <field name="vat_amount"/>
-                            <field name="discount_amount"/>
+                            <field name="vat_rate" optional="show"/>
+                            <field name="vat_amount" optional="show"/>
+                            <field name="discount_amount" optional="hide"/>
                             <field name="amount"/>
                         </group>
                     </group>
-                    <group string="Decree 70 (Vehicle &amp; Logistics)">
+                    <group string="Decree 70 Transport">
                         <group>
                             <field name="specific_product_type"/>
                             <field name="vehicle_frame_number"/>

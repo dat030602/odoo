@@ -57,6 +57,7 @@ class PosOrder(models.Model):
         doc_vals = {
             'pos_order_id': self.id,
             'company_id': company.id,
+            'template_id': template.id if template else False,
             'currency_id': self.currency_id.id,
             'exchange_rate': 1.0,
             'inv_series': inv_series,

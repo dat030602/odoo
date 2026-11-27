@@ -18,7 +18,7 @@ class MisaInbotZipDownloader(models.Model):
     _order = 'create_date desc, id desc'
 
     name = fields.Char(string='Task Name', default=lambda self: _('ZIP Download Task'))
-    download_key = fields.Char(string='Download Key', copy=False, index=True)
+    download_key = fields.Char(string='Download Key', copy=False, index=True, readonly=True)
     company_id = fields.Many2one(
         'res.company',
         string='Company',
@@ -36,11 +36,11 @@ class MisaInbotZipDownloader(models.Model):
 
     is_inbot = fields.Boolean(string='Is Inbound', default=True)
     invoice_ids = fields.Text(
-        string='Invoice IDs (JSON array)',
+        string='Invoice IDs',
         help='JSON list of INBOT invoice IDs included in this download request'
     )
-    invoice_count = fields.Integer(string='Invoice Count', default=0)
-    scheduled_time = fields.Datetime(string='Scheduled Execution Time', index=True)
+    invoice_count = fields.Integer(string='Invoice Count', default=0, readonly=True)
+    scheduled_time = fields.Datetime(string='Scheduled Execution Time', index=True, readonly=True)
     state = fields.Selection([
         ('draft', 'Draft'),
         ('scheduled', 'Scheduled'),
@@ -81,7 +81,12 @@ class MisaInbotZipDownloader(models.Model):
             'IsInbot': self.is_inbot,
         }
 
-        res = self.company_id._execute_inbot_api(endpoint, method='POST', json_data=body)
+        org = self.env['misa.organization'].search([('company_id', '=', self.company_id.id), ('org_id', '=', self.org_id)], limit=1)
+        if not org:
+            org = self.env['misa.organization'].search([('company_id', '=', self.company_id.id)], limit=1)
+        if not org:
+            raise UserError(_("MISA Organization not found for company %s") % self.company_id.name)
+        res = org._execute_inbot_api(endpoint, method='POST', json_data=body)
         if not res.get('is_success'):
             self.write({
                 'state': 'failed',
@@ -125,7 +130,10 @@ class MisaInbotZipDownloader(models.Model):
         endpoint = f"meinvoicebot/v1/{subscriber_id}/{org_id}/download/{self.download_key}/download"
 
         self.state = 'downloading'
-        res = self.company_id._execute_inbot_api(endpoint, method='GET')
+        org = self.env['misa.organization'].search([('company_id', '=', self.company_id.id), ('org_id', '=', self.org_id)], limit=1)
+        if not org:
+            org = self.env['misa.organization'].search([('company_id', '=', self.company_id.id)], limit=1)
+        res = org._execute_inbot_api(endpoint, method='GET')
         if not res.get('is_success'):
             self.write({
                 'state': 'failed',

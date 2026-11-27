@@ -19,9 +19,9 @@ class MisaInbotRelatedLine(models.Model):
     rel_invoice_no = fields.Char(string='Related Invoice No')
     rel_invoice_date = fields.Date(string='Related Invoice Date')
     related_type = fields.Selection([
-        ('1', 'Thay thế (Replacement)'),
-        ('2', 'Điều chỉnh (Adjustment)'),
-        ('3', 'Khác (Other)'),
+        ('1', 'Replacement'),
+        ('2', 'Adjustment'),
+        ('3', 'Other'),
     ], string='Related Type', default='1')
 
     original_inbot_id = fields.Many2one(

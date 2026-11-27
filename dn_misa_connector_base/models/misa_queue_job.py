@@ -15,14 +15,14 @@ class MisaQueueJob(models.Model):
     _description = 'MISA Sequential Queue Job'
     _order = 'create_date asc, id asc'
 
-    name = fields.Char(string='Job Reference', required=True, default=lambda self: _('New'))
+    name = fields.Char(string='Job Reference', help='Queue job reference code', required=True, default=lambda self: _('New'))
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
-    inv_series = fields.Char(string='Invoice Series', index=True, help='Invoice Series used for row-level concurrency locking')
+    inv_series = fields.Char(string='Invoice Series', index=True)
 
     service_type = fields.Selection([
-        ('meinvoice', 'meInvoice (Publishing)'),
-        ('inbot', 'INBOT (Input/Output)')
-    ], string='Service', required=True, default='meinvoice', index=True)
+        ('meinvoice', 'meInvoice'),
+        ('inbot', 'INBOT')
+    ], string='Service', help='Corresponding MISA service', required=True, default='meinvoice', index=True)
 
     action_type = fields.Selection([
         ('publish_invoice', 'Publish Invoice'),
@@ -31,12 +31,12 @@ class MisaQueueJob(models.Model):
         ('update_accounting', 'Update Accounting State'),
         ('update_payment', 'Update Payment State'),
         ('download_zip', 'Download Zip Files'),
-        ('custom', 'Custom Action')
-    ], string='Action Type', required=True, default='publish_invoice')
+        ('custom', 'Custom Action'),
+    ], string='Action Type', help='Sequential operation type', required=True, default='publish_invoice')
 
     model_name = fields.Char(string='Related Model')
     res_id = fields.Integer(string='Related Record ID')
-    payload = fields.Text(string='Payload Data (JSON)')
+    payload = fields.Text(string='Payload Data', help='JSON')
 
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -45,10 +45,10 @@ class MisaQueueJob(models.Model):
         ('done', 'Done'),
         ('failed', 'Failed'),
         ('retry', 'Waiting Retry')
-    ], string='Status', default='queued', required=True, index=True)
+    ], string='Status', help='Queue job execution status', default='queued', required=True, index=True)
 
-    retry_count = fields.Integer(string='Retry Count', default=0)
-    max_retries = fields.Integer(string='Max Retries', default=3)
+    retry_count = fields.Integer(string='Retry Count', help='Number of retry attempts', default=0)
+    max_retries = fields.Integer(string='Max Retries', help='Maximum number of retry attempts', default=3)
     next_retry_time = fields.Datetime(string='Next Retry Time')
     error_message = fields.Text(string='Last Error Message')
 

@@ -10,20 +10,20 @@ from odoo.exceptions import UserError, ValidationError
 _logger = logging.getLogger(__name__)
 
 REASON_CODE_SELECTION = [
-    ('1', '1 - Điều chỉnh giá trị quyết toán dự án đầu tư khi có sự thay đổi về đơn giá, khối lượng; điều chỉnh giá bán theo quy định của pháp luật chuyên ngành'),
-    ('2', '2 - Điều chỉnh giá trị, khối lượng trên cơ sở kết luận của cơ quan nhà nước có thẩm quyền'),
-    ('3', '3 - Điều chỉnh giá bán buôn điện giữa EVN với các Tổng công ty Điện lực'),
-    ('4', '4 - Điều chỉnh do chiết khấu thương mại'),
-    ('5', '5 - Điều chỉnh do trả lại hàng hóa không phải là tài sản thuộc diện phải đăng ký quyền sở hữu/sử dụng'),
-    ('6', '6 - Thay thế do trả lại hàng hóa là tài sản thuộc diện phải đăng ký quyền sử dụng, quyền sở hữu'),
-    ('7', '7 - Điều chỉnh do hoàn phí, giảm phí, giảm hoa hồng môi giới bảo hiểm'),
-    ('8', '8 - Điều chỉnh do hủy hoặc chấm dứt giao dịch và hủy một phần việc cung cấp dịch vụ thu tiền trước'),
-    ('9', '9 - Điều chỉnh do hoàn phí của tổ chức tín dụng, dịch vụ thanh toán không dùng tiền mặt'),
-    ('10', '10 - Điều chỉnh đối với dịch vụ viễn thông sử dụng thẻ trả trước'),
-    ('11', '11 - Điều chỉnh do có sự thay đổi về giá trị bán khí thiên nhiên thực tế khi quy đổi VND'),
-    ('12', '12 - Điều chỉnh đối với hóa đơn đổi, hoàn chứng từ vận chuyển hàng không'),
-    ('13', '13 - Điều chỉnh hoặc thay thế cho hóa đơn đã lập sai'),
-    ('14', '14 - Thay thế hóa đơn điện tử đã lập sai khởi tạo từ máy tính tiền (MTT)'),
+    ('1', 'Settlement value adjustment'),
+    ('2', 'Inspection conclusion adjustment'),
+    ('3', 'Wholesale electricity price adjustment'),
+    ('4', 'Commercial discount adjustment'),
+    ('5', 'Goods return adjustment'),
+    ('6', 'Replacement for registered asset return'),
+    ('7', 'Insurance fee reduction adjustment'),
+    ('8', 'Transaction cancellation adjustment'),
+    ('9', 'Credit fee refund adjustment'),
+    ('10', 'Telecom prepaid card adjustment'),
+    ('11', 'Natural gas price adjustment'),
+    ('12', 'Air transport document adjustment'),
+    ('13', 'Error adjustment or replacement'),
+    ('14', 'POS invoice replacement'),
 ]
 
 
@@ -35,13 +35,12 @@ class MisaEinvoiceDocument(models.Model):
 
     # Identification & State
     name = fields.Char(string='Reference', required=True, copy=False, default=lambda self: _('New'), index=True)
-    ref_id = fields.Char(string='Ref ID (GUID)', required=True, copy=False, index=True, default=lambda self: str(uuid.uuid4()),
-                         help='Unique GUID reference sent to MISA for deduplication')
+    ref_id = fields.Char(string='Ref ID', required=True, copy=False, index=True, default=lambda self: str(uuid.uuid4()))
     state = fields.Selection([
         ('draft', 'Draft'),
-        ('created', 'XML Created (Unsigned)'),
+        ('created', 'XML Created'),
         ('signed', 'Signed'),
-        ('published', 'Published / Effective'),
+        ('published', 'Published'),
         ('adjusted', 'Adjusted'),
         ('replaced', 'Replaced'),
         ('cancelled', 'Cancelled'),
@@ -49,67 +48,76 @@ class MisaEinvoiceDocument(models.Model):
 
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company, tracking=True)
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id, required=True)
-    exchange_rate = fields.Float(string='Exchange Rate', default=1.0, digits=(12, 4))
+    is_foreign_currency = fields.Boolean(string='Is Foreign Currency', compute='_compute_is_foreign_currency', store=True)
+    exchange_rate = fields.Float(string='Exchange Rate', default=1.0, digits=(12, 4), compute='_compute_exchange_rate', store=True, readonly=False)
 
     # Thin Links to Odoo Core Models
-    move_id = fields.Many2one('account.move', string='Accounting Move / Invoice', ondelete='set null', index=True, copy=False)
-    pos_order_id = fields.Many2one('pos.order', string='Point of Sale Order', ondelete='set null', index=True, copy=False)
-    picking_id = fields.Many2one('stock.picking', string='Stock Picking (Delivery)', ondelete='set null', index=True, copy=False)
-    origin_einvoice_id = fields.Many2one('misa.einvoice.document', string='Original e-Invoice', ondelete='set null', copy=False,
-                                         help='Original MISA document being adjusted or replaced')
+    move_id = fields.Many2one('account.move', string='Accounting Move', ondelete='set null', index=True, copy=False)
+    pos_order_id = fields.Many2one('pos.order', string='POS Order', ondelete='set null', index=True, copy=False)
+    picking_id = fields.Many2one('stock.picking', string='Stock Picking', ondelete='set null', index=True, copy=False)
+    origin_einvoice_id = fields.Many2one('misa.einvoice.document', string='Original e-Invoice', ondelete='set null', copy=False)
 
     # Signing & Template Configuration
     sign_type = fields.Selection([
-        ('1', '1 - USB Token / Soft Certificate'),
-        ('2', '2 - HSM / Remote eSign'),
-        ('5', '5 - POS / Cash Register (MTT)'),
+        ('1', 'USB Token'),
+        ('2', 'HSM eSign'),
+        ('5', 'POS Register'),
     ], string='Sign Type', default='2', required=True, tracking=True)
 
-    inv_series = fields.Char(string='Invoice Series', required=True, index=True, tracking=True, help='e.g. 1C26TYY, 1C26MYY, 6C26TAA')
-    inv_template_no = fields.Char(string='Template Form Number', default='1', required=True)
-    inv_no = fields.Char(string='Invoice Number', copy=False, index=True, tracking=True)
+    template_id = fields.Many2one('misa.invoice.template', string='Invoice Template', domain="[('company_id', '=', company_id), ('inactive', '=', False)]", tracking=True)
+    inv_series = fields.Char(string='Invoice Series', compute='_compute_template_fields', store=True, readonly=True, required=True, index=True, tracking=True, help='Invoice Series automatically loaded from selected Template')
+    is_pxk = fields.Boolean(string='Is PXK', compute='_compute_is_pxk')
+    inv_template_no = fields.Char(string='Template Number', compute='_compute_template_fields', store=True, readonly=False, default='1', required=True)
+    inv_no = fields.Char(string='Invoice Number', copy=False, readonly=True, index=True, tracking=True, help='Official invoice number returned from MISA upon publishing')
     inv_date = fields.Date(string='Invoice Date', default=fields.Date.context_today, required=True, tracking=True)
-    payment_method_name = fields.Char(string='Payment Method', default='TM/CK', required=True)
+    payment_method_name = fields.Selection([
+        ('TM/CK', 'Cash or Bank Transfer'),
+        ('TM', 'Cash'),
+        ('CK', 'Bank Transfer'),
+        ('DTCN', 'Debt Clearing'),
+        ('KTT', 'Non-payment'),
+        ('KHAC', 'Other'),
+    ], string='Payment Method', default='TM/CK', required=True)
 
-    is_invoice_summary = fields.Boolean(string='Send Summary to Tax Authority', default=False)
+    is_invoice_summary = fields.Boolean(string='Send Summary', default=False)
     is_send_email = fields.Boolean(string='Send Email Upon Publishing', default=False)
     receiver_name = fields.Char(string='Receiver Name')
     receiver_email = fields.Char(string='Receiver Email', help='Semicolon-separated emails, max 255 chars')
 
     # Buyer Information
     buyer_code = fields.Char(string='Buyer Code')
-    buyer_legal_name = fields.Char(string='Buyer Legal Company Name')
+    buyer_legal_name = fields.Char(string='Buyer Legal Name')
     buyer_tax_code = fields.Char(string='Buyer Tax Code', index=True)
     buyer_address = fields.Char(string='Buyer Address')
-    buyer_full_name = fields.Char(string='Buyer Contact Name')
-    buyer_phone_number = fields.Char(string='Buyer Phone Number')
+    buyer_full_name = fields.Char(string='Buyer Contact')
+    buyer_phone_number = fields.Char(string='Buyer Phone')
     buyer_email = fields.Char(string='Buyer Email')
-    buyer_bank_account = fields.Char(string='Buyer Bank Account')
-    buyer_bank_name = fields.Char(string='Buyer Bank Name')
-    buyer_id_number = fields.Char(string='Buyer Citizen ID / CCCD (12 digits)')
-    buyer_passport = fields.Char(string='Buyer Passport (max 20 chars)')
-    buyer_budget_code = fields.Char(string='Buyer State Budget Code (Mã ĐVSDNS - 7 chars)')
+    buyer_bank_account = fields.Char(string='Bank Account')
+    buyer_bank_name = fields.Char(string='Bank Name')
+    buyer_id_number = fields.Char(string='Citizen ID')
+    buyer_passport = fields.Char(string='Passport')
+    buyer_budget_code = fields.Char(string='Budget Code')
 
     # Monetary Total Summary
-    total_sale_amount_oc = fields.Monetary(string='Total Sale Amount (OC)', currency_field='currency_id', compute='_compute_totals', store=True)
-    total_sale_amount = fields.Monetary(string='Total Sale Amount', currency_field='company_currency_id', compute='_compute_totals', store=True)
-    total_discount_amount_oc = fields.Monetary(string='Total Discount (OC)', currency_field='currency_id', compute='_compute_totals', store=True)
-    total_discount_amount = fields.Monetary(string='Total Discount', currency_field='company_currency_id', compute='_compute_totals', store=True)
-    total_amount_without_vat_oc = fields.Monetary(string='Total Without VAT (OC)', currency_field='currency_id', compute='_compute_totals', store=True)
-    total_amount_without_vat = fields.Monetary(string='Total Without VAT', currency_field='company_currency_id', compute='_compute_totals', store=True)
-    total_vat_amount_oc = fields.Monetary(string='Total VAT (OC)', currency_field='currency_id', compute='_compute_totals', store=True)
-    total_vat_amount = fields.Monetary(string='Total VAT', currency_field='company_currency_id', compute='_compute_totals', store=True)
-    total_amount_oc = fields.Monetary(string='Total Amount (OC)', currency_field='currency_id', compute='_compute_totals', store=True)
-    total_amount = fields.Monetary(string='Total Amount', currency_field='company_currency_id', compute='_compute_totals', store=True)
+    total_sale_amount_oc = fields.Monetary(string='Total Sale Amount', currency_field='currency_id', compute='_compute_totals', store=True, help='OC')
+    total_sale_amount = fields.Monetary(string='Total Sale Amount (CC)', currency_field='company_currency_id', compute='_compute_totals', store=True)
+    total_discount_amount_oc = fields.Monetary(string='Total Discount', currency_field='currency_id', compute='_compute_totals', store=True, help='OC')
+    total_discount_amount = fields.Monetary(string='Total Discount (CC)', currency_field='company_currency_id', compute='_compute_totals', store=True)
+    total_amount_without_vat_oc = fields.Monetary(string='Total Before VAT', currency_field='currency_id', compute='_compute_totals', store=True, help='OC')
+    total_amount_without_vat = fields.Monetary(string='Total Before VAT (CC)', currency_field='company_currency_id', compute='_compute_totals', store=True)
+    total_vat_amount_oc = fields.Monetary(string='Total VAT', currency_field='currency_id', compute='_compute_totals', store=True, help='OC')
+    total_vat_amount = fields.Monetary(string='Total VAT (CC)', currency_field='company_currency_id', compute='_compute_totals', store=True)
+    total_amount_oc = fields.Monetary(string='Total Amount', currency_field='currency_id', compute='_compute_totals', store=True, help='OC')
+    total_amount = fields.Monetary(string='Total Amount (CC)', currency_field='company_currency_id', compute='_compute_totals', store=True)
     total_amount_in_words = fields.Char(string='Amount in Words')
 
     company_currency_id = fields.Many2one(related='company_id.currency_id', string='Company Currency', readonly=True)
 
     # Replacement & Adjustment (Circular 91 / Decree 123)
     reference_type = fields.Selection([
-        ('0', '0 - Standard Original Invoice (Gốc)'),
-        ('1', '1 - Replacement Invoice (Thay thế)'),
-        ('2', '2 - Adjustment Invoice (Điều chỉnh)'),
+        ('0', 'Original Invoice'),
+        ('1', 'Replacement Invoice'),
+        ('2', 'Adjustment Invoice'),
     ], string='Invoice Reference Nature', default='0', required=True, tracking=True)
 
     org_invoice_type = fields.Selection([
@@ -121,56 +129,60 @@ class MisaEinvoiceDocument(models.Model):
     org_inv_series = fields.Char(string='Original Series')
     org_inv_no = fields.Char(string='Original Invoice No')
     org_inv_date = fields.Date(string='Original Invoice Date')
-    invoice_note = fields.Text(string='Adjustment / Replacement Note')
+    invoice_note = fields.Text(string='Replacement Note')
     adjust_replace_reason_code = fields.Selection(
         REASON_CODE_SELECTION,
-        string='Reason Code (Circular 91 / Appendix XVII)',
+        string='Reason Code',
         help='Mandatory from Dec 15, 2026 for adjusted or replaced invoices. Maps to <LDDCTThe> in XML.'
     )
 
     # Technical payloads & URLs
-    transaction_id = fields.Char(string='MISA Transaction ID', copy=False, index=True)
-    raw_xml = fields.Text(string='Raw Unsigned XML (Token Flow)', copy=False)
-    signed_xml = fields.Text(string='Signed XML (Token Flow)', copy=False)
-    view_url = fields.Char(string='Preview / View URL', copy=False)
-    qr_code_data = fields.Text(string='QR Code Data', copy=False)
+    transaction_id = fields.Char(string='Transaction ID', copy=False, index=True, readonly=True)
+    raw_xml = fields.Text(string='Raw XML', copy=False, readonly=True)
+    raw_xml_file = fields.Binary(string='Raw XML File', attachment=True, copy=False, readonly=True)
+    raw_xml_filename = fields.Char(string='Raw XML Filename', copy=False)
+    signed_xml = fields.Text(string='Signed XML', copy=False)
+    signed_xml_file = fields.Binary(string='Signed XML File', attachment=True, copy=False)
+    signed_xml_filename = fields.Char(string='Signed XML Filename', copy=False)
+    view_url = fields.Char(string='Preview URL', copy=False, readonly=True)
+    qr_code_data = fields.Text(string='QR Code Data', copy=False, readonly=True)
 
     # Stock Delivery Note Fields (Phiếu xuất kho kiêm vận chuyển nội bộ / gửi bán đại lý)
-    stock_out_legal_name = fields.Char(string='Dispatch Entity Legal Name (Tên đơn vị xuất)')
+    stock_out_legal_name = fields.Char(string='Dispatch Entity')
     stock_out_tax_code = fields.Char(string='Dispatch Tax Code')
     stock_out_address = fields.Char(string='Dispatch Address')
-    stock_out_full_name = fields.Char(string='Dispatcher Person Name')
+    stock_out_full_name = fields.Char(string='Dispatcher Name')
 
-    internal_command = fields.Char(string='Internal Order / Reason (Lệnh điều động nội bộ)', default='Vận chuyển nội bộ')
+    internal_command = fields.Char(string='Internal Command', default='Internal Transfer')
     internal_command_no = fields.Char(string='Internal Order No.')
-    internal_command_owner = fields.Char(string='Internal Order Issuer (Người ra lệnh)')
+    internal_command_owner = fields.Char(string='Internal Order Issuer')
     internal_command_date = fields.Date(string='Internal Order Date')
 
-    transporter_name = fields.Char(string='Transporter Name (Họ tên người vận chuyển)')
-    transport = fields.Char(string='Transport Means (Phương tiện vận chuyển)')
+    transporter_name = fields.Char(string='Transporter Name')
+    transport = fields.Char(string='Transport Means')
     transport_contract_code = fields.Char(string='Transport Contract No.')
 
-    stock_in_legal_name = fields.Char(string='Receiving Entity Legal Name (Tên đơn vị nhận)')
+    stock_in_legal_name = fields.Char(string='Receiving Entity')
     stock_in_tax_code = fields.Char(string='Receiving Tax Code')
-    stock_in_full_name = fields.Char(string='Receiver Person Name')
+    stock_in_full_name = fields.Char(string='Receiver Person')
     stock_in_address = fields.Char(string='Receiving Address')
 
     contract_code = fields.Char(string='Economic Contract No.')
     contract_date = fields.Date(string='Contract Date')
-    journal_memo = fields.Char(string='Stock Memo / Reason')
-    stock_total_amount_oc = fields.Monetary(string='Stock Total Value (OC)', currency_field='currency_id')
+    journal_memo = fields.Char(string='Journal Memo')
+    stock_total_amount_oc = fields.Monetary(string='Stock Total Value', currency_field='currency_id', help='OC')
     stock_total_amount = fields.Monetary(string='Stock Total Value', currency_field='company_currency_id')
 
     # Hospitality / Utilities
-    check_in = fields.Datetime(string='Check In Time')
-    check_out = fields.Datetime(string='Check Out Time')
-    room_no = fields.Char(string='Room / Table No.')
-    service_fee_rate = fields.Float(string='Service Fee Rate (%)')
-    excise_tax_rate = fields.Float(string='Special Consumption Tax Rate (%)')
-    period_name = fields.Char(string='Billing Period (Kỳ tính tiền)')
-    old_index = fields.Float(string='Previous Meter Index (Chỉ số cũ)')
-    new_index = fields.Float(string='Current Meter Index (Chỉ số mới)')
-    clock_infos = fields.Char(string='Meter / Clock Identifiers')
+    check_in = fields.Datetime(string='Check-in Time')
+    check_out = fields.Datetime(string='Check-out Time')
+    room_no = fields.Char(string='Room Number')
+    service_fee_rate = fields.Float(string='Service Fee Rate', help='%')
+    excise_tax_rate = fields.Float(string='Special Consumption Tax Rate', help='%')
+    period_name = fields.Char(string='Billing Period')
+    old_index = fields.Float(string='Previous Meter Index')
+    new_index = fields.Float(string='Current Meter Index')
+    clock_infos = fields.Char(string='Clock Infos')
 
     # Relational lines
     line_ids = fields.One2many('misa.einvoice.document.line', 'document_id', string='Detail Lines', copy=True)
@@ -198,9 +210,39 @@ class MisaEinvoiceDocument(models.Model):
                     "according to Circular 91 Appendix XVII."
                 ))
 
+    @api.depends('template_id')
+    def _compute_template_fields(self):
+        for rec in self:
+            if rec.template_id:
+                rec.inv_series = rec.template_id.inv_series
+                rec.inv_template_no = rec.template_id.inv_template_no or '1'
+
+    @api.depends('inv_series', 'picking_id')
+    def _compute_is_pxk(self):
+        for rec in self:
+            rec.is_pxk = bool(rec.picking_id or (rec.inv_series and rec.inv_series.startswith('6')))
+
     @api.depends('line_ids.amount_oc', 'line_ids.discount_amount_oc',
                  'line_ids.amount_without_vat_oc', 'line_ids.vat_amount_oc',
                  'line_ids.item_type', 'exchange_rate')
+    @api.depends('currency_id', 'company_id.currency_id')
+    def _compute_is_foreign_currency(self):
+        for rec in self:
+            comp_curr = rec.company_id.currency_id or rec.company_currency_id
+            rec.is_foreign_currency = bool(rec.currency_id and comp_curr and rec.currency_id != comp_curr)
+
+    @api.depends('currency_id', 'company_id.currency_id', 'is_foreign_currency')
+    def _compute_exchange_rate(self):
+        for rec in self:
+            if not rec.is_foreign_currency:
+                rec.exchange_rate = 1.0
+            elif not rec.exchange_rate or rec.exchange_rate == 1.0:
+                # If foreign currency, get standard rate or keep existing if already set
+                if rec.currency_id and rec.company_id:
+                    rec.exchange_rate = rec.currency_id._get_conversion_rate(
+                        rec.currency_id, rec.company_id.currency_id, rec.company_id, rec.inv_date or fields.Date.context_today(rec)
+                    ) or 1.0
+
     def _compute_totals(self):
         for rec in self:
             rate = rec.exchange_rate or 1.0
@@ -268,6 +310,7 @@ class MisaEinvoiceDocument(models.Model):
         docs = super().create(vals_list)
         for doc in docs:
             doc._rebuild_tax_summary()
+            doc._compute_totals()
         return docs
 
     def write(self, vals):
@@ -487,7 +530,7 @@ class MisaEinvoiceDocument(models.Model):
 
         token = self.company_id.action_get_meinvoice_token()
         headers = {
-            'ClientID': self.company_id.misa_client_id,
+            'ClientID': self.company_id.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }
@@ -499,6 +542,7 @@ class MisaEinvoiceDocument(models.Model):
         res = self.company_id._misa_request(
             service_type='meinvoice',
             endpoint='invoice/publishing',
+            base_url=self.company_id.misa_meinvoice_base_url,
             method='POST',
             headers=headers,
             json_data=body,
@@ -542,7 +586,7 @@ class MisaEinvoiceDocument(models.Model):
         self.ensure_one()
         token = self.company_id.action_get_meinvoice_token()
         headers = {
-            'ClientID': self.company_id.misa_client_id,
+            'ClientID': self.company_id.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }
@@ -555,6 +599,7 @@ class MisaEinvoiceDocument(models.Model):
         res = self.company_id._misa_request(
             service_type='meinvoice',
             endpoint='invoice/publishing/token',
+            base_url=self.company_id.misa_meinvoice_base_url,
             method='POST',
             headers=headers,
             json_data=body,
@@ -572,9 +617,17 @@ class MisaEinvoiceDocument(models.Model):
             raw_xml_text = first.get('InvoiceData') or first.get('rawXML') or first.get('XMLData')
             trans_id = first.get('TransactionID')
 
+        import base64
+        xml_content = raw_xml_text or json.dumps(create_results, ensure_ascii=False)
+        xml_bytes = xml_content.encode('utf-8') if isinstance(xml_content, str) else b''
+        xml_b64 = base64.b64encode(xml_bytes) if xml_bytes else False
+        fname = "raw_invoice_%s.xml" % (self.ref_id or self.name)
+
         self.write({
             'state': 'created',
-            'raw_xml': raw_xml_text or json.dumps(create_results, ensure_ascii=False),
+            'raw_xml': xml_content,
+            'raw_xml_file': xml_b64,
+            'raw_xml_filename': fname,
             'transaction_id': trans_id or self.transaction_id,
         })
         self.message_post(body=_("Raw XML generated for USB Token signing. TransactionID: %s") % (trans_id or 'N/A'))
@@ -583,12 +636,20 @@ class MisaEinvoiceDocument(models.Model):
     def action_publish_signed_xml(self):
         """Flow 2, Step 3: Publish signed XML to MISA Cloud (SignType 1)."""
         self.ensure_one()
-        if not self.signed_xml:
+        import base64
+        signed_xml_content = self.signed_xml
+        if not signed_xml_content and self.signed_xml_file:
+            try:
+                signed_xml_content = base64.b64decode(self.signed_xml_file).decode('utf-8')
+                self.signed_xml = signed_xml_content
+            except Exception as e:
+                signed_xml_content = False
+        if not signed_xml_content:
             raise UserError(_("No signed XML found! Please sign the raw XML with your USB Token tool first."))
 
         token = self.company_id.action_get_meinvoice_token()
         headers = {
-            'ClientID': self.company_id.misa_client_id,
+            'ClientID': self.company_id.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }
@@ -599,13 +660,14 @@ class MisaEinvoiceDocument(models.Model):
                 'RefID': self.ref_id,
                 'TransactionID': self.transaction_id or '',
                 'InvSeries': self.inv_series,
-                'InvoiceData': self.signed_xml,
+                'InvoiceData': signed_xml_content,
             }],
         }
 
         res = self.company_id._misa_request(
             service_type='meinvoice',
             endpoint='invoice/publishing/token',
+            base_url=self.company_id.misa_meinvoice_base_url,
             method='POST',
             headers=headers,
             json_data=body,
@@ -639,7 +701,7 @@ class MisaEinvoiceDocument(models.Model):
         self.ensure_one()
         token = self.company_id.action_get_meinvoice_token(is_draft=True)
         headers = {
-            'ClientID': self.company_id.misa_client_id,
+            'ClientID': self.company_id.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }

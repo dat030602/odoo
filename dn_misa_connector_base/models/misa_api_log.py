@@ -8,30 +8,30 @@ class MisaApiLog(models.Model):
     _description = 'MISA API Request Log'
     _order = 'create_date desc, id desc'
 
-    name = fields.Char(string='Description', required=True)
-    company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
+    name = fields.Char(string='Description', help='API request description', required=True)
+    company_id = fields.Many2one('res.company', string='Company', help='Company executing the request', required=True, default=lambda self: self.env.company)
     service_type = fields.Selection([
-        ('meinvoice', 'meInvoice (Publishing)'),
+        ('meinvoice', 'meInvoice'),
         ('inbot', 'INBOT (Input/Output)')
-    ], string='Service', required=True, default='meinvoice', index=True)
+    ], string='Service', help='MISA meInvoice or INBOT service', required=True, default='meinvoice', index=True)
 
-    endpoint = fields.Char(string='Endpoint URL', required=True)
+    endpoint = fields.Char(string='API Endpoint', help='MISA API endpoint path', required=True)
     http_method = fields.Selection([
         ('GET', 'GET'),
         ('POST', 'POST'),
         ('PUT', 'PUT'),
         ('DELETE', 'DELETE')
-    ], string='HTTP Method', default='POST', required=True)
+    ], string='HTTP Method', help='HTTP request method: GET, POST, PUT, DELETE', default='POST', required=True)
 
-    request_headers = fields.Text(string='Request Headers')
-    request_body = fields.Text(string='Request Body')
+    request_headers = fields.Text(string='Request Headers', help='Outgoing request headers')
+    request_body = fields.Text(string='Request Body', help='Payload sent to MISA server')
     response_status = fields.Integer(string='Status Code')
-    response_body = fields.Text(string='Response Body')
-    duration = fields.Float(string='Duration (s)', digits=(6, 3))
+    response_body = fields.Text(string='Response Body', help='Payload returned from MISA server')
+    duration = fields.Float(string='Duration', digits=(6, 3), help='s')
 
-    is_success = fields.Boolean(string='Success', index=True)
-    error_code = fields.Char(string='Error Code', index=True)
-    error_message = fields.Text(string='Error Message')
+    is_success = fields.Boolean(string='Success', help='Whether the API request succeeded', index=True)
+    error_code = fields.Char(string='Error Code', help='Business error code from MISA', index=True)
+    error_message = fields.Text(string='Error Message', help='Detailed error message from MISA')
 
     @api.model
     def _mask_sensitive_data(self, data_str):

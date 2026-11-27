@@ -14,8 +14,8 @@ class MisaEinvoiceDocumentLine(models.Model):
         ondelete='cascade',
         index=True
     )
-    line_number = fields.Integer(string='Line No.', default=1)
-    sort_order = fields.Integer(string='Sort Order', default=1, help='Sequential order starting from 1 (NULL for discount/note)')
+    line_number = fields.Integer(string='STT', default=1)
+    sort_order = fields.Integer(string='Sort Order', default=1)
 
     item_type = fields.Selection([
         ('1', 'Standard Goods / Service (Hang hoa/dich vu)'),
@@ -31,34 +31,34 @@ class MisaEinvoiceDocumentLine(models.Model):
     quantity = fields.Float(string='Quantity', digits='Product Unit of Measure', default=1.0)
     unit_price = fields.Float(string='Unit Price', digits='Product Price', default=0.0)
 
-    amount_oc = fields.Monetary(string='Amount (OC)', currency_field='currency_id')
-    amount = fields.Monetary(string='Amount', currency_field='company_currency_id')
+    amount_oc = fields.Monetary(string='Amount', currency_field='currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Amount in Original Currency')
+    amount = fields.Monetary(string='Amount (CC)', currency_field='company_currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Amount in Company Currency')
 
-    discount_rate = fields.Float(string='Discount Rate (%)', digits='Discount', default=0.0)
-    discount_amount_oc = fields.Monetary(string='Discount (OC)', currency_field='currency_id')
-    discount_amount = fields.Monetary(string='Discount', currency_field='company_currency_id')
+    discount_rate = fields.Float(string='Discount Rate', digits='Discount', default=0.0, help='Discount percentage (0-100)')
+    discount_amount_oc = fields.Monetary(string='Discount Amount', currency_field='currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Discount Amount in Original Currency')
+    discount_amount = fields.Monetary(string='Discount Amount (CC)', currency_field='company_currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Discount Amount in Company Currency')
 
-    amount_without_vat_oc = fields.Monetary(string='Amount Without VAT (OC)', currency_field='currency_id')
-    amount_without_vat = fields.Monetary(string='Amount Without VAT', currency_field='company_currency_id')
+    amount_without_vat_oc = fields.Monetary(string='Amount Before VAT', currency_field='currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Subtotal before VAT in Original Currency')
+    amount_without_vat = fields.Monetary(string='Amount Before VAT (CC)', currency_field='company_currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='Subtotal before VAT in Company Currency')
 
-    vat_rate_name = fields.Char(string='VAT Rate', default='10%')
-    vat_amount_oc = fields.Monetary(string='VAT Amount (OC)', currency_field='currency_id')
-    vat_amount = fields.Monetary(string='VAT Amount', currency_field='company_currency_id')
+    vat_rate_name = fields.Char(string='VAT Rate', default='10%', help='VAT rate name according to MISA standard (e.g. 0%, 5%, 8%, 10%, KCT, KHONGTHUE)')
+    vat_amount_oc = fields.Monetary(string='VAT Amount', currency_field='currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='VAT Amount in Original Currency')
+    vat_amount = fields.Monetary(string='VAT Amount (CC)', currency_field='company_currency_id', compute='_compute_line_amounts', store=True, readonly=False, help='VAT Amount in Company Currency')
 
     # Automobile / Vehicle Tracking (ItemType = 5)
-    chassis_number = fields.Char(string='Chassis Number (Số khung)')
-    engine_number = fields.Char(string='Engine Number (Số máy)')
-    license_plate = fields.Char(string='License Plate (Biển kiểm soát)')
+    chassis_number = fields.Char(string='Chassis Number')
+    engine_number = fields.Char(string='Engine Number')
+    license_plate = fields.Char(string='License Plate')
 
     # Lot & Expiry tracking
-    lot_no = fields.Char(string='Lot / Serial Number')
+    lot_no = fields.Char(string='Lot Number')
     expiry_date = fields.Date(string='Expiry Date')
 
     currency_id = fields.Many2one(related='document_id.currency_id', string='Currency', readonly=True)
     company_currency_id = fields.Many2one(related='document_id.company_id.currency_id', string='Company Currency', readonly=True)
 
-    @api.onchange('quantity', 'unit_price', 'discount_rate', 'vat_rate_name')
-    def _onchange_line_amounts(self):
+    @api.depends('quantity', 'unit_price', 'discount_rate', 'vat_rate_name', 'document_id.exchange_rate', 'document_id.currency_id')
+    def _compute_line_amounts(self):
         for line in self:
             cur = line.currency_id or line.env.company.currency_id
             comp_cur = line.company_currency_id or line.env.company.currency_id

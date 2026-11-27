@@ -6,12 +6,12 @@
         <field name="arch" type="xml">
             <list string="ZIP Download Tasks" decoration-info="state in ('draft', 'scheduled')" decoration-warning="state == 'downloading'" decoration-success="state == 'done'" decoration-danger="state == 'failed'">
                 <field name="name"/>
-                <field name="download_key"/>
-                <field name="file_type"/>
-                <field name="invoice_count"/>
-                <field name="scheduled_time"/>
+                <field name="download_key" optional="hide"/>
+                <field name="file_type" optional="show"/>
+                <field name="invoice_count" optional="show"/>
+                <field name="scheduled_time" optional="show"/>
                 <field name="state" widget="badge"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -35,23 +35,23 @@
                     </div>
                     <group>
                         <group string="Configuration">
-                            <field name="company_id" groups="base.group_multi_company"/>
-                            <field name="file_type"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                            <field name="file_type" optional="show"/>
                             <field name="is_inbot"/>
                             <field name="subscriber_id"/>
                             <field name="org_id"/>
                         </group>
                         <group string="Execution Info">
                             <field name="download_key" readonly="1"/>
-                            <field name="invoice_count"/>
-                            <field name="scheduled_time"/>
+                            <field name="invoice_count" optional="show"/>
+                            <field name="scheduled_time" optional="show"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Invoice IDs" name="invoices">
                             <field name="invoice_ids" placeholder="e.g. [&quot;inv_id_1&quot;, &quot;inv_id_2&quot;]"/>
                         </page>
-                        <page string="Error / Log" name="error" invisible="not error_message">
+                        <page string="Error Log" name="error" invisible="not error_message">
                             <field name="error_message" readonly="1"/>
                         </page>
                     </notebook>
@@ -67,7 +67,7 @@
     </record>
 
     <menuitem id="menu_misa_inbot_zip_downloader"
-              name="ZIP Downloads"
+              name="Download ZIP"
               parent="menu_misa_inbot_root"
               action="action_misa_inbot_zip_downloader"
               sequence="40"/>

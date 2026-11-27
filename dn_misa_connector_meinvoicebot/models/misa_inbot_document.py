@@ -43,11 +43,11 @@ class MisaInbotDocument(models.Model):
 
     # Identifiers & Basic Inbot Info
     trans_id = fields.Char(string='Transaction ID', index=True, copy=False)
-    invoice_id = fields.Char(string='INBOT Invoice ID', index=True, copy=False)
-    subscriber_id = fields.Char(string='Subscriber ID', index=True)
+    invoice_id = fields.Char(string='INBOT Invoice ID', index=True, copy=False, readonly=True)
+    subscriber_id = fields.Char(string='Subscriber ID', index=True, readonly=True)
     org_id = fields.Char(string='Organization ID', index=True)
     is_inbot = fields.Boolean(
-        string='Is Inbound (Input)',
+        string='Is Inbound',
         default=True,
         index=True,
         help='True: Inbound (Vendor Invoice), False: Outbound (Customer Invoice)'
@@ -60,40 +60,39 @@ class MisaInbotDocument(models.Model):
     ], string='Source Type', default='0', tracking=True)
 
     # Seller & Buyer Information
-    seller_tax_code = fields.Char(string='Seller Tax Code', index=True, tracking=True)
-    seller_name = fields.Char(string='Seller Name', tracking=True)
-    seller_address = fields.Char(string='Seller Address')
+    seller_tax_code = fields.Char(string='Seller Tax Code', index=True, tracking=True, readonly=True)
+    seller_name = fields.Char(string='Seller Name', tracking=True, readonly=True)
+    seller_address = fields.Char(string='Seller Address', readonly=True)
 
-    buyer_tax_code = fields.Char(string='Buyer Tax Code', index=True)
-    buyer_name = fields.Char(string='Buyer Name')
-    buyer_address = fields.Char(string='Buyer Address')
+    buyer_tax_code = fields.Char(string='Buyer Tax Code', index=True, readonly=True)
+    buyer_name = fields.Char(string='Buyer Name', readonly=True)
+    buyer_address = fields.Char(string='Buyer Address', readonly=True)
 
     # Invoice Template, Series, and Dates
-    template_no = fields.Char(string='Template No (Mẫu số)')
-    series = fields.Char(string='Invoice Series (Ký hiệu)')
-    invoice_no = fields.Char(string='Invoice Number (Số hóa đơn)', index=True, tracking=True)
-    invoice_date = fields.Date(string='Invoice Date', index=True, tracking=True)
+    template_no = fields.Char(string='Template No')
+    series = fields.Char(string='Invoice Series', readonly=True)
+    invoice_no = fields.Char(string='Invoice Number', index=True, tracking=True, readonly=True)
+    invoice_date = fields.Date(string='Invoice Date', index=True, tracking=True, readonly=True)
     issue_date = fields.Date(string='Issue Date')
-    mccqt = fields.Char(string='Tax Authority Code (MCCQT)', index=True)
-    payment_method = fields.Char(string='Payment Method')
+    mccqt = fields.Char(string='Tax Authority Code', index=True, help='MCCQT')
+    payment_method = fields.Char(string='Payment Method', readonly=True)
     ccy_code = fields.Char(string='Currency Code', default='VND')
-    exchange_rate = fields.Float(string='Exchange Rate', default=1.0, digits=(12, 4))
+    exchange_rate = fields.Float(string='Exchange Rate', default=1.0, digits=(12, 4), readonly=True)
 
     # Amounts in Document Currency & Converted Currency (CC)
-    total_sale_amount = fields.Monetary(string='Total Sale Amount', currency_field='currency_id')
-    total_sale_amount_cc = fields.Monetary(string='Total Sale Amount (VND)')
-    total_discount_amount = fields.Monetary(string='Total Discount Amount', currency_field='currency_id')
-    total_discount_amount_cc = fields.Monetary(string='Total Discount Amount (VND)')
-    total_amount_without_vat = fields.Monetary(string='Total Amount Before VAT', currency_field='currency_id')
-    total_amount_without_vat_cc = fields.Monetary(string='Total Amount Before VAT (VND)')
-    total_vat_amount = fields.Monetary(string='Total VAT Amount', currency_field='currency_id')
-    total_vat_amount_cc = fields.Monetary(string='Total VAT Amount (VND)')
-    total_amount = fields.Monetary(string='Total Amount', currency_field='currency_id', tracking=True)
-    total_amount_cc = fields.Monetary(string='Total Amount (VND)')
+    total_sale_amount = fields.Monetary(string='Total Sale Amount', currency_field='currency_id', readonly=True)
+    total_sale_amount_cc = fields.Monetary(string='Total Sale Amount', help='VND', readonly=True)
+    total_discount_amount = fields.Monetary(string='Total Discount Amount', currency_field='currency_id', readonly=True)
+    total_discount_amount_cc = fields.Monetary(string='Total Discount Amount', help='VND', readonly=True)
+    total_amount_without_vat = fields.Monetary(string='Total Amount Before VAT', currency_field='currency_id', readonly=True)
+    total_amount_without_vat_cc = fields.Monetary(string='Total Amount Before VAT', help='VND', readonly=True)
+    total_vat_amount = fields.Monetary(string='Total VAT Amount', currency_field='currency_id', readonly=True)
+    total_vat_amount_cc = fields.Monetary(string='Total VAT Amount', help='VND', readonly=True)
+    total_amount = fields.Monetary(string='Total Amount', currency_field='currency_id', tracking=True, readonly=True)
+    total_amount_cc = fields.Monetary(string='Total Amount', help='VND', readonly=True)
     total_tax_reduction_amount43 = fields.Monetary(
-        string='Tax Reduction Amount (Res 43/NQ-QH15)',
-        currency_field='currency_id'
-    )
+        string='Tax Reduction Amount',
+        currency_field='currency_id', help='Res 43/NQ-QH15')
 
     # Decree 70 Fields (Nghị định 70)
     buyer_msdvcqhvns = fields.Char(string='Buyer MSDVCQHVNS')
@@ -110,52 +109,52 @@ class MisaInbotDocument(models.Model):
 
     # Checking Result & Tax Risk Flags (CheckingResult)
     seller_risk_status = fields.Selection([
-        ('1', '1 - Bình thường (No Risk)'),
-        ('2', '2 - Rủi ro danh sách đen thuế (Blacklisted)'),
-        ('3', '3 - Chưa đủ thông tin kết luận'),
-        ('4', '4 - Ngừng HĐ tại địa chỉ đăng ký (Inactive address)'),
+        ('1', '1 - Normal (No Risk)'),
+        ('2', '2 - Tax Blacklisted'),
+        ('3', '3 - Insufficient Info'),
+        ('4', '4 - Inactive at Registered Address'),
     ], string='Seller Risk Status', default='1', tracking=True, index=True)
 
-    seller_status = fields.Char(string='Seller Tax Status')
-    buyer_status = fields.Char(string='Buyer Tax Status')
-    published_invoice_status = fields.Char(string='Published Invoice Status')
-    seller_signature_status = fields.Char(string='Seller Signature Status')
-    taxation_signature = fields.Char(string='Taxation Signature Status')
+    seller_status = fields.Char(string='Seller Tax Status', readonly=True)
+    buyer_status = fields.Char(string='Buyer Tax Status', readonly=True)
+    published_invoice_status = fields.Char(string='Published Invoice Status', readonly=True)
+    seller_signature_status = fields.Char(string='Seller Signature Status', readonly=True)
+    taxation_signature = fields.Char(string='Taxation Signature Status', readonly=True)
 
     # Status Flags & Enums
-    invoice_info_status_flags = fields.Char(string='Invoice Info Status Flags')
-    checking_status_flags = fields.Char(string='Checking Status Flags')
+    invoice_info_status_flags = fields.Char(string='Invoice Info Status Flags', readonly=True)
+    checking_status_flags = fields.Char(string='Checking Status Flags', readonly=True)
     t_thai_xu_ly = fields.Selection([
-        ('0', 'Chưa xử lý'),
-        ('1', 'Đã kiểm tra hợp lệ'),
-        ('2', 'Không hợp lệ'),
-        ('3', 'Đã hạch toán'),
-        ('4', 'Đã thanh toán'),
+        ('0', '0 - Unprocessed'),
+        ('1', 'Valid'),
+        ('2', 'Invalid'),
+        ('3', '3 - Accounted'),
+        ('4', '4 - Paid'),
     ], string='INBOT Processing Status', default='0', tracking=True)
 
     tinh_chat = fields.Selection([
-        ('1', '1 - Hóa đơn Gốc (Original)'),
-        ('2', '2 - Hóa đơn Thay thế (Replacement)'),
-        ('3', '3 - Hóa đơn Điều chỉnh (Adjustment)'),
-        ('4', '4 - Hóa đơn Đã bị thay thế'),
-        ('5', '5 - Hóa đơn Đã bị điều chỉnh'),
-        ('6', '6 - Hóa đơn Đã bị xóa bỏ / Hủy'),
-    ], string='Invoice Nature (Tính chất)', default='1', tracking=True)
+        ('1', '1 - Original Invoice'),
+        ('2', '2 - Replacement Invoice'),
+        ('3', '3 - Adjustment Invoice'),
+        ('4', '4 - Replaced'),
+        ('5', '5 - Adjusted'),
+        ('6', '6 - Cancelled'),
+    ], string='Invoice Nature', default='1', tracking=True)
 
     t_thai_hdon = fields.Selection([
-        ('1', '1 - Mới lập'),
-        ('2', '2 - Đã phát hành'),
-        ('3', '3 - Đã gửi CQT'),
-        ('4', '4 - CQT tiếp nhận'),
-        ('5', '5 - CQT chấp nhận cấp mã'),
-        ('6', '6 - CQT không chấp nhận'),
-        ('7', '7 - Đã hủy'),
-    ], string='Invoice State (CQT)', default='1')
+        ('1', '1 - New'),
+        ('2', '2 - Published'),
+        ('3', '3 - Sent to CQT'),
+        ('4', '4 - CQT Received'),
+        ('5', '5 - CQT Approved'),
+        ('6', '6 - CQT Rejected'),
+        ('7', '7 - Voided'),
+    ], string='Invoice State', default='1', help='CQT')
 
     # Files & Attachments
-    xml_file = fields.Binary(string='XML Content File', attachment=True)
+    xml_file = fields.Binary(string='XML Content File', attachment=True, readonly=True)
     xml_filename = fields.Char(string='XML Filename')
-    pdf_file = fields.Binary(string='PDF Preview File', attachment=True)
+    pdf_file = fields.Binary(string='PDF Preview File', attachment=True, readonly=True)
     pdf_filename = fields.Char(string='PDF Filename')
 
     # Lines & Related Relations
@@ -385,7 +384,12 @@ class MisaInbotDocument(models.Model):
                 'RefNo': ref_no,
             }
 
-            res = doc.company_id._execute_inbot_api(endpoint, method='POST', json_data=body)
+            org = doc.env['misa.organization'].search([('company_id', '=', doc.company_id.id), ('org_id', '=', doc.org_code)], limit=1)
+            if not org:
+                org = doc.env['misa.organization'].search([('company_id', '=', doc.company_id.id)], limit=1)
+            if not org:
+                raise UserError(_("MISA Organization not found to update status."))
+            res = org._execute_inbot_api(endpoint, method='POST', json_data=body)
             if res.get('is_success'):
                 doc.t_thai_xu_ly = '3'
                 doc.message_post(body=_("Synchronized accounting date %s with MISA INBOT.") % acc_date)
@@ -433,7 +437,12 @@ class MisaInbotDocument(models.Model):
                 'AmountPayment': amount_payment_code,
             }
 
-            res = doc.company_id._execute_inbot_api(endpoint, method='POST', json_data=body)
+            org = doc.env['misa.organization'].search([('company_id', '=', doc.company_id.id), ('org_id', '=', doc.org_code)], limit=1)
+            if not org:
+                org = doc.env['misa.organization'].search([('company_id', '=', doc.company_id.id)], limit=1)
+            if not org:
+                raise UserError(_("MISA Organization not found to update status."))
+            res = org._execute_inbot_api(endpoint, method='POST', json_data=body)
             if res.get('is_success'):
                 if amount_payment_code == 2:
                     doc.t_thai_xu_ly = '4'

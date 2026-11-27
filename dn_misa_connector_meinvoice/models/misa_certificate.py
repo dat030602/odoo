@@ -11,18 +11,18 @@ class MisaCertificate(models.Model):
     _description = 'MISA Digital Certificate'
     _order = 'valid_to desc, id desc'
 
-    name = fields.Char(string='Subject Name', required=True)
+    name = fields.Char(string='Subject Name', required=True, readonly=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
-    serial_number = fields.Char(string='Serial Number', required=True, index=True)
-    issuer = fields.Char(string='Issuer')
-    valid_from = fields.Datetime(string='Valid From')
-    valid_to = fields.Datetime(string='Valid To')
+    serial_number = fields.Char(string='Serial Number', help='Digital certificate serial number', required=True, index=True, readonly=True)
+    issuer = fields.Char(string='Issuer', help='Digital certificate issuer', readonly=True)
+    valid_from = fields.Datetime(string='Valid From', help='Certificate validity start date', readonly=True)
+    valid_to = fields.Datetime(string='Valid To', help='Certificate validity end date', readonly=True)
     sign_type = fields.Selection([
-        ('1', 'USB Token / Soft Certificate'),
-        ('2', 'HSM / Remote eSign'),
-        ('5', 'POS / Cash Register'),
-    ], string='Sign Type', default='2')
-    is_active_cert = fields.Boolean(string='Valid Status', compute='_compute_is_active_cert', store=True)
+        ('1', 'USB Token'),
+        ('2', 'HSM eSign'),
+        ('5', 'POS Register'),
+    ], string='Sign Type', help='Digital signing method: USB Token or HSM', default='2', readonly=True)
+    is_active_cert = fields.Boolean(string='Valid', compute='_compute_is_active_cert', store=True)
 
     @api.depends('valid_from', 'valid_to')
     def _compute_is_active_cert(self):
@@ -40,7 +40,7 @@ class MisaCertificate(models.Model):
         token = company.action_get_meinvoice_token()
 
         headers = {
-            'ClientID': company.misa_client_id,
+            'ClientID': company.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }
@@ -48,6 +48,7 @@ class MisaCertificate(models.Model):
         res = company._misa_request(
             service_type='meinvoice',
             endpoint='invoice/get-certificates',
+            base_url=company.misa_meinvoice_base_url,
             method='GET',
             headers=headers,
         )

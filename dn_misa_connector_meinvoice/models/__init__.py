@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+from . import res_company
 from . import misa_invoice_template
 from . import misa_certificate
 from . import misa_einvoice_document

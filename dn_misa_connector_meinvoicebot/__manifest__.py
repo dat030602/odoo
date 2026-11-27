@@ -16,6 +16,7 @@
         'security/ir.model.access.csv',
         'data/ir_cron_data.xml',
         'wizard/misa_inbot_sync_wizard_views.xml',
+        'views/misa_organization_views.xml',
         'views/misa_inbot_document_views.xml',
         'views/misa_inbot_document_line_views.xml',
         'views/misa_inbot_related_line_views.xml',

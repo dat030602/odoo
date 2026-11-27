@@ -7,15 +7,15 @@
             <list string="Queue Jobs" decoration-info="state == 'queued'" decoration-warning="state in ['processing', 'retry']" decoration-success="state == 'done'" decoration-danger="state == 'failed'">
                 <field name="name"/>
                 <field name="create_date" string="Created"/>
-                <field name="inv_series"/>
+                <field name="inv_series" optional="show"/>
                 <field name="service_type"/>
                 <field name="action_type"/>
-                <field name="model_name"/>
-                <field name="res_id"/>
-                <field name="retry_count"/>
-                <field name="next_retry_time"/>
+                <field name="model_name" optional="hide"/>
+                <field name="res_id" optional="hide"/>
+                <field name="retry_count" optional="show"/>
+                <field name="next_retry_time" optional="hide"/>
                 <field name="state" widget="badge" decoration-info="state == 'queued'" decoration-warning="state in ['processing', 'retry']" decoration-success="state == 'done'" decoration-danger="state == 'failed'"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -34,24 +34,24 @@
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
                     <group>
-                        <group string="Job Specifications">
-                            <field name="inv_series"/>
+                        <group string="Job Information">
+                            <field name="inv_series" optional="show"/>
                             <field name="service_type"/>
                             <field name="action_type"/>
-                            <field name="model_name"/>
-                            <field name="res_id"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="model_name" optional="hide"/>
+                            <field name="res_id" optional="hide"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                         </group>
                         <group string="Execution Status">
-                            <field name="retry_count"/>
+                            <field name="retry_count" optional="show"/>
                             <field name="max_retries"/>
-                            <field name="next_retry_time"/>
+                            <field name="next_retry_time" optional="hide"/>
                             <field name="create_date" string="Created On" readonly="1"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Payload">
-                            <field name="payload" widget="ace" options="{'mode': 'json'}"/>
+                            <field name="payload" widget="text" />
                         </page>
                         <page string="Error Log" invisible="not error_message">
                             <field name="error_message" widget="text" readonly="1"/>
@@ -68,14 +68,14 @@
         <field name="arch" type="xml">
             <search string="Search Queue Jobs">
                 <field name="name"/>
-                <field name="inv_series"/>
-                <field name="model_name"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="inv_series" optional="show"/>
+                <field name="model_name" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                 <separator/>
-                <filter string="Pending / Queued" name="pending" domain="[('state', 'in', ['queued', 'retry'])]"/>
+                <filter string="Pending" name="pending" domain="[('state', 'in', ['queued', 'retry'])]"/>
                 <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
-                <filter string="Completed" name="done" domain="[('state', '=', 'done')]"/>
-                <group expand="0" string="Group By">
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <group name="group_by">
                     <filter string="Status" name="group_by_state" domain="[]" context="{'group_by': 'state'}"/>
                     <filter string="Series" name="group_by_series" domain="[]" context="{'group_by': 'inv_series'}"/>
                     <filter string="Action" name="group_by_action" domain="[]" context="{'group_by': 'action_type'}"/>

@@ -8,7 +8,7 @@ class StockPicking(models.Model):
 
     misa_einvoice_id = fields.Many2one(
         'misa.einvoice.document',
-        string='MISA Stock Delivery Note (PXK)',
+        string='MISA Stock Delivery Note',
         readonly=True,
         copy=False,
         help='Active MISA Electronic Stock Delivery Note (PXK) document'
@@ -48,6 +48,7 @@ class StockPicking(models.Model):
         doc_vals = {
             'picking_id': self.id,
             'company_id': company.id,
+            'template_id': template.id if template else False,
             'currency_id': company.currency_id.id,
             'exchange_rate': 1.0,
             'inv_series': inv_series,

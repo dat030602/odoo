@@ -11,46 +11,53 @@ class MisaInvoiceTemplate(models.Model):
     _description = 'MISA e-Invoice Template'
     _order = 'inv_series asc, id desc'
 
-    name = fields.Char(string='Template Name', compute='_compute_display_name', store=True)
-    template_name = fields.Char(string='Template Title', required=True)
+    name = fields.Char(string='Invoice Template', help='Template display name and series', related='display_name', store=True)
+    template_name = fields.Char(string='Template Name', help='Descriptive name of the invoice template', required=True, readonly=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
-    template_id_misa = fields.Char(string='MISA IPTemplateID', index=True)
-    inv_series = fields.Char(string='Invoice Series', required=True, index=True)
-    inv_template_no = fields.Char(string='Template Form Number', default='1')
-    inactive = fields.Boolean(string='Inactive (MISA)', default=False)
-    active = fields.Boolean(string='Active', default=True)
+    template_id_misa = fields.Char(string='Template Code', help='MISA IPTemplateID', index=True, readonly=True)
+    inv_series = fields.Char(string='Invoice Series', help='Electronic invoice series', required=True, index=True, readonly=True)
+    inv_template_no = fields.Char(string='Template Number', help='Template form number', default='1', readonly=True)
+    inactive = fields.Boolean(string='Inactive', help='Inactive on MISA', default=False, readonly=True)
+    active = fields.Boolean(string='Active', help='Whether this template is active', default=True)
 
     # Boolean flags from MISA API
-    is_send_summary = fields.Boolean(string='Send Summary', help='Whether this template sends summary data to tax authority')
-    is_petrol = fields.Boolean(string='Petrol Template', help='Petrol station invoice template')
-    is_more_vat_rate = fields.Boolean(string='Multiple VAT Rates', help='Template supports multiple VAT rates')
-    is_inherit_from_old = fields.Boolean(string='Old Template Format', help='True if inherited from old template format')
+    is_send_summary = fields.Boolean(string='Send Summary', help='Whether this template sends summary data to tax authority', readonly=True)
+    is_petrol = fields.Boolean(string='Petrol Station', help='Petrol station invoice template', readonly=True)
+    is_more_vat_rate = fields.Boolean(string='Multiple VAT Rates', help='Template supports multiple VAT rates', readonly=True)
+    is_inherit_from_old = fields.Boolean(string='Legacy Format', help='Inherited from old template format', readonly=True)
 
     # Parsed fields from InvSeries (e.g. 1C25MYY)
     invoice_type = fields.Selection([
-        ('1', 'VAT Invoice (GTGT)'),
-        ('2', 'Sales Invoice (Ban Hang)'),
-        ('5', 'Electronic Ticket (Ve Dien Tu)'),
-        ('6', 'Internal Stock Delivery Note (PXK)'),
-        ('other', 'Other Invoice Type'),
-    ], string='Invoice Type', compute='_compute_series_elements', store=True)
+        ('1', 'VAT Invoice'),
+        ('2', 'Sales Invoice'),
+        ('5', 'Electronic Ticket'),
+        ('6', 'Delivery Note'),
+        ('other', 'Other'),
+    ], string='Invoice Type', help='Invoice type parsed from series', compute='_compute_series_elements', store=True)
 
     tax_authority_code_type = fields.Selection([
-        ('C', 'With Tax Authority Code (Co Ma CQT)'),
-        ('K', 'Without Tax Authority Code (Khong Ma CQT)'),
+        ('C', 'With CQT Code'),
+        ('K', 'Without CQT Code'),
         ('other', 'Other'),
-    ], string='Tax Authority Code Status', compute='_compute_series_elements', store=True)
+    ], string='CQT Code Type', help='With or without tax authority code', compute='_compute_series_elements', store=True)
 
     invoice_system_type = fields.Selection([
-        ('T', 'Standard Electronic Invoice (Hoa Don Thuong)'),
-        ('M', 'Cash Register Generated (May Tinh Tien - POS)'),
+        ('T', 'Standard Invoice'),
+        ('M', 'POS Register'),
         ('other', 'Other'),
-    ], string='Invoice Form Type', compute='_compute_series_elements', store=True)
+    ], string='System Type', help='Standard or POS cash register', compute='_compute_series_elements', store=True)
 
-    @api.depends('template_name', 'inv_series', 'inv_template_no')
+    _rec_name = 'template_name'
+
+    @api.depends('template_name', 'inv_series')
     def _compute_display_name(self):
         for rec in self:
-            rec.name = f"[{rec.inv_series or ''}] {rec.template_name or ''}"
+            series = rec.inv_series or ''
+            tname = rec.template_name or ''
+            if series and tname:
+                rec.display_name = f"[{series}] {tname}"
+            else:
+                rec.display_name = series or tname or _('Template')
 
     @api.depends('inv_series')
     def _compute_series_elements(self):
@@ -93,7 +100,7 @@ class MisaInvoiceTemplate(models.Model):
         token = company.action_get_meinvoice_token()
 
         headers = {
-            'ClientID': company.misa_client_id,
+            'ClientID': company.misa_meinvoice_client_id,
             'Authorization': f'Bearer {token}',
             'Content-Type': 'application/json',
         }
@@ -108,6 +115,7 @@ class MisaInvoiceTemplate(models.Model):
         res = company._misa_request(
             service_type='meinvoice',
             endpoint='invoice/templates',
+            base_url=company.misa_meinvoice_base_url,
             method='GET',
             headers=headers,
             params=params,

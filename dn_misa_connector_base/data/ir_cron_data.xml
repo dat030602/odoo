@@ -20,27 +20,5 @@
             <field name="interval_type">minutes</field>
             <field name="active" eval="True"/>
         </record>
-
-        <!-- Cron: Check and Refresh Tokens -->
-        <record id="ir_cron_misa_refresh_tokens" model="ir.cron">
-            <field name="name">MISA: Refresh Expiring Tokens</field>
-            <field name="model_id" ref="base.model_res_company"/>
-            <field name="state">code</field>
-            <field name="code">
-companies = model.search([('misa_tax_code', '!=', False)])
-for comp in companies:
-    try:
-        comp.action_refresh_meinvoice_token()
-    except Exception:
-        pass
-    try:
-        comp.action_get_inbot_jwt_token()
-    except Exception:
-        pass
-            </field>
-            <field name="interval_number">12</field>
-            <field name="interval_type">hours</field>
-            <field name="active" eval="True"/>
-        </record>
     </data>
 </odoo>

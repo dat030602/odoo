@@ -8,14 +8,14 @@
                 <field name="inv_series"/>
                 <field name="inv_template_no"/>
                 <field name="template_name"/>
-                <field name="invoice_type"/>
-                <field name="tax_authority_code_type"/>
-                <field name="invoice_system_type"/>
-                <field name="is_send_summary"/>
-                <field name="is_petrol"/>
-                <field name="is_more_vat_rate"/>
-                <field name="inactive"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="invoice_type" optional="show"/>
+                <field name="tax_authority_code_type" optional="show"/>
+                <field name="invoice_system_type" optional="show"/>
+                <field name="is_send_summary" optional="hide"/>
+                <field name="is_petrol" optional="hide"/>
+                <field name="is_more_vat_rate" optional="hide"/>
+                <field name="inactive" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -33,7 +33,7 @@
                     <div class="oe_title">
                         <label for="template_name"/>
                         <h1>
-                            <field name="template_name" placeholder="e.g. Hóa đơn GTGT điện tử"/>
+                            <field name="template_name" placeholder="e.g. VAT e-Invoice"/>
                         </h1>
                     </div>
                     <group>
@@ -41,23 +41,23 @@
                             <field name="inv_series"/>
                             <field name="inv_template_no"/>
                             <field name="template_id_misa"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                             <field name="active" invisible="1"/>
-                            <field name="inactive"/>
+                            <field name="inactive" optional="hide"/>
                         </group>
-                        <group string="Series Parsing">
-                            <field name="invoice_type"/>
-                            <field name="tax_authority_code_type"/>
-                            <field name="invoice_system_type"/>
+                        <group string="Series Analysis">
+                            <field name="invoice_type" optional="show"/>
+                            <field name="tax_authority_code_type" optional="show"/>
+                            <field name="invoice_system_type" optional="show"/>
                         </group>
                     </group>
-                    <group string="Template Flags">
+                    <group string="Template Attributes">
                         <group>
-                            <field name="is_send_summary"/>
-                            <field name="is_petrol"/>
+                            <field name="is_send_summary" optional="hide"/>
+                            <field name="is_petrol" optional="hide"/>
                         </group>
                         <group>
-                            <field name="is_more_vat_rate"/>
+                            <field name="is_more_vat_rate" optional="hide"/>
                             <field name="is_inherit_from_old"/>
                         </group>
                     </group>
@@ -76,7 +76,7 @@
                 <filter string="Active" name="active" domain="[('inactive', '=', False)]"/>
                 <filter string="With CQT Code (C)" name="filter_with_code" domain="[('tax_authority_code_type', '=', 'C')]"/>
                 <filter string="Cash Register (M)" name="filter_pos" domain="[('invoice_system_type', '=', 'M')]"/>
-                <group expand="0" string="Group By">
+                <group name="group_by">
                     <filter string="Invoice Type" name="group_inv_type" context="{'group_by': 'invoice_type'}"/>
                     <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
                 </group>
@@ -100,8 +100,8 @@
     </record>
 
     <menuitem id="menu_misa_invoice_template"
-              name="Templates &amp; Series"
-              parent="dn_misa_connector_base.menu_misa_root"
+              name="Invoice Templates"
+              parent="dn_misa_connector_base.menu_misa_configuration"
               action="action_misa_invoice_template"
               sequence="20"/>
 </odoo>

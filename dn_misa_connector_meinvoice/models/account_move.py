@@ -52,6 +52,7 @@ class AccountMove(models.Model):
 
         doc_vals = {
             'move_id': self.id,
+            'template_id': template.id if template else False,
             'company_id': company.id,
             'currency_id': self.currency_id.id,
             'exchange_rate': 1.0,
@@ -75,25 +76,49 @@ class AccountMove(models.Model):
         # Build lines
         lines_vals = []
         line_num = 1
-        for inv_line in self.invoice_line_ids.filtered(lambda l: not l.display_type):
-            price_subtotal = inv_line.price_subtotal
-            price_total = inv_line.price_total
+        # Extract invoice lines, or fall back to credit/income lines if invoice_line_ids is empty
+        inv_lines = self.invoice_line_ids.filtered(lambda l: not l.display_type)
+        if not inv_lines:
+            inv_lines = self.line_ids.filtered(lambda l: not l.display_type and l.display_type not in ('payment_term', 'tax') and (l.price_unit or l.quantity))
+        for inv_line in inv_lines:
+            price_subtotal = inv_line.price_subtotal or (inv_line.quantity * inv_line.price_unit)
+            price_total = inv_line.price_total or price_subtotal
             vat_amount = price_total - price_subtotal
 
-            tax_name = inv_line.tax_ids[0].name if inv_line.tax_ids else 'KHONGTHUE'
+            # Normalize tax name for MISA standard rates
+            tax_name = 'KHONGTHUE'
+            if inv_line.tax_ids:
+                first_tax = inv_line.tax_ids[0]
+                tax_amount = first_tax.amount
+                if tax_amount == 0.0:
+                    tax_name = '0%'
+                elif tax_amount == 5.0:
+                    tax_name = '5%'
+                elif tax_amount == 8.0:
+                    tax_name = '8%'
+                elif tax_amount == 10.0:
+                    tax_name = '10%'
+                else:
+                    tax_name = f"{int(tax_amount) if tax_amount.is_integer() else tax_amount}%"
+
+            qty = inv_line.quantity or 1.0
+            price_unit = inv_line.price_unit or (price_subtotal / qty if qty else 0.0)
+            gross_amount = qty * price_unit
+            disc_rate = inv_line.discount or 0.0
+            disc_amount = gross_amount * (disc_rate / 100.0) if disc_rate else 0.0
 
             lines_vals.append((0, 0, {
                 'line_number': line_num,
                 'sort_order': line_num,
                 'item_type': '1',
                 'item_code': inv_line.product_id.default_code or '',
-                'item_name': inv_line.name or inv_line.product_id.name or 'Item',
+                'item_name': (inv_line.name or '').split('\n')[0] or inv_line.product_id.name or 'Item',
                 'unit_name': inv_line.product_uom_id.name or '',
-                'quantity': inv_line.quantity,
-                'unit_price': inv_line.price_unit,
-                'amount_oc': inv_line.quantity * inv_line.price_unit,
-                'discount_rate': inv_line.discount,
-                'discount_amount_oc': (inv_line.quantity * inv_line.price_unit) * (inv_line.discount / 100.0) if inv_line.discount else 0.0,
+                'quantity': qty,
+                'unit_price': price_unit,
+                'amount_oc': gross_amount,
+                'discount_rate': disc_rate,
+                'discount_amount_oc': disc_amount,
                 'amount_without_vat_oc': price_subtotal,
                 'vat_rate_name': tax_name,
                 'vat_amount_oc': vat_amount,

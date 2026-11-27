@@ -7,12 +7,12 @@
             <list string="Digital Certificates" decoration-danger="not is_active_cert" decoration-success="is_active_cert">
                 <field name="name"/>
                 <field name="serial_number"/>
-                <field name="issuer"/>
-                <field name="valid_from"/>
-                <field name="valid_to"/>
-                <field name="sign_type"/>
+                <field name="issuer" optional="show"/>
+                <field name="valid_from" optional="hide"/>
+                <field name="valid_to" optional="show"/>
+                <field name="sign_type" optional="show"/>
                 <field name="is_active_cert" widget="boolean_toggle"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -35,13 +35,13 @@
                     <group>
                         <group string="Certificate Information">
                             <field name="serial_number"/>
-                            <field name="issuer"/>
-                            <field name="sign_type"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="issuer" optional="show"/>
+                            <field name="sign_type" optional="show"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                         </group>
                         <group string="Validity Period">
-                            <field name="valid_from"/>
-                            <field name="valid_to"/>
+                            <field name="valid_from" optional="hide"/>
+                            <field name="valid_to" optional="show"/>
                             <field name="is_active_cert" readonly="1"/>
                         </group>
                     </group>
@@ -57,10 +57,10 @@
             <search string="Search Digital Certificates">
                 <field name="name"/>
                 <field name="serial_number"/>
-                <field name="issuer"/>
+                <field name="issuer" optional="show"/>
                 <filter string="Valid Certificates" name="valid" domain="[('is_active_cert', '=', True)]"/>
                 <filter string="HSM / Remote Sign" name="hsm_sign" domain="[('sign_type', '=', '2')]"/>
-                <group expand="0" string="Group By">
+                <group name="group_by">
                     <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
                 </group>
             </search>
@@ -84,7 +84,7 @@
 
     <menuitem id="menu_misa_certificate"
               name="Digital Certificates"
-              parent="dn_misa_connector_base.menu_misa_root"
+              parent="dn_misa_connector_base.menu_misa_configuration"
               action="action_misa_certificate"
               sequence="25"/>
 </odoo>

@@ -1,3 +1,4 @@
+from . import misa_organization
 # -*- coding: utf-8 -*-
 from . import misa_inbot_document
 from . import misa_inbot_document_line

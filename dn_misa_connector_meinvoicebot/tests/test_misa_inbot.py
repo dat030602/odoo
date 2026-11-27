@@ -112,7 +112,7 @@ class TestMisaInbot(unittest.TestCase):
         # Line mock
         mock_line = MagicMock(spec=MisaInbotDocumentLine)
         mock_line.kind = '0'
-        mock_line.item_name = "Dịch vụ phần mềm"
+        mock_line.item_name = "Software Service"
         mock_line.unit_price = 1000000.0
         mock_line.quantity = 1.0
         mock_line.discount_amount = 0.0

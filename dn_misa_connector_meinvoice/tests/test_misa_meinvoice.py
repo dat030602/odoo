@@ -261,7 +261,7 @@ class TestMisaMeInvoice(unittest.TestCase):
     # 5. Test cau truc payload phat hanh HSM (SignType=2) va POS (SignType=5)
     # -------------------------------------------------------------------------
     def test_10_payload_structure_hsm(self):
-        """Test payload phát hành HSM (SignType=2)."""
+        """Test HSM publishing payload (SignType=2)."""
         mock_doc = MagicMock(spec=MisaEinvoiceDocument)
         mock_doc.ensure_one = MagicMock()
         mock_doc.ref_id = 'test-uuid-hsm-001'
@@ -297,7 +297,7 @@ class TestMisaMeInvoice(unittest.TestCase):
         mock_doc.total_vat_amount = 100000.0
         mock_doc.total_amount_oc = 1100000.0
         mock_doc.total_amount = 1100000.0
-        mock_doc.total_amount_in_words = 'Một triệu một trăm nghìn đồng'
+        mock_doc.total_amount_in_words = 'One million one hundred thousand VND'
         mock_doc.reference_type = '0'
         mock_doc.picking_id = False
         mock_doc.room_no = False
@@ -375,7 +375,7 @@ class TestMisaMeInvoice(unittest.TestCase):
             self.assertEqual(json_body['InvoiceData'][0]['RefID'], 'test-uuid-hsm-001')
 
     def test_11_payload_structure_pos_mtt(self):
-        """Test payload phát hành POS khởi tạo từ máy tính tiền (SignType=5)."""
+        """Test POS cash register publishing payload (SignType=5)."""
         mock_doc = MagicMock(spec=MisaEinvoiceDocument)
         mock_doc.ensure_one = MagicMock()
         mock_doc.sign_type = '5'

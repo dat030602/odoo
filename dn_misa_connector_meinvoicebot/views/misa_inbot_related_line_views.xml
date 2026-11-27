@@ -6,12 +6,12 @@
         <field name="arch" type="xml">
             <list string="INBOT Related Lines" create="false">
                 <field name="document_id"/>
-                <field name="rel_template_no"/>
+                <field name="rel_template_no" optional="show"/>
                 <field name="rel_series"/>
                 <field name="rel_invoice_no"/>
-                <field name="rel_invoice_date"/>
-                <field name="related_type"/>
-                <field name="original_inbot_id"/>
+                <field name="rel_invoice_date" optional="show"/>
+                <field name="related_type" optional="show"/>
+                <field name="original_inbot_id" optional="hide"/>
             </list>
         </field>
     </record>
@@ -24,12 +24,12 @@
                 <sheet>
                     <group>
                         <field name="document_id"/>
-                        <field name="rel_template_no"/>
+                        <field name="rel_template_no" optional="show"/>
                         <field name="rel_series"/>
                         <field name="rel_invoice_no"/>
-                        <field name="rel_invoice_date"/>
-                        <field name="related_type"/>
-                        <field name="original_inbot_id"/>
+                        <field name="rel_invoice_date" optional="show"/>
+                        <field name="related_type" optional="show"/>
+                        <field name="original_inbot_id" optional="hide"/>
                     </group>
                 </sheet>
             </form>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_misa_organization_tree" model="ir.ui.view">
+        <field name="name">misa.organization.list</field>
+        <field name="model">misa.organization</field>
+        <field name="arch" type="xml">
+            <list string="MISA Organizations">
+                <field name="org_code"/>
+                <field name="org_name"/>
+                <field name="org_id" optional="hide"/>
+                <field name="parent_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="number_of_invoice" optional="show"/>
+                <field name="number_inv_used" optional="show"/>
+                <field name="number_inv_still" optional="show"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_misa_organization_form" model="ir.ui.view">
+        <field name="name">misa.organization.form</field>
+        <field name="model">misa.organization</field>
+        <field name="arch" type="xml">
+            <form string="MISA Organization">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="org_name" class="oe_edit_only"/>
+                        <h1><field name="org_name" placeholder="Branch or organization name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Organization Identity">
+                            <field name="org_code"/>
+                            <field name="org_id" readonly="1"/>
+                            <field name="parent_id" optional="show"/>
+                            <field name="parent_org_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Package Quota">
+                            <field name="product_pack_code"/>
+                            <field name="status"/>
+                            <field name="start_date"/>
+                            <field name="expired_date"/>
+                            <field name="number_of_invoice" optional="show"/>
+                            <field name="number_inv_used" optional="show"/>
+                            <field name="number_inv_still" optional="show"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="MISA INBOT Connection" name="misa_inbot_connection">
+                            <group>
+                                <group string="Connection Credentials">
+                                    <field name="misa_inbot_tax_code"/>
+                                    <field name="misa_inbot_username"/>
+                                    <field name="misa_inbot_password" password="True"/>
+                                    <field name="misa_inbot_client_id"/>
+                                </group>
+                                <group string="Server Configuration">
+                                    <field name="misa_inbot_base_url"/>
+                                    <field name="misa_inbot_subscribers_id"/>
+                                    <field name="misa_inbot_jwt_token" readonly="1" password="True"/>
+                                    <field name="misa_inbot_token_expiry" readonly="1"/>
+                                </group>
+                            </group>
+                            <div class="mt-3">
+                                <button name="action_test_inbot_connection" string="Test INBOT Connection" type="object" class="btn-primary me-2"/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_misa_organization_search" model="ir.ui.view">
+        <field name="name">misa.organization.search</field>
+        <field name="model">misa.organization</field>
+        <field name="arch" type="xml">
+            <search string="Search MISA Organizations">
+                <field name="org_name"/>
+                <field name="org_code"/>
+                <field name="org_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group name="group_by">
+                    <filter string="Company" name="group_by_company" domain="[]" context="{'group_by': 'company_id'}"/>
+                    <filter string="Parent Organization" name="group_by_parent" domain="[]" context="{'group_by': 'parent_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_misa_organization" model="ir.actions.act_window">
+        <field name="name">MISA Organizations</field>
+        <field name="res_model">misa.organization</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_misa_organization_search"/>
+    </record>
+
+    <menuitem id="menu_misa_organization"
+              name="MISA Organizations"
+              parent="dn_misa_connector_base.menu_misa_configuration"
+              action="action_misa_organization"
+              sequence="10"/>
+</odoo>

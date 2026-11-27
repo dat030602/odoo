@@ -21,14 +21,14 @@ class MisaInbotSyncWizard(models.TransientModel):
     )
     organization_id = fields.Many2one(
         'misa.organization',
-        string='Organization / Branch',
+        string='MISA Organization',
         required=True,
         domain="[('company_id', '=', company_id)]"
     )
     invoice_direction = fields.Selection([
-        ('in_invoice', 'Inbound (Vendor Invoices - Đầu vào)'),
-        ('out_invoice', 'Outbound (Customer Invoices - Đầu ra)'),
-    ], string='Invoice Type', default='in_invoice', required=True)
+        ('in_invoice', 'Inbound Invoices'),
+        ('out_invoice', 'Outbound Invoices'),
+    ], string='Invoice Direction', default='in_invoice', required=True)
 
     from_date = fields.Date(
         string='From Date',
@@ -45,8 +45,8 @@ class MisaInbotSyncWizard(models.TransientModel):
         default=True,
         help='True: Filter by invoice_date. False: Filter by modified_date'
     )
-    take = fields.Integer(string='Batch Size (Take)', default=50, help='Max 100 per request')
-    skip = fields.Integer(string='Offset (Skip)', default=0)
+    take = fields.Integer(string='Batch Size', default=50, help='Max 100 per request')
+    skip = fields.Integer(string='Offset', default=0, help='Skip')
 
     @api.onchange('company_id')
     def _onchange_company_id(self):
@@ -81,7 +81,7 @@ class MisaInbotSyncWizard(models.TransientModel):
             'IsFilterInvDate': str(self.is_filter_inv_date).lower(),
         }
 
-        res = self.company_id._execute_inbot_api(endpoint, method='GET', params=params)
+        res = self.organization_id._execute_inbot_api(endpoint, method='GET', params=params)
         if not res.get('is_success'):
             raise UserError(_("Failed to fetch invoices from MISA INBOT: %s (%s)") % (res.get('error_message'), res.get('error_code')))
 

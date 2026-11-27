@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_meinvoice" model="ir.ui.view">
+        <field name="name">res.company.form.meinvoice</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="meInvoice Connection" name="misa_meinvoice_config">
+                    <group>
+                        <group string="meInvoice Credentials">
+                            <field name="misa_meinvoice_tax_code"/>
+                            <field name="misa_meinvoice_username"/>
+                            <field name="misa_meinvoice_password" password="True"/>
+                            <field name="misa_meinvoice_client_id"/>
+                            <field name="misa_meinvoice_client_secret" password="True"/>
+                            <field name="misa_meinvoice_device_id"/>
+                        </group>
+                        <group string="meInvoice 2FA">
+                            <field name="misa_meinvoice_user_id" readonly="1"/>
+                            <label for="misa_meinvoice_otp_code" string="OTP Code"/>
+                            <div class="o_row">
+                                <field name="misa_meinvoice_otp_code" placeholder="Enter OTP code..."/>
+                                <button name="action_verify_meinvoice_2fa" string="Verify 2FA" type="object" class="btn-secondary"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="meInvoice Configuration">
+                        <group>
+                            <field name="misa_meinvoice_base_url"/>
+                            <field name="misa_meinvoice_token" readonly="1" password="True"/>
+                            <field name="misa_meinvoice_token_draft" readonly="1" password="True"/>
+                            <field name="misa_meinvoice_token_expiry" readonly="1"/>
+                        </group>
+                        <group>
+                            <div class="mt-4">
+                                <button name="action_test_meinvoice_connection" string="Test meInvoice Connection" type="object" class="btn-primary me-2"/>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
