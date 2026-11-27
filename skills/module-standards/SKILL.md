@@ -1,12 +1,12 @@
 ---
 name: module-standards
 description: >-
-  Standards for dn_* Odoo modules: reads MODULE_PREFIX, AUTHOR, ODOO_VERSION
-  from .agents/.env.local; enforces one-model-per-file (py + xml), manifest
-  defaults (license LGPL-3, no website, free module by default), complete
-  English summary/description, and correct asset metadata. Required during
-  planning for any task that creates or modifies a dn_* module.
-globs: "addons/dn_*/**/*.{py,xml,csv,js,ts}"
+  Standards for custom Odoo modules matching MODULE_PREFIX: reads MODULE_PREFIX,
+  AUTHOR, ODOO_VERSION from .agents/.env.local in the current workspace; enforces
+  one-model-per-file (py + xml), manifest defaults (license LGPL-3, no website,
+  free module by default), complete English summary/description, and correct
+  asset metadata. Required during planning for any task that creates or modifies
+  a custom module matching MODULE_PREFIX.
 risk: safe
 ---
 
@@ -14,20 +14,20 @@ risk: safe
 
 ## Configuration Source
 
-All project-level defaults (module prefix, author, Odoo version) are defined in:
+All project-level defaults (module prefix, author, Odoo version) are defined in the current workspace at:
 
 ```
-/opt/odoo16/.agents/.env.local
+.agents/.env.local
 ```
 
-**Before starting any task on a `dn_*` module, read that file and use its values.**
-If the file is missing or a key is absent, fall back to the defaults shown below.
+**Before starting any task on a custom module, read `.agents/.env.local` from the current workspace root and use its values.**
+If the file is missing or a key is absent (`MODULE_PREFIX`, `AUTHOR`, `ODOO_VERSION`), stop and ask the user or check `odoo/release.py` for `ODOO_VERSION` rather than hardcoding defaults.
 
-| Key            | Default value | Purpose                              |
-|----------------|---------------|--------------------------------------|
-| `MODULE_PREFIX` | `dn_`        | Required prefix for module directory and technical name |
-| `AUTHOR`        | `Dyan`       | Value of `author` in every manifest  |
-| `ODOO_VERSION`  | `19.0`       | Target Odoo series for this workspace |
+| Key             | Purpose                                                 |
+|-----------------|---------------------------------------------------------|
+| `MODULE_PREFIX` | Required prefix for module directory and technical name |
+| `AUTHOR`        | Value of `author` in every manifest                     |
+| `ODOO_VERSION`  | Target Odoo series for this workspace                   |
 
 ---
 
@@ -44,8 +44,8 @@ Every module whose name begins with `MODULE_PREFIX` must follow these defaults u
 
 ```python
 {
-    'author': '<AUTHOR from .env.local>',   # e.g. 'Dyan'
-    'version': '<ODOO_VERSION from .env.local>.1.0',  # e.g. '19.0.1.0'
+    'author': '<AUTHOR from .env.local>',
+    'version': '<ODOO_VERSION from .env.local>.1.0',
     'license': 'LGPL-3',
     # Do not add a website key by default.
     # Free modules do not define price or currency.
@@ -114,7 +114,7 @@ views/
 ### Enforcement
 
 - When adding a new model: create `models/<model_name>.py` **and** `views/<model_name>_views.xml` as separate files.
-- When inheriting an existing Odoo model in a `dn_*` module: still create a dedicated pair of files for that model.
+- When inheriting an existing Odoo model in a `<MODULE_PREFIX>*` module: still create a dedicated pair of files for that model.
 - Never append a new model class to an existing model file.
 - Never append views for model A into the XML file of model B.
 
@@ -122,11 +122,11 @@ views/
 
 ## Review Checklist (must pass before finishing)
 
-Before finishing work on a `dn_*` module, verify all of the following. **None may be skipped.**
+Before finishing work on a `<MODULE_PREFIX>*` module, verify all of the following. **None may be skipped.**
 
-- [ ] The module directory starts with the `MODULE_PREFIX` value from `.env.local` (default: `dn_`).
-- [ ] The manifest `author` matches the `AUTHOR` value from `.env.local` (default: `Dyan`).
-- [ ] The manifest `version` starts with the `ODOO_VERSION` value from `.env.local` (default: `19.0`).
+- [ ] The module directory starts with the `MODULE_PREFIX` value from `.agents/.env.local`.
+- [ ] The manifest `author` matches the `AUTHOR` value from `.agents/.env.local`.
+- [ ] The manifest `version` starts with the `ODOO_VERSION` value from `.agents/.env.local`.
 - [ ] No `website` key was added without an explicit request.
 - [ ] The module is free and does not define paid-app metadata (unless explicitly requested).
 - [ ] `summary` and `description` are complete, accurate, and written in English.

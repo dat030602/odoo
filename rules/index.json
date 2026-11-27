@@ -1,9 +1,9 @@
 [
   {
-    "id": "mjb_rule",
-    "name": "MJB Development Rules & Workflow",
-    "file": "rules/mjb_rule.md",
-    "description": "MASTER workflow rule. Defines the 5-step execution workflow (Plan → Code → Review → Test → Summary), Subagent-First Policy, Task Classification (Type A: field-only vs Type B: logic change), and the mandatory PRE-EXECUTION GATE (skill lookup + subagent lookup + no-wandering rule). Read this FIRST for any Odoo task."
+    "id": "subagent-routing",
+    "name": "Subagent Routing + Anti-Fabrication",
+    "file": "rules/subagent-routing.md",
+    "description": "MASTER workflow rule. Defines the always-on anti-fabrication gate, skills_index.json lookup, tier classification (Q/T/S/M/L), and planner-first routing. Points to .agents/skills/odoo-routing/SKILL.md for full pipeline rules."
   },
   {
     "id": "coding-style",

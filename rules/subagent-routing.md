@@ -51,7 +51,7 @@ The coordinator (you) must follow the planner's checklist exactly. Do not add or
 All detailed operational rules (skills index usage, stage separation, Chrome DevTools UI check,
 stage gates, failure loops, skill discovery, subagent selection, delegation hygiene) are in:
 
-**`/opt/odoo19/.agents/skills/odoo-routing/SKILL.md`**
+**`.agents/skills/odoo-routing/SKILL.md`** (relative to the current workspace root)
 
 The planner must read this skill before producing any checklist.
 The coordinator must follow these rules when dispatching subagents.

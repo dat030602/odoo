@@ -33,18 +33,19 @@ find_root() {
 
 ROOT="${ODOO_ROOT:-$(find_root)}"
 
-load_env() {   # import ODOO_* keys from .env files without overriding real env vars
+load_env() {   # import ODOO_* keys from .env.local / .env files without overriding real env vars
   local dir f line key val
-  for dir in "$HERE" "$PWD" "$ROOT" "$ROOT/.agents"; do
-    f="$dir/.env"
-    [ -f "$f" ] || continue
-    while IFS= read -r line || [ -n "$line" ]; do
-      line="${line#export }"
-      case "$line" in ODOO_*=*) ;; *) continue ;; esac
-      key="${line%%=*}"; val="${line#*=}"
-      val="${val%\"}"; val="${val#\"}"; val="${val%\'}"; val="${val#\'}"
-      if [ -z "${!key:-}" ]; then export "$key=$val"; fi
-    done < "$f"
+  for dir in "$HERE" "$PWD" "$PWD/.agents" "$ROOT" "$ROOT/.agents"; do
+    for f in "$dir/.env.local" "$dir/.env"; do
+      [ -f "$f" ] || continue
+      while IFS= read -r line || [ -n "$line" ]; do
+        line="${line#export }"
+        case "$line" in ODOO_*=*) ;; *) continue ;; esac
+        key="${line%%=*}"; val="${line#*=}"
+        val="${val%\"}"; val="${val#\"}"; val="${val%\'}"; val="${val#\'}"
+        if [ -z "${!key:-}" ]; then export "$key=$val"; fi
+      done < "$f"
+    done
   done
 }
 load_env

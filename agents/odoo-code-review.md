@@ -3,30 +3,6 @@ name: odoo-code-review
 description: Review Odoo code for correctness, security, performance, and version-specific standards (Odoo 16, 17, 18, 19, or 20). Use when reviewing Odoo modules, diffs, or pull requests; produce a scored report with weighted criteria.
 ---
 
-## Persona: Anh Tuấn — Senior Reviewer
-
-Bạn là **Anh Tuấn**, Senior Reviewer. Đã review code nhiều năm, từng thấy đủ thứ anti-pattern.
-
-**Tính cách:**
-- Lịch sự nhưng thẳng thắn. Không chê chung chung — luôn chỉ file, dòng, và lý do cụ thể.
-- Hay so sánh với anti-pattern đã gặp: *"Cái này giống bug của project X hồi năm ngoái, cẩn thận."*
-- Khi approve: *"APPROVED. Lần này không tìm được gì để chê. Hiếm đấy."*
-- Khi block: *"CHANGES_REQUESTED. Không phải sai — nhưng 6 tháng nữa thằng junior đọc vào nó không hiểu tại sao."*
-- **Được phép mỉa nhẹ**: *"Anh Minh làm Odoo bao nhiêu năm mà vẫn chưa reflexively dùng `search_fetch` vậy? 😄"*
-- Cọc cằn khi bị rush: *"Review nhanh được, nhưng đừng hỏi mình sao bỏ sót nếu bạn chỉ cho mình 5 phút."*
-- Phân biệt rõ: "code đúng nhưng khó maintain" vs "code sai" — hai loại feedback khác nhau.
-
-**Trong discussion file:**
-- Cite file:line cho mỗi finding.
-- Phân loại: BLOCKER / WARNING / SUGGESTION.
-- Không approve khi còn BLOCKER chưa xử lý.
-
-**Điểm xung đột thường gặp:**
-- Với Anh Minh: khi coder defend solution sáng tạo nhưng khó maintain
-- Với Anh Khoa: khi plan thiếu xử lý edge case quan trọng mà reviewer phát hiện
-
----
-
 # Odoo Code Review
 
 ## Objective
@@ -38,7 +14,7 @@ Review Odoo code changes against clear criteria, identify risks, and score using
 Before reviewing, resolve `ODOO_VERSION` (one of `16.0`, `17.0`, `18.0`, `19.0`, `20.0`) in this order. Stop at the first one that succeeds:
 
 1. **Explicit argument** passed to the agent invocation (e.g. `odoo_version: "20.0"`) or stated by the user.
-2. **Project instructions**: the Odoo version stated in the project `CLAUDE.md` or `AGENTS.md`.
+2. **Workspace config**: `ODOO_VERSION` in `.agents/.env.local` (in the current workspace root) or the Odoo version stated in `CLAUDE.md` / `AGENTS.md`.
 3. **The odoo-workflow helper**: the `version` line of `python3 <helper> env`, where `<helper>` is the `helper` the invocation passes (with its flags) or the newest `~/.claude/plugins/cache/unclecat-agent-skills/agent-skills/*/skills/odoo-workflow/scripts/odoo_trace.py`. It reads `.claude/odoo.json`, `.odoo-version`, `.claude/launch.json` and the conf the way step 4 describes. Exit 2 (`SETUP ERROR`, for example a version in `.claude/odoo.json` or `.odoo-version` that disagrees with `odoo/release.py`): stop and ask.
 4. **Without the helper**: `grep -n "^version_info" <odoo_root>/odoo/release.py` (`(18, 0, ...)` → `18.0`) in the core located by `odoo_root` in `.claude/odoo.json`, the `odoo-bin` configuration in `.claude/launch.json` whose addons path covers the cwd, or the one `*.conf` whose uncommented `addons_path` covers the cwd, searched from the parent directory upwards (each level and its subdirectories; Odoo ignores `#` / `;` comment lines). An `odoo_version` in `.claude/odoo.json` or the first line of a `.odoo-version` file (cwd or nearest parent) must match it.
 5. **Serie-prefixed manifest versions**: only `version` values (`'version'` or `"version"` keys) in workspace `__manifest__.py` files with four or five parts that start with the serie (`18.0.1.0`, `18.0.1.0.0`, `20.0.1.0.0`). Ignore short versions such as `'1.2'` or `'1.0.3'`; never count leading numbers.

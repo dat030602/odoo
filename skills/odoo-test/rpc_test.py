@@ -64,26 +64,28 @@ def _parse_env_line(line):
 
 
 def load_env():
-    """Load ODOO_* keys from .env files. Real environment variables always win."""
+    """Load ODOO_* keys from .env.local / .env files. Real environment variables always win."""
     dirs = []
     if os.environ.get("ODOO_ROOT"):
-        dirs.append(Path(os.environ["ODOO_ROOT"]))
-    dirs += [HERE, Path.cwd()] + list(HERE.parents)[:4]
+        root = Path(os.environ["ODOO_ROOT"])
+        dirs.extend([root / ".agents", root])
+    dirs += [HERE, Path.cwd() / ".agents", Path.cwd()] + list(HERE.parents)[:4]
     seen = set()
     for directory in dirs:
-        path = directory / ".env"
-        try:
-            key = str(path.resolve())
-            if key in seen or not path.is_file():
+        for filename in (".env.local", ".env"):
+            path = directory / filename
+            try:
+                key = str(path.resolve())
+                if key in seen or not path.is_file():
+                    continue
+                seen.add(key)
+                text = path.read_text(encoding="utf-8")
+            except OSError:
                 continue
-            seen.add(key)
-            text = path.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        for line in text.splitlines():
-            parsed = _parse_env_line(line)
-            if parsed and parsed[0].startswith("ODOO_"):
-                os.environ.setdefault(*parsed)
+            for line in text.splitlines():
+                parsed = _parse_env_line(line)
+                if parsed and parsed[0].startswith("ODOO_"):
+                    os.environ.setdefault(*parsed)
 
 
 def first_env(*names, default=None):

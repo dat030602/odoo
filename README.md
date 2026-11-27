@@ -22,15 +22,17 @@ This folder contains the AI agent configuration for the Odoo workspace: rules, a
 │
 ├── rules/                  # Always-on rules loaded for every agent
 │   ├── subagent-routing.md # Mandatory 4-stage pipeline (PLAN→EXECUTE→REVIEW→TEST)
-│   ├── dn-module-standards.md  # Module prefix, author, version, file structure
 │   ├── coding-style.md     # Import order, naming conventions
 │   └── security.md         # Security checklist applied to every commit
 │
 └── skills/                 # Optional knowledge packs loaded on demand
+    ├── module-standards/   # Module prefix, author, version, file structure (reads .env.local)
+    ├── odoo-16.0/          # Odoo 16 reference guides
     ├── odoo-17.0/          # Odoo 17 reference guides (models, views, security, …)
     ├── odoo-18.0/          # Odoo 18 reference guides
-    ├── odoo-19.0/          # Odoo 19 reference guides  ← active version
+    ├── odoo-19.0/          # Odoo 19 reference guides
     ├── odoo-20.0/          # Odoo 20 reference guides
+    ├── odoo-routing/       # Full pipeline rules loaded by planner
     ├── odoo-commit/        # Commit message conventions (Odoo git style)
     ├── odoo-module-index-html/  # Guide for static/description/index.html
     ├── odoo-test/          # Unit test runner, XML-RPC scenarios, multi-user test patterns
