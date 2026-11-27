@@ -136,3 +136,6 @@ Before finishing work on a `<MODULE_PREFIX>*` module, verify all of the followin
 - [ ] No `.py` file contains more than one model class.
 - [ ] No XML file mixes views from more than one model.
 - [ ] All new model files are imported in `models/__init__.py` and listed in the manifest `data`.
+- [ ] Manifest data files are ordered by dependency: actions/models must be defined BEFORE views or buttons that reference them.
+- [ ] No deprecated fields used in XML domains: `account.account.deprecated` (use `active`), `account.account.company_id` (use `company_ids`), `ir.cron.numbercall`, `res.groups.category_id`.
+- [ ] Module MUST be installed/upgraded and tested on the database defined by `DATABASE_TEST` in `.agents/.env.local` to verify zero RPC/ParseError.

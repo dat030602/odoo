@@ -719,3 +719,16 @@ need to split logic inside a single script.
   `major_version = '17.0'`.
 - External: [`odoo-upgrade-util`](https://github.com/odoo/upgrade-util) — the
   Odoo-maintained helper library loaded via the `odoo.upgrade` namespace.
+
+
+### Breaking Changes Checklist (Crucial for DB Installation)
+
+- **Email Tools**: Import from `odoo.tools.mail` for email regex/splitting helpers.
+- **ir.cron**: Check `<field name="numbercall">` deprecation.
+- **res.groups**: In modern Odoo, `category_id` and `users` fields have changed.
+- **account.account**: In domains, do not use `('deprecated', '=', False)` or `('company_id', '=', ...)`. Use `active` and `company_ids`.
+- **Manifest Order**: Ensure any action referenced by a smart button (`%(action_id)d`) is loaded BEFORE the view containing the button.
+- **Mandatory Installation Test**: Always verify module installation on the live database specified by `DATABASE_TEST` in `.agents/.env.local`.
+
+- **OWL View Widgets**: Legacy widgets (`<widget name="..."/>`) relying on `view_widgets` registry or legacy `web.rpc`/jQuery dialogs must be converted into standard Odoo Server Actions (`type: 'ir.actions.act_url'`) or modern OWL components to prevent `KeyNotFoundError: Cannot find key in view_widgets registry`.
+- **Company Default Method**: `res.company._company_default_get(...)` was deprecated and removed. Always use `default=lambda self: self.env.company` (or `self.env.company.id`) for Many2one fields referencing `res.company`.
