@@ -27,17 +27,17 @@ class ViettelSinvoice(models.Model):
     
     @api.model
     def _default_journal(self):
-        if self._context.get('default_journal_id', False):
-            return self.env['account.journal'].browse(self._context.get('default_journal_id'))
-        inv_type = self._context.get('type', 'out_invoice')
+        if self.env.context.get('default_journal_id', False):
+            return self.env['account.journal'].browse(self.env.context.get('default_journal_id'))
+        inv_type = self.env.context.get('type', 'out_invoice')
         inv_types = inv_type if isinstance(inv_type, list) else [inv_type]
-        company_id = self._context.get('company_id', self.env.company.id)
+        company_id = self.env.context.get('company_id', self.env.company.id)
         domain = [
             ('type', 'in', [TYPE2JOURNAL[ty] for ty in inv_types if ty in TYPE2JOURNAL]),
             ('company_id', '=', company_id),
         ]
         company_currency_id = self.env['res.company'].browse(company_id).currency_id.id
-        currency_id = self._context.get('default_currency_id') or company_currency_id
+        currency_id = self.env.context.get('default_currency_id') or company_currency_id
         currency_clause = [('currency_id', '=', currency_id)]
         if currency_id == company_currency_id:
             currency_clause = ['|', ('currency_id', '=', False)] + currency_clause
@@ -56,7 +56,7 @@ class ViettelSinvoice(models.Model):
     user_id = fields.Many2one('res.users', string='Salesperson', readonly=True, default=lambda self: self.env.user, copy=False)
     name = fields.Char(string='Reference/Description', copy=False)
     currency_id = fields.Many2one('res.currency', string='Currency',
-        required=True, readonly=True, states={'draft': [('readonly', False)]},
+        required=True, readonly=True,
         default=_default_currency, tracking=True)
     partner_vat_id = fields.Many2one('res.partner', 'Customer')
     sinvoice_data_ids = fields.One2many('viettel.sinvoice.data', 'sinvoice_id')#Dữ liệu để đẩy lên
@@ -76,15 +76,15 @@ class ViettelSinvoice(models.Model):
             ('in_refund', 'Vendor Credit Note'),
             ('out_receipt', 'Sales Receipt'),
             ('in_receipt', 'Purchase Receipt'),
-        ], readonly=True, states={'draft': [('readonly', False)]}, index=True, change_default=True,
-        default=lambda self: self._context.get('type', 'out_invoice'),
+        ], readonly=True, index=True, change_default=True,
+        default=lambda self: self.env.context.get('type', 'out_invoice'),
         tracking=True)
     journal_id = fields.Many2one('account.journal', string='Journal',
-        required=True, readonly=True, states={'draft': [('readonly', False)]},
+        required=True, readonly=True,
         default=_default_journal,
         domain="[('type', 'in', {'out_invoice': ['sale'], 'out_refund': ['sale'], 'in_refund': ['purchase'], 'in_invoice': ['purchase']}.get(type, [])), ('company_id', '=', company_id)]")
     fiscal_position_id = fields.Many2one('account.fiscal.position', string='Fiscal Position', 
-        readonly=True, states={'draft': [('readonly', False)]})
+        readonly=True)
     state = fields.Selection([
                     ('draft', 'Original invoice'),
                     ('confirm', 'Confirmed'),
@@ -177,19 +177,7 @@ class ViettelSinvoice(models.Model):
                 record.attachment_ids = [(6, 0, [])]
 
     def get_partner_address(self, partner):
-        address = ''
-        if partner:
-            if partner.street:
-                address += partner.street
-            if partner.wards_id:
-                address += len(address) > 0 and ', ' + partner.wards_id.name or partner.wards_id.name
-            if partner.district_id:
-                address += len(address) > 0 and ', ' + partner.district_id.name or partner.district_id.name
-            if partner.state_id:
-                address += len(address) > 0 and ', ' + partner.state_id.name or partner.state_id.name
-            if partner.country_id:
-                address += len(address) > 0 and ', ' + partner.country_id.name or partner.country_id.name
-        return address
+        return partner.contact_address_complete or '' if partner else ''
 
     @api.onchange('partner_vat_id')    
     def change_id_partner_vat(self):

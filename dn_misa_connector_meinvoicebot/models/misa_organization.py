@@ -54,9 +54,10 @@ class MisaOrganization(models.Model):
     misa_inbot_jwt_token = fields.Char(string='JWT Token', readonly=True)
     misa_inbot_token_expiry = fields.Datetime(string='Token Expiry', readonly=True)
 
-    _sql_constraints = [
-        ('org_company_uniq', 'unique(org_id, company_id)', 'Organization ID must be unique per Company!')
-    ]
+    _org_company_uniq = models.Constraint(
+        'UNIQUE(org_id, company_id)',
+        'Organization ID must be unique per Company!',
+    )
 
     @api.depends('org_name', 'org_code')
     def _compute_name(self):

@@ -66,7 +66,7 @@ class AccountMove(models.Model):
             'buyer_tax_code': (partner.vat or '').strip(),
             'buyer_address': partner.contact_address or '',
             'buyer_full_name': partner.name or '',
-            'buyer_phone_number': partner.phone or partner.mobile or '',
+            'buyer_phone_number': partner.phone or '',
             'buyer_email': partner.email or '',
             'buyer_bank_account': partner.bank_ids[0].acc_number if partner.bank_ids else '',
             'buyer_bank_name': partner.bank_ids[0].bank_name if partner.bank_ids else '',
@@ -77,9 +77,9 @@ class AccountMove(models.Model):
         lines_vals = []
         line_num = 1
         # Extract invoice lines, or fall back to credit/income lines if invoice_line_ids is empty
-        inv_lines = self.invoice_line_ids.filtered(lambda l: not l.display_type)
+        inv_lines = self.invoice_line_ids.filtered(lambda l: l.display_type in (False, 'product'))
         if not inv_lines:
-            inv_lines = self.line_ids.filtered(lambda l: not l.display_type and l.display_type not in ('payment_term', 'tax') and (l.price_unit or l.quantity))
+            inv_lines = self.line_ids.filtered(lambda l: l.display_type in (False, 'product') and (l.price_unit or l.quantity))
         for inv_line in inv_lines:
             price_subtotal = inv_line.price_subtotal or (inv_line.quantity * inv_line.price_unit)
             price_total = inv_line.price_total or price_subtotal

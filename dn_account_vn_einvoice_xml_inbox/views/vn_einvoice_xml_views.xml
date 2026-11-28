@@ -24,6 +24,7 @@
             <form string="VN E-Invoice XML">
                 <header>
                     <button name="action_parse_xml" string="Parse XML" type="object" class="btn-primary" invisible="state not in ('draft', 'error')"/>
+                    <button name="action_create_vendor" string="Create Vendor" type="object" class="btn-secondary" invisible="partner_id or (not seller_tax_code and not seller_name)"/>
                     <button name="action_match_po" string="3-Way Match PO" type="object" class="btn-primary" invisible="state not in ('parsed', 'matched')"/>
                     <button name="action_create_bill" string="Create Vendor Bill" type="object" class="btn-primary" invisible="state not in ('parsed', 'matched') or move_id"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,parsed,matched,billed"/>
@@ -55,17 +56,18 @@
                             <field name="line_ids">
                                 <list editable="bottom">
                                     <field name="sequence" widget="handle"/>
+                                    <field name="currency_id" column_invisible="1"/>
                                     <field name="product_name"/>
                                     <field name="product_id"/>
                                     <field name="uom_name"/>
                                     <field name="uom_id"/>
                                     <field name="quantity"/>
-                                    <field name="price_unit"/>
+                                    <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                     <field name="tax_rate_label"/>
-                                    <field name="tax_amount"/>
-                                    <field name="price_subtotal"/>
+                                    <field name="tax_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                                    <field name="price_subtotal" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                     <field name="purchase_line_id"/>
-                                    <field name="price_variance"/>
+                                    <field name="price_variance" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                     <field name="match_state" widget="badge"/>
                                 </list>
                             </field>

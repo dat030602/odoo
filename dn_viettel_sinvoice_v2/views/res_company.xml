@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <notebook position="inside">
                 <page string="Viettel S-Invoice" name="vsi" groups="base.group_system">
-                    <div attrs="{'invisible': [('vsi_connected','=',False)]}">
+                    <div invisible="not vsi_connected">
                         <button name="vsi_get_customer_fields"  string="Lấy thông tin trường động" type="object" class="oe_highlight"/>
                     </div>
                     <group>

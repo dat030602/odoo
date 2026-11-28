@@ -110,7 +110,7 @@
 		                                <field name="product_uom_id" groups="uom.group_uom"/>
 		                                <field name="price_unit" string="Price"/>
 										<field name="discount"/>
-		                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" context="{'type':parent.type, 'tree_view_ref': 'account.account_tax_view_tree', 'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use', '=', 'sale')]"/>
+		                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" context="{'type':parent.type, 'list_view_ref': 'account.account_tax_view_tree', 'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use', '=', 'sale')]"/>
 		                                <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
 		                                <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included"/>
 		                                <field name="currency_id" invisible="1"/>
@@ -132,7 +132,7 @@
                                             <group>
                                                 <field name="quantity"/>
                                                 <field name="price_unit" string="Price"/>
-                                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" context="{'type':parent.type, 'tree_view_ref': 'account.account_tax_view_tree', 'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use', '=', 'sale')]"/>
+                                                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}" context="{'type':parent.type, 'list_view_ref': 'account.account_tax_view_tree', 'search_view_ref': 'account.account_tax_view_search'}" domain="[('type_tax_use', '=', 'sale')]"/>
                                                 <field name="price_subtotal" string="Subtotal" groups="account.group_show_line_subtotals_tax_excluded"/>
                                                 <field name="price_total" string="Total" groups="account.group_show_line_subtotals_tax_included"/>
                                             </group>

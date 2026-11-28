@@ -1,0 +1,283 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dn_account_vn_einvoice_xml_inbox
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 15:42+0000\n"
+"PO-Revision-Date: 2026-11-27 15:42+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.actions.act_window,name:dn_account_vn_einvoice_xml_inbox.action_vn_einvoice_xml
+#: model:ir.ui.menu,name:dn_account_vn_einvoice_xml_inbox.menu_vn_einvoice_xml
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_list
+msgid "VN E-Invoice XML Inbox"
+msgstr "Hộp thư XML Hóa đơn điện tử VN"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "VN E-Invoice XML"
+msgstr "XML Hóa đơn điện tử VN"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_search
+msgid "Search VN E-Invoices"
+msgstr "Tìm kiếm Hóa đơn điện tử VN"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "Parse XML"
+msgstr "Phân tích XML"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "Create Vendor"
+msgstr "Tạo Nhà cung cấp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "3-Way Match PO"
+msgstr "Đối chiếu 3 chiều PO"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "Create Vendor Bill"
+msgstr "Tạo Hóa đơn mua hàng"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "Lines"
+msgstr "Chi tiết"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_form
+msgid "Signature"
+msgstr "Chữ ký số"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model,name:dn_account_vn_einvoice_xml_inbox.model_vn_einvoice_xml
+msgid "Vietnamese E-Invoice XML"
+msgstr "XML Hóa đơn điện tử Việt Nam"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model,name:dn_account_vn_einvoice_xml_inbox.model_vn_einvoice_xml_line
+msgid "Vietnamese E-Invoice XML Line"
+msgstr "Dòng XML Hóa đơn điện tử Việt Nam"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__name
+msgid "Reference"
+msgstr "Số tham chiếu"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__company_id
+msgid "Company"
+msgstr "Công ty"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__state__draft
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_search
+msgid "Draft"
+msgstr "Nháp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__state__parsed
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_search
+msgid "Parsed"
+msgstr "Đã phân tích"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__state__matched
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__match_status__matched
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml_line__match_state__matched
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_search
+msgid "Matched"
+msgstr "Đã khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__state__billed
+#: model_terms:ir.ui.view,arch_db:dn_account_vn_einvoice_xml_inbox.view_vn_einvoice_xml_search
+msgid "Billed"
+msgstr "Đã tạo hóa đơn"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__state__error
+msgid "Error"
+msgstr "Lỗi"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__xml_file
+msgid "XML File"
+msgstr "Tệp XML"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__xml_filename
+msgid "XML Filename"
+msgstr "Tên tệp XML"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__seller_tax_code
+msgid "Seller Tax Code"
+msgstr "Mã số thuế người bán"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__seller_name
+msgid "Seller Name"
+msgstr "Tên người bán"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__invoice_series
+msgid "Invoice Series"
+msgstr "Ký hiệu hóa đơn"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__invoice_number
+msgid "Invoice Number"
+msgstr "Số hóa đơn"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__invoice_date
+msgid "Invoice Date"
+msgstr "Ngày hóa đơn"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__currency_id
+msgid "Currency"
+msgstr "Tiền tệ"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__amount_untaxed
+msgid "Untaxed Amount"
+msgstr "Tiền trước thuế"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__amount_tax
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__tax_amount
+msgid "Tax Amount"
+msgstr "Tiền thuế"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__amount_total
+msgid "Total Amount"
+msgstr "Tổng tiền"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__partner_id
+msgid "Vendor"
+msgstr "Nhà cung cấp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__move_id
+msgid "Vendor Bill"
+msgstr "Hóa đơn mua hàng"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__signature_valid
+msgid "Signature Valid"
+msgstr "Chữ ký hợp lệ"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__signature_info
+msgid "Signature Info"
+msgstr "Thông tin chữ ký"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__match_status
+msgid "3-Way Match Status"
+msgstr "Trạng thái đối chiếu 3 chiều"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__match_status__unmatched
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml_line__match_state__unmatched
+msgid "Unmatched"
+msgstr "Chưa khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__match_status__partial
+msgid "Partial Match"
+msgstr "Khớp một phần"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml__match_status__mismatch
+#: model:ir.model.fields.selection,name:dn_account_vn_einvoice_xml_inbox.selection__vn_einvoice_xml_line__match_state__mismatch
+msgid "Mismatch"
+msgstr "Sai lệch"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml__line_ids
+msgid "Invoice Lines"
+msgstr "Chi tiết hóa đơn"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__product_name
+msgid "Product Name"
+msgstr "Tên hàng hóa/dịch vụ"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__product_id
+msgid "Matched Product"
+msgstr "Sản phẩm khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__uom_name
+msgid "UoM Name"
+msgstr "ĐVT (XML)"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__uom_id
+msgid "Matched UoM"
+msgstr "ĐVT khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__quantity
+msgid "Quantity"
+msgstr "Số lượng"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__price_unit
+msgid "Unit Price"
+msgstr "Đơn giá"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__tax_rate_label
+msgid "Tax Rate Label"
+msgstr "Thuế suất"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__price_subtotal
+msgid "Subtotal"
+msgstr "Thành tiền"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__purchase_line_id
+msgid "Matched PO Line"
+msgstr "Dòng PO khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__match_state
+msgid "Match State"
+msgstr "Trạng thái khớp"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: model:ir.model.fields,field_description:dn_account_vn_einvoice_xml_inbox.field_vn_einvoice_xml_line__price_variance
+msgid "Price Variance"
+msgstr "Chênh lệch giá"
+
+#. module: dn_account_vn_einvoice_xml_inbox
+#: code:addons/dn_account_vn_einvoice_xml_inbox/models/vn_einvoice_xml.py:0
+msgid "Seller Tax Code or Seller Name is required to create a vendor."
+msgstr "Cần có Mã số thuế người bán hoặc Tên người bán để tạo nhà cung cấp."

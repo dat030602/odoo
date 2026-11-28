@@ -68,7 +68,7 @@ class SinvoiceEdit(models.TransientModel):
     def default_get(self, fields):
         
         rec = super(SinvoiceEdit, self).default_get(fields)
-        invoice_edit = self._context.get('active_id')
+        invoice_edit = self.env.context.get('active_id')
         account_invoice_line = self.env['viettel.sinvoice.line']
         sinvoice_line_id = account_invoice_line.browse(invoice_edit)
         sinvoice_id = sinvoice_line_id.sinvoice_id
@@ -541,7 +541,7 @@ class AccountInvoiceDataEdit(models.TransientModel):
             if res.sinvoice_id.currency_id and res.sinvoice_id.currency_id != res.sinvoice_id.company_id.currency_id:
                 currency = res.sinvoice_id.currency_id
                 date = res.sinvoice_id.date
-                price_subtotal_signed = currency._convert(price_subtotal_signed, res.sinvoice_id.company_id.currency_id, res.company_id or res.env.user.company_id, date or fields.Date.today())
+                price_subtotal_signed = currency._convert(price_subtotal_signed, res.sinvoice_id.company_id.currency_id, res.company_id or res.env.company, date or fields.Date.today())
             sign = res.sinvoice_id.type in ['in_refund', 'out_refund'] and -1 or 1
             res.price_subtotal_signed = price_subtotal_signed * sign
     
@@ -571,7 +571,7 @@ class AccountInvoiceDataEdit(models.TransientModel):
         store=True, readonly=True, compute='_compute_price',
         help="Total amount in the currency of the company, negative for credit note.")
     account_id = fields.Many2one('account.account', string='Account',
-        readonly=True, states={'draft': [('readonly', False)]},
+        readonly=True,
         domain=[('account_type', '!=', 'off_balance')], help="The partner account used for this invoice.")
     company_id = fields.Many2one('res.company', string='Company',
         related='sinvoice_id.company_id', store=True, readonly=True, related_sudo=False)
@@ -645,7 +645,7 @@ class AccountInvoiceDataEdit(models.TransientModel):
         """ Used in on_change to set taxes and price"""
         self.ensure_one()
         # Keep only taxes of the company
-        company_id = self.company_id or self.env.user.company_id
+        company_id = self.company_id or self.env.company
         if self.sinvoice_id.type in ('out_invoice', 'out_refund'):
             taxes = self.product_id.taxes_id.filtered(lambda r: r.company_id == company_id) or self.account_id.tax_ids or self.sinvoice_id.company_id.account_sale_tax_id
         else:
@@ -666,7 +666,7 @@ class AccountInvoiceDataEdit(models.TransientModel):
         currency = self.sinvoice_id.currency_id
         if company and currency:
             if company.currency_id != currency:
-                self.price_unit = self.price_unit * currency.with_context(dict(self._context or {}, date=self.sinvoice_id.date_invoice)).rate
+                self.price_unit = self.price_unit * currency.with_context(dict(self.env.context or {}, date=self.sinvoice_id.date_invoice)).rate
                 
     def _get_invoice_line_name_from_product(self):
         """ Returns the automatic name to give to the invoice line depending on

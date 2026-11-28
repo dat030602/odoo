@@ -710,6 +710,7 @@ class MisaEinvoiceDocument(models.Model):
         res = self.company_id._misa_request(
             service_type='meinvoice',
             endpoint='invoice/unpublishview',
+            base_url=self.company_id.misa_meinvoice_base_url,
             method='POST',
             headers=headers,
             json_data=body,

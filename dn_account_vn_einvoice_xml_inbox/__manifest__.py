@@ -13,6 +13,7 @@ Vietnamese E-Invoice (Circular 78/2021/TT-BTC & Decree 123/2020/ND-CP) XML Inbox
     """,
     'author': 'Majorbird',
     'license': 'LGPL-3',
+    'images': ['static/description/banner.png'],
     'depends': ['account', 'purchase', 'stock', 'uom', 'mail'],
     'data': [
         'security/ir.model.access.csv',

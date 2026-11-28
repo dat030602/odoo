@@ -16,8 +16,8 @@ class SinvoiceCancel(models.Model):
     additionalReferenceDesc = fields.Char('Additional Reference Desc',required=True)
 
     def do_cancel(self):
-        active_model = self._context.get('active_model')
-        active_model_id = self.env[active_model].browse(self._context.get('active_id'))
+        active_model = self.env.context.get('active_model')
+        active_model_id = self.env[active_model].browse(self.env.context.get('active_id'))
         if active_model_id:
             data_cancel = {
                 "reason": self.reason,

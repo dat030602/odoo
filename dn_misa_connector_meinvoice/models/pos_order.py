@@ -70,7 +70,7 @@ class PosOrder(models.Model):
             'buyer_tax_code': (partner.vat or '').strip() if partner else '',
             'buyer_address': buyer_address,
             'buyer_full_name': partner.name if partner else _('Retail Customer'),
-            'buyer_phone_number': (partner.phone or partner.mobile) if partner else '',
+            'buyer_phone_number': partner.phone if partner else '',
             'buyer_email': partner.email if partner else '',
             'payment_method_name': 'TM/CK',
         }

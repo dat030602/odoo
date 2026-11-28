@@ -163,7 +163,7 @@ class AccountSinvoiceLine(models.Model):
                 raise UserError("Exchange invoice Errors: (%s)" % (response['error']))
     
     def get_invoice_pdf_file(self, exchange_file = False):
-        self = self.with_context(clean_context(self._context))
+        self = self.with_context(clean_context(self.env.context))
         for sinvoice_line in self:
             invoice = sinvoice_line.sinvoice_id
             config_id = invoice.config_id
@@ -244,7 +244,7 @@ class AccountSinvoiceLine(models.Model):
                             'res_id': self.id,
                         }
         
-                        attachment_id = self.env['ir.attachment'].with_context(clean_context(self._context)).create(attachment)
+                        attachment_id = self.env['ir.attachment'].with_context(clean_context(self.env.context)).create(attachment)
                     else:
                         attachment_id.write({
                             'datas': fileToBytes,

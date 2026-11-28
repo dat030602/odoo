@@ -4,17 +4,143 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 00:00+0000\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"POT-Creation-Date: 2026-11-27 15:58+0000\n"
+"PO-Revision-Date: 2026-11-27 15:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_xu_ly__0
+msgid "0 - Unprocessed"
+msgstr "Chưa xử lý"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__1
+msgid "1 - New"
+msgstr "Mới lập"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__seller_risk_status__1
+msgid "1 - Normal (No Risk)"
+msgstr "Bình thường"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__1
+msgid "1 - Original Invoice"
+msgstr "Hóa đơn gốc"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__file_type__1
+msgid "1 - XML + PDF"
+msgstr "XML và PDF"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__file_type__2
+msgid "2 - PDF Only"
+msgstr "Chỉ PDF"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__2
+msgid "2 - Published"
+msgstr "Đã phát hành"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__2
+msgid "2 - Replacement Invoice"
+msgstr "Hóa đơn thay thế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__seller_risk_status__2
+msgid "2 - Tax Blacklisted"
+msgstr "Rủi ro danh sách đen"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_xu_ly__3
+msgid "3 - Accounted"
+msgstr "Đã hạch toán"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__3
+msgid "3 - Adjustment Invoice"
+msgstr "Hóa đơn điều chỉnh"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__seller_risk_status__3
+msgid "3 - Insufficient Info"
+msgstr "Chưa đủ thông tin"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__3
+msgid "3 - Sent to CQT"
+msgstr "Đã gửi CQT"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__file_type__3
+msgid "3 - XML Only"
+msgstr "Chỉ XML"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__4
+msgid "4 - CQT Received"
+msgstr "CQT tiếp nhận"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__seller_risk_status__4
+msgid "4 - Inactive at Registered Address"
+msgstr "Ngừng hoạt động tại địa chỉ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_xu_ly__4
+msgid "4 - Paid"
+msgstr "Đã thanh toán"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__4
+msgid "4 - Replaced"
+msgstr "Đã thay thế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__5
+msgid "5 - Adjusted"
+msgstr "Đã điều chỉnh"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__5
+msgid "5 - CQT Approved"
+msgstr "CQT chấp nhận"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__6
+msgid "6 - CQT Rejected"
+msgstr "CQT không chấp nhận"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__tinh_chat__6
+msgid "6 - Cancelled"
+msgstr "Đã hủy"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_hdon__7
+msgid "7 - Voided"
+msgstr "Đã xóa bỏ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "<span class=\"o_stat_text\">Account Move</span>"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "AccessToken not found in INBOT JWT response: %s"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__move_id
@@ -22,12 +148,47 @@ msgid "Account Move"
 msgstr "Bút toán kế toán / Hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_agreement_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__active
+msgid "Active"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_related_line__related_type__2
+msgid "Adjustment"
+msgstr "Điều chỉnh"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__agreement_date
 msgid "Agreement Date"
 msgstr "Ngày thỏa thuận / hợp đồng"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_number_agreement
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__number_agreement
 msgid "Agreement Number"
 msgstr "Số biên bản / văn bản thỏa thuận"
 
@@ -37,38 +198,55 @@ msgid "Amount Before Tax"
 msgstr "Tiền trước thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Attached Files"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_search
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Attachments"
 msgstr "Tệp đính kèm"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:201
-#, python-format
-msgid "Automatic account move generation is currently supported for Inbound Vendor Invoices."
-msgstr "Chức năng tự động tạo bút toán kế toán hiện chỉ áp dụng cho Hóa đơn đầu vào (Hóa đơn nhà cung cấp)."
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
+msgid ""
+"Automatic account move generation is currently supported for Inbound Vendor "
+"Invoices."
+msgstr ""
+"Chức năng tự động tạo bút toán kế toán hiện chỉ áp dụng cho Hóa đơn đầu vào "
+"(Hóa đơn nhà cung cấp)."
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Basic & System Info"
-msgstr "Thông tin cơ bản & Hệ thống"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_form
 msgid "Basic Information"
 msgstr "Thông tin cơ bản"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_take
-msgid "Batch Size (Take)"
-msgstr "Kích thước lô (Số lượng lấy)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__take
+msgid "Batch Size"
+msgstr "Số lượng mỗi lần"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:61
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:0
 msgid "Batch size (take) must be between 1 and 100."
 msgstr "Số lượng hóa đơn mỗi lần lấy (take) phải từ 1 đến 100."
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "Bill Created"
+msgstr "Đã tạo bút toán"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Branch or organization name"
+msgstr "Tên chi nhánh hoặc đơn vị"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__buyer_address
@@ -76,17 +254,17 @@ msgid "Buyer Address"
 msgstr "Địa chỉ người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_buyer_no_citizen_identity_card
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__buyer_no_citizen_identity_card
 msgid "Buyer CCCD"
 msgstr "CCCD người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Buyer Information"
 msgstr "Thông tin Người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_buyer_msdvcqhvns
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__buyer_msdvcqhvns
 msgid "Buyer MSDVCQHVNS"
 msgstr "Mã ĐVSDNS người mua"
 
@@ -96,7 +274,7 @@ msgid "Buyer Name"
 msgstr "Tên người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_buyer_passport_number
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__buyer_passport_number
 msgid "Buyer Passport"
 msgstr "Hộ chiếu người mua"
 
@@ -106,26 +284,34 @@ msgid "Buyer Tax Code"
 msgstr "Mã số thuế người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_buyer_status
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__buyer_status
 msgid "Buyer Tax Status"
 msgstr "Trạng thái thuế người mua"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__t_thai_hdon
+msgid "CQT"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__source_type__0
+msgid "CQT (General Department of Taxation)"
+msgstr "Tổng cục Thuế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
 msgid "Cancel"
 msgstr "Hủy bỏ"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:121
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "Cannot download without a Download Key."
 msgstr "Không thể tải tệp nếu không có Download Key."
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:206
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
 msgid ""
 "Cannot generate Vendor Bill: The seller is flagged with high tax risk!\n"
 "Seller: %s (MST: %s)\n"
@@ -136,27 +322,93 @@ msgstr ""
 "Trạng thái rủi ro: %s"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_checking_status_flags
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vehicle_frame_number
+msgid "Chassis number"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__checking_status_flags
 msgid "Checking Status Flags"
 msgstr "Cờ trạng thái kiểm tra rủi ro"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__shipper_identifier
+msgid "Citizen ID / Passport"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_client_id
+msgid "Client ID"
+msgstr "Mã Client ID"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__2
+msgid "Commercial Discount"
+msgstr "Chiết khấu thương mại"
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__company_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__company_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__company_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__company_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__company_id
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_search
 msgid "Company"
 msgstr "Công ty"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Configuration"
 msgstr "Cấu hình"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Connection Credentials"
+msgstr "Thông tin kết nối"
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Connection Successful"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Could not resolve Subscriber ID. Please check the Tax Code."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Create Vendor Bill"
 msgstr "Tạo Hóa đơn nhà cung cấp"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__currency_id
 msgid "Currency"
 msgstr "Tiền tệ"
 
@@ -166,39 +418,40 @@ msgid "Currency Code"
 msgstr "Mã loại tiền"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
 msgid "Date Filter & Pagination"
 msgstr "Bộ lọc thời gian & Phân trang"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Decree 70 (NĐ70)"
-msgstr "Nghị định 70 (NĐ70)"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__specific_product_type
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Decree 70"
+msgstr "Nghị định 70"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Decree 70 (Vehicle & Logistics)"
-msgstr "Nghị định 70 (Vận tải & Phương tiện)"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Decree 70 Flags"
 msgstr "Đặc tính theo Nghị định 70"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_destination
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_form
+msgid "Decree 70 Transport"
+msgstr "Nghị định 70 vận tải"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__destination
 msgid "Destination"
 msgstr "Địa điểm đến"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Detail Items"
-msgstr "Danh mục hàng hóa, dịch vụ"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_line_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__line_ids
 msgid "Detail Lines"
 msgstr "Dòng chi tiết"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__parent_id
+msgid "Direct parent organization"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__discount_amount
@@ -206,63 +459,130 @@ msgid "Discount Amount"
 msgstr "Tiền chiết khấu"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_account_move__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__name
 msgid "Document Name"
 msgstr "Tên chứng từ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Document Title"
 msgstr "Tiêu đề chứng từ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__state__done
+msgid "Done"
+msgstr "Hoàn tất"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Download & Extract ZIP Now"
 msgstr "Tải & Giải nén tệp ZIP ngay"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_download_key
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__download_key
 msgid "Download Key"
 msgstr "Mã khóa tải về (Download Key)"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_zip_downloader
+msgid "Download ZIP"
+msgstr "Tải tệp ZIP"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__state__downloading
+msgid "Downloading"
+msgstr "Đang tải"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__state__draft
+msgid "Draft"
+msgstr "Bản nháp"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__source_type__2
+msgid "Email / Inbot Auto-fetch"
+msgstr "Tự động lấy từ Email/INBOT"
+
+#. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:146
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "Empty ZIP content received from server."
 msgstr "Nội dung tệp ZIP trả về từ máy chủ rỗng."
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Error / Log"
-msgstr "Lỗi / Nhật ký"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vehicle_engine_number
+msgid "Engine number"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_error_message
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
+msgid "Error Log"
+msgstr "Nhật ký lỗi"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__error_message
 msgid "Error Message"
 msgstr "Thông báo lỗi"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_exchange_rate
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__exchange_rate
 msgid "Exchange Rate"
 msgstr "Tỷ giá"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Execution Info"
 msgstr "Thông tin thực thi"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__expired_date
+msgid "Expired Date"
+msgstr "Ngày hết hạn"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__state__failed
+msgid "Failed"
+msgstr "Thất bại"
+
+#. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:86
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:0
 msgid "Failed to fetch invoices from MISA INBOT: %s (%s)"
 msgstr "Lỗi lấy danh sách hóa đơn từ MISA INBOT: %s (%s)"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:90
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Failed to fetch organizations: %s (%s)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Failed to get INBOT JWT Token: %s (%s)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Failed to get INBOT Secure Token: %s (%s)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "Failed to request ZIP download key: %s"
 msgstr "Yêu cầu mã tải ZIP thất bại: %s"
 
@@ -272,7 +592,7 @@ msgid "Fee Amount"
 msgstr "Số tiền phí"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_fee_line_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__fee_line_ids
 msgid "Fee Lines"
 msgstr "Dòng loại phí khác"
 
@@ -282,69 +602,113 @@ msgid "Fee Name"
 msgstr "Tên loại phí"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Fees"
 msgstr "Các loại phí"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_file_type
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__file_type
 msgid "File Type"
 msgstr "Loại tệp"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_is_filter_inv_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__is_filter_inv_date
 msgid "Filter by Invoice Date"
 msgstr "Lọc theo ngày hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_from_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__from_date
 msgid "From Date"
 msgstr "Từ ngày"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_from_location
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__from_location
 msgid "From Location"
 msgstr "Địa điểm đi"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Group By"
-msgstr "Nhóm theo"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__0
+msgid "Goods / Service"
+msgstr "Hàng hóa dịch vụ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
 msgid "High Risk"
 msgstr "Rủi ro cao"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_account_move__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__id
+msgid "ID"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_base_url
+msgid "INBOT Base URL"
+msgstr "Đường dẫn INBOT"
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__document_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__document_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__document_id
 msgid "INBOT Document"
 msgstr "Chứng từ INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_form
 msgid "INBOT Document Line"
 msgstr "Chi tiết dòng chứng từ INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_tree
 msgid "INBOT Document Lines"
 msgstr "Các dòng chứng từ INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_fee_line_form
 msgid "INBOT Fee Line"
 msgstr "Dòng phí khác INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_fee_line_tree
 msgid "INBOT Fee Lines"
 msgstr "Các dòng phí khác INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__invoice_id
 msgid "INBOT Invoice ID"
 msgstr "Mã hóa đơn INBOT (Invoice ID)"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_document_outbound
+msgid "INBOT Outbound Invoices"
+msgstr "Hóa đơn đầu ra INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__t_thai_xu_ly
@@ -352,109 +716,134 @@ msgid "INBOT Processing Status"
 msgstr "Trạng thái xử lý INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_related_line_form
 msgid "INBOT Related Line"
 msgstr "Dòng hóa đơn liên quan INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_related_line_tree
 msgid "INBOT Related Lines"
 msgstr "Các dòng hóa đơn liên quan INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Inbound (Vendor)"
-msgstr "Đầu vào (Nhà cung cấp)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_exception_icon
+msgid "Icon"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_error
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_document_inbound
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_sync_wizard__invoice_direction__in_invoice
 #: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_inbound
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.action_misa_inbot_document_inbound
-msgid "Inbound Invoices (Đầu vào)"
-msgstr "Hóa đơn đầu vào (Mua vào)"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "Inbound Invoices"
+msgstr "Hóa đơn đầu vào"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_count
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_xu_ly__2
+msgid "Invalid"
+msgstr "Không hợp lệ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__invoice_count
 msgid "Invoice Count"
 msgstr "Số lượng hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__invoice_date
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
 msgid "Invoice Date"
 msgstr "Ngày hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__invoice_direction
+msgid "Invoice Direction"
+msgstr "Loại hóa đơn"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__invoice_ids
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Invoice IDs"
 msgstr "Danh sách mã hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_ids
-msgid "Invoice IDs (JSON array)"
-msgstr "Danh sách ID hóa đơn (Mảng JSON)"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_info_status_flags
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__invoice_info_status_flags
 msgid "Invoice Info Status Flags"
 msgstr "Cờ trạng thái thông tin hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_tinh_chat
-msgid "Invoice Nature (Tính chất)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__tinh_chat
+msgid "Invoice Nature"
 msgstr "Tính chất hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__invoice_no
-msgid "Invoice Number (Số hóa đơn)"
+msgid "Invoice Number"
 msgstr "Số hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__series
-msgid "Invoice Series (Ký hiệu)"
+msgid "Invoice Series"
 msgstr "Ký hiệu hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_t_thai_hdon
-msgid "Invoice State (CQT)"
-msgstr "Trạng thái hóa đơn (Cơ quan thuế)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__t_thai_hdon
+msgid "Invoice State"
+msgstr "Trạng thái hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_direction
-msgid "Invoice Type"
-msgstr "Loại hóa đơn"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_is_discount_decree70
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_discount_decree70
 msgid "Is Discount Decree 70"
 msgstr "Hóa đơn chiết khấu theo NĐ70"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_inbot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__is_inbot
 msgid "Is Inbound"
 msgstr "Là hóa đơn đầu vào"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_inbot
-msgid "Is Inbound (Input)"
-msgstr "Hóa đơn mua vào (Đầu vào)"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_is_receipt_decree70
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_receipt_decree70
 msgid "Is Receipt Decree 70"
 msgstr "Biên lai theo NĐ70"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_issue_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__issue_date
 msgid "Issue Date"
 msgstr "Ngày ký / phát hành"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_item_id
-msgid "Item ID / Code"
-msgstr "Mã hàng hóa / Dịch vụ"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__item_id
+msgid "Item Code"
+msgstr "Mã hàng hóa"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_kind
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Item Details"
+msgstr "Chi tiết hàng hóa"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__kind
 msgid "Item Kind"
 msgstr "Tính chất mặt hàng"
 
@@ -464,12 +853,44 @@ msgid "Item Name"
 msgstr "Tên hàng hóa / dịch vụ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_invoice_ids
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__invoice_ids
 msgid "JSON list of INBOT invoice IDs included in this download request"
 msgstr "Danh sách JSON các ID hóa đơn INBOT trong yêu cầu tải này"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_license_plate
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_jwt_token
+msgid "JWT Token"
+msgstr "Mã Token JWT"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_fee_line__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__license_plate
 msgid "License Plate"
 msgstr "Biển kiểm soát"
 
@@ -479,24 +900,25 @@ msgid "Line Number"
 msgstr "Số dòng"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_account_bank_statement_line__misa_inbot_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_account_move__misa_inbot_id
 msgid "Linked MISA INBOT inbound or outbound document"
 msgstr "Chứng từ MISA INBOT đầu vào hoặc đầu ra được liên kết"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_original_inbot_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__original_inbot_id
 msgid "Linked original INBOT document record in the system if matched"
 msgstr "Liên kết với chứng từ INBOT gốc trong hệ thống nếu tìm thấy"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__move_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__move_id
 msgid "Linked standard Odoo Vendor Bill or Customer Invoice"
 msgstr "Liên kết với Hóa đơn nhà cung cấp hoặc Hóa đơn người mua trên Odoo"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Linked to Move"
-msgstr "Đã tạo hóa đơn / bút toán"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__mccqt
+msgid "MCCQT"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_root
@@ -504,128 +926,314 @@ msgid "MISA INBOT"
 msgstr "MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.zip.downloader
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_base_url
+msgid "MISA INBOT API server URL"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_zip_downloader
 msgid "MISA INBOT Asynchronous ZIP Downloader"
 msgstr "Tiến trình tải tệp ZIP bất đồng bộ MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_id
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_client_id
+msgid "MISA INBOT Client ID"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "MISA INBOT Connection"
+msgstr "Kết nối MISA INBOT"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_account_bank_statement_line__misa_inbot_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_account_move__misa_inbot_id
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "MISA INBOT Document"
 msgstr "Chứng từ MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.document.line
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_document_line
 msgid "MISA INBOT Document Item Line"
 msgstr "Dòng chi tiết hàng hóa MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_tree
 msgid "MISA INBOT Documents"
 msgstr "Danh sách chứng từ MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.document
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_document
 msgid "MISA INBOT Electronic Invoice Document"
 msgstr "Chứng từ Hóa đơn điện tử MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.fee.line
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_fee_line
 msgid "MISA INBOT Fee Line"
 msgstr "Dòng phí khác MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.sync.wizard
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_sync_wizard
 msgid "MISA INBOT Invoice Synchronization Wizard"
 msgstr "Cửa sổ đồng bộ hóa đơn MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.related.line
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_organization
+msgid "MISA INBOT Organization"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model,name:dn_misa_connector_meinvoicebot.model_misa_inbot_related_line
 msgid "MISA INBOT Related Invoices (InfoND123)"
 msgstr "Hóa đơn liên quan MISA INBOT (InfoND123)"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.ir_cron_sync_inbot_modified_invoices
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_password
+msgid "MISA INBOT login password"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_username
+msgid "MISA INBOT login username"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.actions.server,name:dn_misa_connector_meinvoicebot.ir_cron_sync_inbot_modified_invoices_ir_actions_server
 msgid "MISA INBOT: Periodic Sync Modified Invoices"
 msgstr "MISA INBOT: Định kỳ đồng bộ hóa đơn mới/chỉnh sửa"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.ir_cron_process_inbot_zip_downloads
+#: model:ir.actions.server,name:dn_misa_connector_meinvoicebot.ir_cron_process_inbot_zip_downloads_ir_actions_server
 msgid "MISA INBOT: Process Scheduled ZIP Downloads"
 msgstr "MISA INBOT: Xử lý các tác vụ tải tệp ZIP định kỳ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_take
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__organization_id
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "MISA Organization"
+msgstr "Đơn vị MISA"
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
+msgid "MISA Organization not found for company %s"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
+msgid "MISA Organization not found to update status."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_organization
+#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_organization
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_tree
+msgid "MISA Organizations"
+msgstr "Đơn vị MISA"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__name
+msgid "MISA organization or branch name"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__status
+msgid "MISA package status"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__product_pack_code
+msgid "MISA service package code"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__take
 msgid "Max 100 per request"
 msgstr "Tối đa 100 hóa đơn mỗi lần yêu cầu"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:66
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:0
 msgid "Missing Subscriber ID or Organization ID for selected organization."
 msgstr "Thiếu Subscriber ID hoặc Organization ID của đơn vị được chọn."
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:65
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "Missing SubscribersId or OrganizationId for company %s."
 msgstr "Thiếu mã SubscribersId hoặc OrganizationId cho công ty %s."
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:100
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "N/A"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__org_name
+msgid "Name"
+msgstr "Tên đơn vị"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "No Bill Created"
+msgstr "Chưa tạo bút toán"
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "No Download Key returned in response: %s"
 msgstr "Không nhận được Download Key trong phản hồi: %s"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:75
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
 msgid "No invoice IDs provided for ZIP download."
 msgstr "Không có danh sách ID hóa đơn để tải tệp ZIP."
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Not Linked to Move"
-msgstr "Chưa tạo hóa đơn / bút toán"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__vat_rate__-1
+msgid "Non-taxable"
+msgstr "Không chịu thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_skip
-msgid "Offset (Skip)"
-msgstr "Vị trí bắt đầu (Skip)"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__specific_product_type__0
+msgid "None"
+msgstr "Không"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_organization_id
-msgid "Organization / Branch"
-msgstr "Đơn vị / Chi nhánh"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__3
+msgid "Note / Description"
+msgstr "Ghi chú, diễn giải"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_org_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__number_inv_used
+msgid "Number of used invoices"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_organization__status__1
+msgid "Official (Active)"
+msgstr "Chính thức (Hoạt động)"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_organization__status__0
+msgid "Official (Standard)"
+msgstr "Chính thức (Tiêu chuẩn)"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__skip
+msgid "Offset"
+msgstr "Vị trí bắt đầu"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__org_code
+msgid "Organization Code"
+msgstr "Mã đơn vị"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__org_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__org_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__org_id
 msgid "Organization ID"
 msgstr "Mã đơn vị (Organization ID)"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_original_inbot_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__org_id
+msgid "Organization ID from MISA"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Organization Identity"
+msgstr "Định danh đơn vị"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__name
+msgid "Organization Name"
+msgstr "Tên đơn vị"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__org_code
+msgid "Organization code"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Original Files and Technical"
+msgstr "Tệp gốc và kỹ thuật"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__original_inbot_id
 msgid "Original INBOT Document"
 msgstr "Chứng từ INBOT gốc"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Outbound (Customer)"
-msgstr "Đầu ra (Người mua)"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__source_type__3
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__5
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__specific_product_type__3
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__vat_rate__-3
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_related_line__related_type__3
+msgid "Other"
+msgstr "Khác"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.action_misa_inbot_document_outbound
-msgid "Outbound Invoices (Đầu ra INBOT)"
-msgstr "Hóa đơn đầu ra (Đầu ra INBOT)"
-
-#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_sync_wizard__invoice_direction__out_invoice
 #: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_outbound
-msgid "Outbound Invoices (Đầu ra)"
-msgstr "Hóa đơn đầu ra (Bán ra)"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "Outbound Invoices"
+msgstr "Hóa đơn đầu ra"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__pdf_filename
@@ -638,22 +1246,89 @@ msgid "PDF Preview File"
 msgstr "Tệp xem trước PDF"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_payment_method
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Package Quota"
+msgstr "Hạn mức gói cước"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__status
+msgid "Package Status"
+msgstr "Trạng thái gói"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__expired_date
+msgid "Package expiration date"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__start_date
+msgid "Package start date"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__parent_org_id
+msgid "Parent Org ID"
+msgstr "Mã đơn vị cha"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__parent_id
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_search
+msgid "Parent Organization"
+msgstr "Đơn vị trực thuộc"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__parent_org_id
+msgid "Parent organization ID"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_password
+msgid "Password"
+msgstr "Mật khẩu kết nối"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__payment_method
 msgid "Payment Method"
 msgstr "Hình thức thanh toán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Pricing & Tax"
-msgstr "Đơn giá & Thuế suất"
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid ""
+"Please configure Tax Code, Username, and Password for MISA INBOT on "
+"organization %s."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid ""
+"Please configure connection credentials on at least one MISA Organization "
+"for this company."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_form
+msgid "Price and Tax"
+msgstr "Giá và thuế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
 msgid "Processing Status"
 msgstr "Trạng thái xử lý"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_published_invoice_status
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__product_pack_code
+msgid "Product Pack"
+msgstr "Gói cước"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__1
+msgid "Promotion"
+msgstr "Khuyến mại"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__published_invoice_status
 msgid "Published Invoice Status"
 msgstr "Trạng thái công bố hóa đơn"
 
@@ -663,77 +1338,124 @@ msgid "Quantity"
 msgstr "Số lượng"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Raw Files & Technical"
-msgstr "Tệp tin thô & Thông số kỹ thuật"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__specific_product_type__2
+msgid "Real Estate"
+msgstr "Bất động sản"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_rel_invoice_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__rel_invoice_date
 msgid "Related Invoice Date"
 msgstr "Ngày hóa đơn liên quan"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_rel_invoice_no
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__rel_invoice_no
 msgid "Related Invoice No"
 msgstr "Số hóa đơn liên quan"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_related_line_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__related_line_ids
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Related Invoices"
 msgstr "Hóa đơn liên quan"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Related Invoices & Fees"
-msgstr "Hóa đơn liên quan & Phí khác"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Related Invoices and Fees"
+msgstr "Hóa đơn và phí"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Related Invoices (InfoND123 / Replacement / Adjustment)"
-msgstr "Hóa đơn liên quan (Nghị định 123 / Thay thế / Điều chỉnh)"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_rel_series
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__rel_series
 msgid "Related Series"
 msgstr "Ký hiệu liên quan"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_rel_template_no
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__rel_template_no
 msgid "Related Template No"
 msgstr "Mẫu số liên quan"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_related_type
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_related_line__related_type
 msgid "Related Type"
 msgstr "Loại quan hệ hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__number_inv_still
+msgid "Remaining Invoices"
+msgstr "Hóa đơn còn lại"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__number_inv_still
+msgid "Remaining invoices in package"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_related_line__related_type__1
+msgid "Replacement"
+msgstr "Thay thế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Request Download Key"
 msgstr "Yêu cầu mã Download Key"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_tax_reduction_amount43
+msgid "Res 43/NQ-QH15"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Risk Assessment"
 msgstr "Đánh giá rủi ro thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Risk Status"
-msgstr "Mức độ rủi ro thuế"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "Risk Level"
+msgstr "Mức độ rủi ro"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_scheduled_time
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_zip_downloader__state__scheduled
+msgid "Scheduled"
+msgstr "Đã lên lịch"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__scheduled_time
 msgid "Scheduled Execution Time"
 msgstr "Thời gian thực thi dự kiến"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Search INBOT Documents"
-msgstr "Tìm kiếm chứng từ INBOT"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
+msgid "Search INBOT Invoices"
+msgstr "Tìm kiếm hóa đơn INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_search
+msgid "Search MISA Organizations"
+msgstr "Tìm kiếm đơn vị MISA"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_secure_token
+msgid "Secure Token"
+msgstr "Mã Token bảo mật"
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "SecureToken not found in INBOT response: %s"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
 msgid "Seller"
 msgstr "Người bán"
 
@@ -743,12 +1465,12 @@ msgid "Seller Address"
 msgstr "Địa chỉ người bán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Seller Information"
 msgstr "Thông tin Người bán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_seller_msdvcqhvns
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__seller_msdvcqhvns
 msgid "Seller MSDVCQHVNS"
 msgstr "Mã ĐVSDNS người bán"
 
@@ -763,7 +1485,7 @@ msgid "Seller Risk Status"
 msgstr "Đánh giá rủi ro người bán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_seller_signature_status
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__seller_signature_status
 msgid "Seller Signature Status"
 msgstr "Chữ ký số người bán"
 
@@ -773,44 +1495,64 @@ msgid "Seller Tax Code"
 msgstr "Mã số thuế người bán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_seller_status
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__seller_status
 msgid "Seller Tax Status"
 msgstr "Trạng thái mã số thuế người bán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_shipper_address
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Server Configuration"
+msgstr "Cấu hình máy chủ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__shipper_address
 msgid "Shipper Address"
 msgstr "Địa chỉ người vận chuyển"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_shipper_identifier
-msgid "Shipper Identifier (CCCD/Passport)"
-msgstr "Định danh người vận chuyển (CCCD/Hộ chiếu)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__shipper_identifier
+msgid "Shipper Identifier"
+msgstr "CCCD/Hộ chiếu vận chuyển"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_shipper_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__shipper_name
 msgid "Shipper Name"
 msgstr "Tên người vận chuyển"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_shipper_tax_code
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__shipper_tax_code
 msgid "Shipper Tax Code"
 msgstr "Mã số thuế người vận chuyển"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Signatures & CQT"
-msgstr "Chữ ký số & Cơ quan thuế"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Signatures and CQT"
+msgstr "Chữ ký và CQT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_source_type
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__skip
+msgid "Skip"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__source_type
 msgid "Source Type"
 msgstr "Kênh tiếp nhận hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_specific_product_type
-msgid "Specific Product Type (Decree 70)"
-msgstr "Loại hàng hóa đặc thù (Nghị định 70)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__specific_product_type
+msgid "Specific Product Type"
+msgstr "Loại hàng hóa"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__start_date
+msgid "Start Date"
+msgstr "Ngày bắt đầu"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__kind__4
+msgid "Statement"
+msgstr "Bảng kê"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__state
@@ -818,155 +1560,209 @@ msgid "Status"
 msgstr "Trạng thái"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_subscriber_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__subscriber_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__subscriber_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_subscribers_id
 msgid "Subscriber ID"
 msgstr "Mã thuê bao (Subscriber ID)"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:136
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid ""
+"Successfully connected to INBOT and obtained JWT Token. Subscriber ID: %s"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:0
 msgid "Successfully synchronized INBOT invoices. Created: %d, Updated: %d"
 msgstr "Đã đồng bộ thành công hóa đơn INBOT. Tạo mới: %d, Cập nhật: %d"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Sync Accounting Date"
 msgstr "Đồng bộ ngày hạch toán"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:135
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/wizard/misa_inbot_sync_wizard.py:0
 msgid "Sync Completed"
 msgstr "Đồng bộ hoàn tất"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.action_misa_inbot_sync_wizard
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_sync_wizard
 msgid "Sync INBOT Invoices"
 msgstr "Đồng bộ hóa đơn INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_sync
+msgid "Sync Invoices"
+msgstr "Đồng bộ hóa đơn"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Sync Payment Status"
 msgstr "Đồng bộ trạng thái thanh toán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_sync
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Sync Successful"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
 msgid "Synchronize Invoices"
 msgstr "Đồng bộ hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
 msgid "Synchronize MISA INBOT Invoices"
 msgstr "Đồng bộ hóa đơn MISA INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:391
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "Synchronized %s organization(s) for company %s."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
 msgid "Synchronized accounting date %s with MISA INBOT."
 msgstr "Đã đồng bộ ngày hạch toán %s lên MISA INBOT."
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:440
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
 msgid "Synchronized payment status to MISA INBOT (Paid: %s, Residual: %s)."
-msgstr "Đã đồng bộ trạng thái thanh toán lên MISA INBOT (Đã thanh toán: %s, Còn nợ: %s)."
+msgstr ""
+"Đã đồng bộ trạng thái thanh toán lên MISA INBOT (Đã thanh toán: %s, Còn nợ: "
+"%s)."
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "System Information"
+msgstr "Thông tin hệ thống"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
 msgid "Target Organization"
 msgstr "Đơn vị nhận dữ liệu"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_zip_downloader__name
 msgid "Task Name"
 msgstr "Tên tác vụ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "Task Title"
 msgstr "Tên tác vụ"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Tax & Risk Compliance (CheckingResult)"
-msgstr "Kiểm tra rủi ro & Tuân thủ thuế (CheckingResult)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__mccqt
+msgid "Tax Authority Code"
+msgstr "Mã CQT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_mccqt
-msgid "Tax Authority Code (MCCQT)"
-msgstr "Mã cơ quan thuế (MCCQT)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_tax_code
+msgid "Tax Code"
+msgstr "Mã số thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_tax_reduction_amount43
-msgid "Tax Reduction Amount (Res 43/NQ-QH15)"
-msgstr "Tiền thuế được giảm (Nghị quyết 43/2022/QH15)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_tax_reduction_amount43
+msgid "Tax Reduction Amount"
+msgstr "Tiền giảm thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_taxation_signature
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Tax Risk Check"
+msgstr "Kiểm tra rủi ro thuế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_tax_code
+msgid "Tax code for MISA INBOT login"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__vat_rate__-2
+msgid "Tax exempt"
+msgstr "Không kê khai thuế"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__taxation_signature
 msgid "Taxation Signature Status"
 msgstr "Chữ ký điện tử cơ quan thuế"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
 msgid "Technical IDs"
 msgstr "Mã định danh kỹ thuật"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Template & Invoice Info"
-msgstr "Thông tin Mẫu số & Hóa đơn"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__template_no
+msgid "Template No"
+msgstr "Số mẫu"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_template_no
-msgid "Template No (Mẫu số)"
-msgstr "Mẫu số hóa đơn"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Template and Invoice"
+msgstr "Mẫu và hóa đơn"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_organization_form
+msgid "Test INBOT Connection"
+msgstr "Kiểm tra kết nối INBOT"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:198
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
 msgid "This document is already linked to accounting move %s."
 msgstr "Chứng từ này đã được liên kết với bút toán / hóa đơn %s."
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_to_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__to_date
 msgid "To Date"
 msgstr "Đến ngày"
 
 #. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_token_expiry
+msgid "Token Expiry"
+msgstr "Hạn Token INBOT"
+
+#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount_cc
 msgid "Total Amount"
 msgstr "Tổng tiền thanh toán"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_amount_cc
-msgid "Total Amount (VND)"
-msgstr "Tổng tiền thanh toán (VNĐ)"
-
-#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount_without_vat
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount_without_vat_cc
 msgid "Total Amount Before VAT"
 msgstr "Tổng tiền trước thuế GTGT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_amount_without_vat_cc
-msgid "Total Amount Before VAT (VND)"
-msgstr "Tổng tiền trước thuế GTGT (VNĐ)"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_discount_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_discount_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_discount_amount_cc
 msgid "Total Discount Amount"
 msgstr "Tổng tiền chiết khấu"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_discount_amount_cc
-msgid "Total Discount Amount (VND)"
-msgstr "Tổng tiền chiết khấu (VNĐ)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__number_of_invoice
+msgid "Total Invoices"
+msgstr "Tổng hóa đơn"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__amount
@@ -974,49 +1770,56 @@ msgid "Total Line Amount"
 msgstr "Tổng thành tiền dòng"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_sale_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_sale_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_sale_amount_cc
 msgid "Total Sale Amount"
 msgstr "Tổng tiền hàng"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_sale_amount_cc
-msgid "Total Sale Amount (VND)"
-msgstr "Tổng tiền hàng (VNĐ)"
-
-#. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_vat_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_vat_amount_cc
 msgid "Total VAT Amount"
 msgstr "Tổng tiền thuế GTGT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_total_vat_amount_cc
-msgid "Total VAT Amount (VND)"
-msgstr "Tổng tiền thuế GTGT (VNĐ)"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_organization__number_of_invoice
+msgid "Total allocated invoices"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_trans_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__trans_id
 msgid "Transaction ID"
 msgstr "Mã giao dịch (Transaction ID)"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-msgid "Transport & Location"
-msgstr "Vận tải & Địa điểm giao nhận"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_transport_license_plate
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__transport_license_plate
 msgid "Transport License Plate"
 msgstr "Biển kiểm soát phương tiện"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_is_filter_inv_date
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
+msgid "Transport and Location"
+msgstr "Vận chuyển địa điểm"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_organization__status__2
+msgid "Trial"
+msgstr "Dùng thử"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_sync_wizard__is_filter_inv_date
 msgid "True: Filter by invoice_date. False: Filter by modified_date"
 msgstr "Đúng: Lọc theo ngày hóa đơn. Sai: Lọc theo ngày chỉnh sửa"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_inbot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__is_inbot
 msgid "True: Inbound (Vendor Invoice), False: Outbound (Customer Invoice)"
 msgstr "Đúng: Hóa đơn đầu vào (Mua hàng), Sai: Hóa đơn đầu ra (Bán hàng)"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__unit_price
@@ -1030,15 +1833,29 @@ msgstr "Đơn vị tính"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:301
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_document.py:0
 msgid "Unknown Seller"
 msgstr "Nhà cung cấp chưa xác định"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
 msgid "Unprocessed"
 msgstr "Chưa xử lý"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__source_type__1
+msgid "Uploaded XML by User"
+msgstr "XML tải lên thủ công"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__number_inv_used
+msgid "Used Invoices"
+msgstr "Hóa đơn đã dùng"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_organization__misa_inbot_username
+msgid "Username"
+msgstr "Tài khoản kết nối"
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vat_amount
@@ -1046,19 +1863,48 @@ msgid "VAT Amount"
 msgstr "Tiền thuế GTGT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_vat_rate
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vat_rate
 msgid "VAT Rate"
 msgstr "Thuế suất GTGT"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_vehicle_engine_number
-msgid "Vehicle Engine Number (Số máy)"
-msgstr "Số máy phương tiện"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount_cc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_amount_without_vat_cc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_discount_amount_cc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_sale_amount_cc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__total_vat_amount_cc
+msgid "VND"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_vehicle_frame_number
-msgid "Vehicle Frame Number (Số khung)"
-msgstr "Số khung phương tiện"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document__t_thai_xu_ly__1
+msgid "Valid"
+msgstr "Hợp lệ"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoicebot.selection__misa_inbot_document_line__specific_product_type__1
+msgid "Vehicle"
+msgstr "Ô tô, xe máy"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vehicle_engine_number
+msgid "Vehicle Engine Number"
+msgstr "Số máy"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document_line__vehicle_frame_number
+msgid "Vehicle Frame Number"
+msgstr "Số khung"
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoicebot
+#: model:ir.model.fields,help:dn_misa_connector_meinvoicebot.field_misa_inbot_document__website_message_ids
+msgid "Website communication history"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoicebot
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoicebot.field_misa_inbot_document__xml_file
@@ -1072,154 +1918,24 @@ msgstr "Tên tệp XML"
 
 #. module: dn_misa_connector_meinvoicebot
 #. odoo-python
-#: addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:20
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
-#, python-format
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_inbot_zip_downloader.py:0
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "ZIP Download Task"
 msgstr "Tác vụ tải tệp ZIP"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.action_misa_inbot_zip_downloader
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_zip_downloader
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_tree
 msgid "ZIP Download Tasks"
 msgstr "Tiến trình tải tệp ZIP"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_zip_downloader
-msgid "ZIP Downloads"
-msgstr "Tải tệp nén ZIP"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_move_form_inherit_misa_inbot
-msgid "account.move.form.inherit.misa.inbot"
-msgstr "account.move.form.inherit.misa.inbot"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
 msgid "e.g. [\"inv_id_1\", \"inv_id_2\"]"
 msgstr "vd: [\"inv_id_1\", \"inv_id_2\"]"
 
 #. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.document
-msgid "misa.inbot.document"
-msgstr "Chứng từ MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_form
-msgid "misa.inbot.document.form"
-msgstr "Biểu mẫu Chứng từ MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.document.line
-msgid "misa.inbot.document.line"
-msgstr "Chi tiết dòng MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_form
-msgid "misa.inbot.document.line.form"
-msgstr "Biểu mẫu Dòng MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_line_tree
-msgid "misa.inbot.document.line.list"
-msgstr "Danh sách Dòng MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_tree
-msgid "misa.inbot.document.list"
-msgstr "Danh sách Chứng từ MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_document_search
-msgid "misa.inbot.document.search"
-msgstr "Tìm kiếm Chứng từ MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.fee.line
-msgid "misa.inbot.fee.line"
-msgstr "Dòng phí khác MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_fee_line_form
-msgid "misa.inbot.fee.line.form"
-msgstr "Biểu mẫu Phí khác MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_fee_line_tree
-msgid "misa.inbot.fee.line.list"
-msgstr "Danh sách Phí khác MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.related.line
-msgid "misa.inbot.related.line"
-msgstr "Hóa đơn liên quan MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_related_line_form
-msgid "misa.inbot.related.line.form"
-msgstr "Biểu mẫu Hóa đơn liên quan MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_related_line_tree
-msgid "misa.inbot.related.line.list"
-msgstr "Danh sách Hóa đơn liên quan MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.sync.wizard
-msgid "misa.inbot.sync.wizard"
-msgstr "Cửa sổ đồng bộ hóa đơn MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_sync_wizard_form
-msgid "misa.inbot.sync.wizard.form"
-msgstr "Biểu mẫu Đồng bộ hóa đơn MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.model.fields,field_description:misa.inbot.zip.downloader
-msgid "misa.inbot.zip.downloader"
-msgstr "Tiến trình tải tệp ZIP MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_form
-msgid "misa.inbot.zip.downloader.form"
-msgstr "Biểu mẫu Tải tệp ZIP MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoicebot.view_misa_inbot_zip_downloader_tree
-msgid "misa.inbot.zip.downloader.list"
-msgstr "Danh sách Tác vụ tải tệp ZIP MISA INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_zip_downloader
-msgid "Nhiệm vụ tải ZIP"
-msgstr "Nhiệm vụ tải ZIP"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_document_inbound
-msgid "Hóa đơn đầu vào"
-msgstr "Hóa đơn đầu vào"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.actions.act_window,name:dn_misa_connector_meinvoicebot.action_misa_inbot_document_outbound
-msgid "Hóa đơn đầu ra INBOT"
-msgstr "Hóa đơn đầu ra INBOT"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_inbound
-msgid "Hóa đơn đầu vào"
-msgstr "Hóa đơn đầu vào"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_outbound
-msgid "Hóa đơn đầu ra"
-msgstr "Hóa đơn đầu ra"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_sync
-msgid "Đồng bộ hóa đơn"
-msgstr "Đồng bộ hóa đơn"
-
-#. module: dn_misa_connector_meinvoicebot
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoicebot.menu_misa_inbot_zip_downloader
-msgid "Tải tệp ZIP"
-msgstr "Tải tệp ZIP"
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoicebot/models/misa_organization.py:0
+msgid "error_message"
+msgstr ""

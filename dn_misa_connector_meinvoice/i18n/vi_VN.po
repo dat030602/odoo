@@ -4,73 +4,136 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-19 00:00+0000\n"
-"PO-Revision-Date: 2026-11-19 00:00+0000\n"
+"POT-Creation-Date: 2026-11-27 15:58+0000\n"
+"PO-Revision-Date: 2026-11-27 15:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: vi_VN\n"
+"Language: vi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__org_invoice_type__1
+msgid "1 - E-Invoice under Decree 123"
+msgstr "Hóa đơn theo Nghị định 123"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__org_invoice_type__2
+msgid "2 - Other / Old system"
+msgstr "Hệ thống cũ hoặc khác"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_otp_code
+msgid "2FA OTP code for meInvoice login"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__move_id
-msgid "Accounting Move / Invoice"
+msgid "Accounting Move"
 msgstr "Hóa đơn kế toán"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__active
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "Active"
 msgstr "Đang hoạt động"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_stock_picking__misa_einvoice_id
 msgid "Active MISA Electronic Stock Delivery Note (PXK) document"
 msgstr "Phiếu xuất kho điện tử MISA đang liên kết với phiếu xuất kho này"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_pos_order__misa_einvoice_id
 msgid "Active MISA e-Invoice document associated with this POS order"
 msgstr "Hóa đơn điện tử MISA đang liên kết với đơn bán lẻ POS này"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_account_bank_statement_line__misa_einvoice_id
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_account_move__misa_einvoice_id
 msgid "Active MISA e-Invoice document associated with this invoice"
 msgstr "Hóa đơn điện tử MISA đang liên kết với hóa đơn này"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Adjustment & Replacement"
-msgstr "Thông tin Điều chỉnh & Thay thế"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_ids
+msgid "Activities"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__invoice_note
-msgid "Adjustment / Replacement Note"
-msgstr "Ghi chú lý do Điều chỉnh / Thay thế"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__adjusted
+msgid "Adjusted"
+msgstr "Đã điều chỉnh"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__reference_type__2
+msgid "Adjustment Invoice"
+msgstr "Hóa đơn điều chỉnh"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Adjustment and Replacement"
+msgstr "Điều chỉnh và thay thế"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__12
+msgid "Air transport document adjustment"
+msgstr "Điều chỉnh chứng từ hàng không"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_oc
 msgid "Amount"
 msgstr "Số tiền"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_oc
-msgid "Amount (OC)"
-msgstr "Số tiền "
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_without_vat
-msgid "Amount Without VAT"
-msgstr "Thành tiền chưa thuế GTGT"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount
+msgid "Amount (CC)"
+msgstr "Thành tiền quy đổi"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_without_vat_oc
-msgid "Amount Without VAT (OC)"
-msgstr "Thành tiền chưa thuế GTGT "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__amount_without_vat_oc
+msgid "Amount Before VAT"
+msgstr "Tiền trước thuế"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_without_vat
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__amount_without_vat
+msgid "Amount Before VAT (CC)"
+msgstr "Tiền trước thuế quy đổi"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount
+msgid "Amount in Company Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_oc
+msgid "Amount in Original Currency"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_in_words
@@ -78,44 +141,59 @@ msgid "Amount in Words"
 msgstr "Số tiền bằng chữ"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Amount in words..."
+msgstr "Số tiền viết bằng chữ..."
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_form
 msgid "Amounts"
 msgstr "Số tiền"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
 msgid "Archived"
 msgstr "Đã lưu trữ"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Automobile & Transportation Details"
-msgstr "Chi tiết Xe & Vận tải"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_bank_account
+msgid "Bank Account"
+msgstr "Tài khoản ngân hàng"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_bank_name
+msgid "Bank Name"
+msgstr "Tên ngân hàng"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__ck
+msgid "Bank Transfer"
+msgstr "Chuyển khoản"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Basis and Reason"
+msgstr "Căn cứ và lý do"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__period_name
-msgid "Billing Period (Kỳ tính tiền)"
-msgstr "Kỳ tính tiền"
+msgid "Billing Period"
+msgstr "Kỳ thanh toán"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_budget_code
+msgid "Budget Code"
+msgstr "Mã ĐVSDNS"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_address
 msgid "Buyer Address"
 msgstr "Địa chỉ người mua"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_bank_account
-msgid "Buyer Bank Account"
-msgstr "Số tài khoản ngân hàng người mua"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_bank_name
-msgid "Buyer Bank Name"
-msgstr "Tên ngân hàng người mua"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_id_number
-msgid "Buyer Citizen ID / CCCD (12 digits)"
-msgstr "Số CCCD người mua "
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_code
@@ -124,8 +202,8 @@ msgstr "Mã người mua"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_full_name
-msgid "Buyer Contact Name"
-msgstr "Tên người mua hàng"
+msgid "Buyer Contact"
+msgstr "Người liên hệ"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_email
@@ -133,29 +211,19 @@ msgid "Buyer Email"
 msgstr "Email người mua"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Buyer Information"
 msgstr "Thông tin Người mua"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_legal_name
-msgid "Buyer Legal Company Name"
-msgstr "Tên đơn vị người mua"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_passport
-msgid "Buyer Passport (max 20 chars)"
-msgstr "Số hộ chiếu người mua "
+msgid "Buyer Legal Name"
+msgstr "Tên người mua"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_phone_number
-msgid "Buyer Phone Number"
-msgstr "Số điện thoại người mua"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_budget_code
-msgid "Buyer State Budget Code (Mã ĐVSDNS - 7 chars)"
-msgstr "Mã đơn vị sử dụng ngân sách "
+msgid "Buyer Phone"
+msgstr "Điện thoại"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_tax_code
@@ -163,72 +231,175 @@ msgid "Buyer Tax Code"
 msgstr "Mã số thuế người mua"
 
 #. module: dn_misa_connector_meinvoice
-#. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:687
-#, python-format
-msgid "Cannot reset a published e-Invoice back to draft! Please issue an adjustment or replacement instead."
-msgstr "Không thể đưa hóa đơn đã phát hành về dự thảo! Vui lòng lập hóa đơn điều chỉnh hoặc thay thế."
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__tax_authority_code_type
+msgid "CQT Code Type"
+msgstr "Loại mã CQT"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__cancelled
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid ""
+"Cannot reset a published e-Invoice back to draft! Please issue an adjustment"
+" or replacement instead."
+msgstr ""
+"Không thể đưa hóa đơn đã phát hành về dự thảo! Vui lòng lập hóa đơn điều "
+"chỉnh hoặc thay thế."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__tm
+msgid "Cash"
+msgstr "Tiền mặt"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "Cash Register (M)"
 msgstr "Khởi tạo từ máy tính tiền (M)"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__tm/ck
+msgid "Cash or Bank Transfer"
+msgstr "Tiền mặt hoặc chuyển khoản"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
 msgid "Certificate Information"
 msgstr "Thông tin Chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
 msgid "Certificate Subject Name"
 msgstr "Tên chủ thể chứng thư"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_certificate__valid_to
+msgid "Certificate validity end date"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_certificate__valid_from
+msgid "Certificate validity start date"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__chassis_number
-msgid "Chassis Number (Số khung)"
+msgid "Chassis Number"
 msgstr "Số khung"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__check_in
-msgid "Check In Time"
+msgid "Check-in Time"
 msgstr "Thời gian vào"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__check_out
-msgid "Check Out Time"
+msgid "Check-out Time"
 msgstr "Thời gian ra"
 
 #. module: dn_misa_connector_meinvoice
-msgid "Click \"Sync Certificates from MISA\" to retrieve connected HSM/remote eSign certificates."
-msgstr "Bấm \"Đồng bộ chứng thư số từ MISA\" để tải danh sách chứng thư số HSM/ký từ xa."
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_id_number
+msgid "Citizen ID"
+msgstr "CCCD người mua"
 
 #. module: dn_misa_connector_meinvoice
-msgid "Click \"Sync Templates from MISA\" to fetch active templates from your meInvoice account."
-msgstr "Bấm \"Đồng bộ mẫu hóa đơn từ MISA\" để tải các mẫu hóa đơn đang sử dụng từ meInvoice."
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_certificate
+msgid ""
+"Click \"Sync Certificates from MISA\" to retrieve connected HSM/remote eSign"
+" certificates."
+msgstr ""
+"Bấm \"Đồng bộ chứng thư số từ MISA\" để tải danh sách chứng thư số HSM/ký từ"
+" xa."
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_invoice_template
+msgid ""
+"Click \"Sync Templates from MISA\" to fetch active templates from your "
+"meInvoice account."
+msgstr ""
+"Bấm \"Đồng bộ mẫu hóa đơn từ MISA\" để tải các mẫu hóa đơn đang sử dụng từ "
+"meInvoice."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_client_id
+msgid "Client ID"
+msgstr "Mã Client ID"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_client_id
+msgid "Client ID provided by MISA for meInvoice"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_client_secret
+msgid "Client Secret"
+msgstr "Khóa bảo mật"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_client_secret
+msgid "Client Secret provided by MISA for meInvoice"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__clock_infos
+msgid "Clock Infos"
+msgstr "Chỉ số đồng hồ"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_preview_wizard_form
 msgid "Close"
 msgstr "Đóng"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document_line__item_type__3
+msgid "Commercial Discount (Chiet khau thuong mai)"
+msgstr "Chiết khấu thương mại"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__4
+msgid "Commercial discount adjustment"
+msgstr "Điều chỉnh chiết khấu thương mại"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__company_id
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__company_id
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__company_id
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_search
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "Company"
 msgstr "Công ty"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__company_currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__company_currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__company_currency_id
 msgid "Company Currency"
 msgstr "Loại tiền của công ty"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Contact & Bank"
-msgstr "Thông tin Liên hệ & Ngân hàng"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_tax_code
+msgid "Company tax code registered with MISA meInvoice"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Connection Successful"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Contact and Bank"
+msgstr "Liên hệ và ngân hàng"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__contract_date
@@ -236,74 +407,166 @@ msgid "Contract Date"
 msgstr "Ngày ký hợp đồng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_picking_form_inherit_misa
 msgid "Create MISA PXK"
 msgstr "Tạo PXK điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_move_form_inherit_misa
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_pos_order_form_inherit_misa
 msgid "Create MISA e-Invoice"
 msgstr "Tạo HĐĐT MISA"
 
 #. module: dn_misa_connector_meinvoice
-msgid "Create e-Invoice documents directly or generate them from Customer Invoices, POS Orders, or Delivery Orders."
-msgstr "Tạo chứng từ Hóa đơn điện tử trực tiếp hoặc lập từ Hóa đơn người mua, Đơn POS, Phiếu xuất kho."
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Create Unsigned XML"
+msgstr "Tạo XML chưa ký"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_einvoice_document
+msgid ""
+"Create e-Invoice documents directly or generate them from Customer Invoices,"
+" POS Orders, or Delivery Orders."
+msgstr ""
+"Tạo chứng từ Hóa đơn điện tử trực tiếp hoặc lập từ Hóa đơn người mua, Đơn "
+"POS, Phiếu xuất kho."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__create_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__create_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__9
+msgid "Credit fee refund adjustment"
+msgstr "Điều chỉnh hoàn phí tín dụng"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__currency_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__currency_id
 msgid "Currency"
 msgstr "Tiền tệ"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__new_index
-msgid "Current Meter Index (Chỉ số mới)"
-msgstr "Chỉ số mới (Đồng hồ)"
+msgid "Current Meter Index"
+msgstr "Chỉ số mới"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__dtcn
+msgid "Debt Clearing"
+msgstr "Đối trừ công nợ"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_type__6
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Delivery Note"
+msgstr "Phiếu xuất kho"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__template_name
+msgid "Descriptive name of the invoice template"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__line_ids
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Detail Lines"
 msgstr "Dòng chi tiết"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Detail Lines (OriginalInvoiceDetail)"
-msgstr "Chi tiết dòng hàng hóa (OriginalInvoiceDetail)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_device_id
+msgid "Device ID"
+msgstr "Mã thiết bị"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_device_id
+msgid "Device ID for meInvoice authentication"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
 msgid "Digital Certificate"
 msgstr "Chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoice.action_misa_certificate
 #: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_certificate
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.action_misa_certificate
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_tree
 msgid "Digital Certificates"
 msgstr "Chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_certificate.py:99
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_certificate.py:0
 msgid "Digital Certificates Synchronized"
 msgstr "Đã đồng bộ chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_amount
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_certificate__issuer
+msgid "Digital certificate issuer"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_certificate__serial_number
+msgid "Digital certificate serial number"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_certificate__sign_type
+msgid "Digital signing method: USB Token or HSM"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
 msgid "Discount"
 msgstr "Chiết khấu"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_amount_oc
-msgid "Discount (OC)"
-msgstr "Chiết khấu "
+msgid "Discount Amount"
+msgstr "Tiền chiết khấu"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_amount
+msgid "Discount Amount (CC)"
+msgstr "Tiền chiết khấu quy đổi"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_amount
+msgid "Discount Amount in Company Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_amount_oc
+msgid "Discount Amount in Original Currency"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_rate
-msgid "Discount Rate (%)"
-msgstr "Tỷ lệ chiết khấu (%)"
+msgid "Discount Rate"
+msgstr "Tỷ lệ CK"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__discount_rate
+msgid "Discount percentage (0-100)"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_out_address
@@ -312,8 +575,13 @@ msgstr "Địa chỉ kho xuất hàng"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_out_legal_name
-msgid "Dispatch Entity Legal Name (Tên đơn vị xuất)"
-msgstr "Tên đơn vị xuất hàng"
+msgid "Dispatch Entity"
+msgstr "Đơn vị xuất kho"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Dispatch Order"
+msgstr "Lệnh điều động"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_out_tax_code
@@ -322,25 +590,43 @@ msgstr "Mã số thuế đơn vị xuất"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_out_full_name
-msgid "Dispatcher Person Name"
-msgstr "Họ và tên người xuất hàng"
+msgid "Dispatcher Name"
+msgstr "Người điều động"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_move__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_pos_order__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__display_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_stock_picking__display_name
+msgid "Display Name"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:465
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Document %s is already %s."
 msgstr "Chứng từ %s đã ở trạng thái %s."
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__draft
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
 msgid "Draft"
 msgstr "Dự thảo"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_token_draft
+msgid "Draft Token"
+msgstr "Mã Token nháp"
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:265
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "EINV/%s"
 msgstr "EINV/%s"
 
@@ -350,19 +636,34 @@ msgid "Economic Contract No."
 msgstr "Số hợp đồng kinh tế"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Email Delivery Options"
-msgstr "Tùy chọn gửi email hóa đơn"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_type__5
+msgid "Electronic Ticket"
+msgstr "Vé điện tử"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__inv_series
+msgid "Electronic invoice series"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Email Options"
+msgstr "Tùy chọn gửi email"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__engine_number
-msgid "Engine Number (Số máy)"
+msgid "Engine Number"
 msgstr "Số máy"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Entities"
-msgstr "Đơn vị liên quan"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "Enter OTP code..."
+msgstr "Nhập mã xác thực OTP..."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__13
+msgid "Error adjustment or replacement"
+msgstr "Điều chỉnh hoặc thay thế sai sót"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__exchange_rate
@@ -376,107 +677,181 @@ msgstr "Hạn sử dụng"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_certificate.py:56
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_certificate.py:0
 msgid "Failed to fetch digital certificates from MISA: %s (%s)"
 msgstr "Lỗi lấy chứng thư số từ MISA: %s (%s)"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:657
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Failed to generate preview URL: %s (%s)"
 msgstr "Lỗi tạo đường dẫn xem trước: %s (%s)"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:564
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Failed to generate raw XML: %s (%s)"
 msgstr "Lỗi tạo XML thô: %s (%s)"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:615
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Failed to obtain meInvoice token: %s (%s)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Failed to publish signed XML: %s (%s)"
 msgstr "Lỗi phát hành XML đã ký: %s (%s)"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:117
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:0
 msgid "Failed to sync invoice templates from MISA: %s (%s)"
 msgstr "Lỗi đồng bộ mẫu hóa đơn từ MISA: %s (%s)"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:196
-#, python-format
-msgid "For Replacement (1) or Adjustment (2) invoices, you must specify an Adjust/Replace Reason Code according to Circular 91 Appendix XVII."
-msgstr "Với hóa đơn Thay thế (1) hoặc Điều chỉnh (2), bạn phải chọn Mã lý do theo Phụ lục XVII Thông tư 91."
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid ""
+"For Replacement (1) or Adjustment (2) invoices, you must specify an "
+"Adjust/Replace Reason Code according to Circular 91 Appendix XVII."
+msgstr ""
+"Với hóa đơn Thay thế (1) hoặc Điều chỉnh (2), bạn phải chọn Mã lý do theo "
+"Phụ lục XVII Thông tư 91."
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Generate Raw XML (Token)"
-msgstr "Tạo XML thô "
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__5
+msgid "Goods return adjustment"
+msgstr "Điều chỉnh do trả hàng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Group By"
-msgstr "Nhóm theo"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_search
 msgid "HSM / Remote Sign"
 msgstr "Ký số HSM / Ký từ xa"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_ids
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_certificate__sign_type__2
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__sign_type__2
+msgid "HSM eSign"
+msgstr "Ký số HSM"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_stock_picking__misa_einvoice_ids
 msgid "History of MISA Stock Delivery Notes generated for this picking"
 msgstr "Lịch sử Phiếu xuất kho điện tử MISA lập cho phiếu giao hàng này"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_ids
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_account_bank_statement_line__misa_einvoice_ids
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_account_move__misa_einvoice_ids
 msgid "History of MISA e-Invoice documents generated for this accounting move"
 msgstr "Lịch sử HĐĐT MISA lập cho chứng từ kế toán này"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_ids
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_pos_order__misa_einvoice_ids
 msgid "History of MISA e-Invoices generated for this POS order"
 msgstr "Lịch sử HĐĐT MISA lập cho đơn bán lẻ POS này"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Hospitality"
 msgstr "Khách sạn / Lưu trú"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Hospitality / Utilities"
-msgstr "Khách sạn / Điện nước"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Hospitality and Utilities"
+msgstr "Lưu trú và tiện ích"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_move__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_pos_order__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_stock_picking__id
+msgid "ID"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Identification"
 msgstr "Định danh"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_error
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__inactive
-msgid "Inactive (MISA)"
+msgid "Inactive"
 msgstr "Ngừng dùng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Internal Dispatch Order"
-msgstr "Lệnh điều chuyển nội bộ"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__inactive
+msgid "Inactive on MISA"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__is_inherit_from_old
+msgid "Inherited from old template format"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__2
+msgid "Inspection conclusion adjustment"
+msgstr "Điều chỉnh theo kết luận thanh tra"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__7
+msgid "Insurance fee reduction adjustment"
+msgstr "Điều chỉnh giảm phí bảo hiểm"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__internal_command
-msgid "Internal Order / Reason (Lệnh điều động nội bộ)"
-msgstr "Lệnh điều động nội bộ / Lý do xuất"
+msgid "Internal Command"
+msgstr "Lệnh điều động"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__internal_command_date
@@ -485,8 +860,8 @@ msgstr "Ngày ra lệnh điều động"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__internal_command_owner
-msgid "Internal Order Issuer (Người ra lệnh)"
-msgstr "Người ra lệnh điều động"
+msgid "Internal Order Issuer"
+msgstr "Người ra lệnh"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__internal_command_no
@@ -495,29 +870,28 @@ msgstr "Số lệnh điều động"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/stock_picking.py:62
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/stock_picking.py:0
 msgid "Internal Stock Transfer Order"
 msgstr "Lệnh điều chuyển nội bộ"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_date
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
 msgid "Invoice Date"
 msgstr "Ngày hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_tree
 msgid "Invoice Details"
 msgstr "Chi tiết hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__invoice_system_type
-msgid "Invoice Form Type"
-msgstr "Loại hình hóa đơn"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Invoice Information"
+msgstr "Thông tin hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
 msgid "Invoice Line Detail"
 msgstr "Chi tiết dòng hóa đơn"
 
@@ -533,26 +907,55 @@ msgstr "Tính chất tham chiếu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_series
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__inv_series
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
 msgid "Invoice Series"
 msgstr "Ký hiệu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_series
+msgid "Invoice Series automatically loaded from selected Template"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__template_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__name
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
 msgid "Invoice Template"
 msgstr "Mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.action_misa_invoice_template
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.actions.act_window,name:dn_misa_connector_meinvoice.action_misa_invoice_template
+#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_invoice_template
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_tree
 msgid "Invoice Templates"
 msgstr "Mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__invoice_type
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "Invoice Type"
 msgstr "Loại hóa đơn"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__invoice_type
+msgid "Invoice type parsed from series"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__is_foreign_currency
+msgid "Is Foreign Currency"
+msgstr "Sử dụng ngoại tệ"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__is_pxk
+msgid "Is PXK"
+msgstr "Là phiếu xuất kho"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__issuer
@@ -565,6 +968,11 @@ msgid "Item Code"
 msgstr "Mã hàng"
 
 #. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
+msgid "Item Information"
+msgstr "Thông tin hàng hóa"
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__item_name
 msgid "Item Name"
 msgstr "Tên hàng hóa"
@@ -575,155 +983,222 @@ msgid "Item Type"
 msgstr "Tính chất dòng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__journal_memo
+msgid "Journal Memo"
+msgstr "Ghi chú xuất kho"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__write_uid
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__write_date
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_inherit_from_old
+msgid "Legacy Format"
+msgstr "Định dạng cũ"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Legal Information"
 msgstr "Thông tin pháp lý"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__license_plate
-msgid "License Plate (Biển kiểm soát)"
-msgstr "Biển kiểm soát xe"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__line_number
-msgid "Line No."
-msgstr "Số dòng"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Lot & Expiry"
-msgstr "Lô & Hạn sử dụng"
+msgid "License Plate"
+msgstr "Biển số xe"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__lot_no
-msgid "Lot / Serial Number"
-msgstr "Số lô / Sê-ri"
+msgid "Lot Number"
+msgstr "Số lô"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.document
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
+msgid "Lot and Expiry"
+msgstr "Số lô và hạn dùng"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_einvoice_document
 msgid "MISA Decoupled e-Invoice Document"
 msgstr "Chứng từ Hóa đơn điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.certificate
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_certificate
 msgid "MISA Digital Certificate"
 msgstr "Chứng thư số điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__template_id_misa
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__template_id_misa
 msgid "MISA IPTemplateID"
 msgstr "Mã mẫu"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_move_form_inherit_misa
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_pos_order_form_inherit_misa
 msgid "MISA Invoices"
 msgstr "Hóa đơn MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_picking_form_inherit_misa
 msgid "MISA PXK"
 msgstr "PXK MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_count
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_stock_picking__misa_einvoice_count
 msgid "MISA PXK Count"
 msgstr "Số lượng PXK MISA"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_stock_picking__misa_einvoice_id
+msgid "MISA Stock Delivery Note"
+msgstr "Phiếu xuất kho MISA"
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/stock_picking.py:108
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_id
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/stock_picking.py:0
 msgid "MISA Stock Delivery Note (PXK)"
 msgstr "Phiếu xuất kho điện tử MISA (PXK)"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_stock_picking__misa_einvoice_ids
 msgid "MISA Stock Delivery Notes"
 msgstr "Phiếu xuất kho điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:162
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:0
 msgid "MISA Templates Synchronized"
 msgstr "Đã đồng bộ mẫu hóa đơn MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__transaction_id
-msgid "MISA Transaction ID"
-msgstr "Mã giao dịch MISA"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_user_id
+msgid "MISA User ID"
+msgstr "Mã người dùng MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_bank_statement_line__misa_einvoice_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_move__misa_einvoice_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_pos_order__misa_einvoice_id
 msgid "MISA e-Invoice"
 msgstr "Hóa đơn điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.preview.wizard
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_einvoice_preview_wizard
 msgid "MISA e-Invoice 5-Minute Preview Wizard"
 msgstr "Cửa sổ xem trước HĐĐT MISA (5 phút)"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_count
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_pos_order__misa_einvoice_count
 msgid "MISA e-Invoice Count"
 msgstr "Số lượng HĐĐT MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.document.line
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_einvoice_document_line
 msgid "MISA e-Invoice Detail Line (OriginalInvoiceDetail)"
 msgstr "Dòng chi tiết HĐĐT MISA (OriginalInvoiceDetail)"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/account_move.py:109
-#: addons/dn_misa_connector_meinvoice/models/pos_order.py:110
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/account_move.py:0
+#: code:addons/dn_misa_connector_meinvoice/models/pos_order.py:0
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "MISA e-Invoice Document"
 msgstr "Chứng từ Hóa đơn điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.tax.line
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_einvoice_tax_line
 msgid "MISA e-Invoice Tax Rate Summary Line (TaxRateInfo)"
 msgstr "Dòng tổng hợp thuế suất HĐĐT MISA (TaxRateInfo)"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.invoice.template
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_misa_invoice_template
 msgid "MISA e-Invoice Template"
 msgstr "Mẫu hóa đơn điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_ids
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_bank_statement_line__misa_einvoice_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_move__misa_einvoice_ids
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_pos_order__misa_einvoice_ids
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_tree
 msgid "MISA e-Invoices"
 msgstr "Hóa đơn điện tử MISA"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/account_move.py:36
-#, python-format
-msgid "MISA e-Invoices can only be issued for Customer Invoices or Credit Notes."
-msgstr "Hóa đơn điện tử MISA chỉ có thể phát hành cho Hóa đơn bán hàng hoặc Hóa đơn điều chỉnh/giảm."
+#: code:addons/dn_misa_connector_meinvoice/models/account_move.py:0
+msgid ""
+"MISA e-Invoices can only be issued for Customer Invoices or Credit Notes."
+msgstr ""
+"Hóa đơn điện tử MISA chỉ có thể phát hành cho Hóa đơn bán hàng hoặc Hóa đơn "
+"điều chỉnh/giảm."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_base_url
+msgid "MISA meInvoice API server URL"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_password
+msgid "MISA meInvoice login password"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_username
+msgid "MISA meInvoice login username or email"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:516
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:625
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "MISA publishing returned error: %s - %s"
 msgstr "Phát hành MISA trả về lỗi: %s - %s"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__adjust_replace_reason_code
-msgid "Mandatory from Dec 15, 2026 for adjusted or replaced invoices. Maps to <LDDCTThe> in XML."
-msgstr "Bắt buộc từ 15/12/2026 đối với hóa đơn điều chỉnh/thay thế. Ánh xạ thẻ <LDDCTThe> trong XML."
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid ""
+"MISA requires 2FA verification. Please enter the OTP code and click Verify "
+"2FA."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__clock_infos
-msgid "Meter / Clock Identifiers"
-msgstr "Chỉ số đồng hồ"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__adjust_replace_reason_code
+msgid ""
+"Mandatory from Dec 15, 2026 for adjusted or replaced invoices. Maps to "
+"<LDDCTThe> in XML."
+msgstr ""
+"Bắt buộc từ 15/12/2026 đối với hóa đơn điều chỉnh/thay thế. Ánh xạ thẻ "
+"<LDDCTThe> trong XML."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_ids
+msgid "Messages"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_more_vat_rate
@@ -731,72 +1206,152 @@ msgid "Multiple VAT Rates"
 msgstr "Nhiều thuế suất"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:264
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:37
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid "N/A"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__11
+msgid "Natural gas price adjustment"
+msgstr "Điều chỉnh bán khí thiên nhiên"
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "New"
 msgstr "Mới"
 
 #. module: dn_misa_connector_meinvoice
-#. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:483
-#, python-format
-msgid "No active HSM or remote digital certificate found for company %s. SignType 2 requires a valid HSM certificate."
-msgstr "Không tìm thấy chứng thư số HSM hợp lệ cho công ty %s. Hình thức ký 2 yêu cầu chứng thư HSM."
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid ""
+"No active HSM or remote digital certificate found for company %s. SignType 2"
+" requires a valid HSM certificate."
+msgstr ""
+"Không tìm thấy chứng thư số HSM hợp lệ cho công ty %s. Hình thức ký 2 yêu "
+"cầu chứng thư HSM."
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_certificate
 msgid "No digital certificates registered!"
 msgstr "Chưa có chứng thư số nào được đăng ký!"
 
 #. module: dn_misa_connector_meinvoice
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_einvoice_document
 msgid "No e-Invoice documents generated yet!"
 msgstr "Chưa có chứng từ HĐĐT nào được khởi tạo!"
 
 #. module: dn_misa_connector_meinvoice
+#: model_terms:ir.actions.act_window,help:dn_misa_connector_meinvoice.action_misa_invoice_template
 msgid "No invoice templates synchronized yet!"
 msgstr "Chưa có mẫu hóa đơn nào được đồng bộ!"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/wizard/misa_einvoice_preview_wizard.py:17
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/wizard/misa_einvoice_preview_wizard.py:0
 msgid "No preview URL available."
 msgstr "Không có đường dẫn xem trước."
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:667
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "No preview URL returned by MISA: %s"
 msgstr "MISA không trả về đường dẫn xem trước: %s"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:587
-#, python-format
-msgid "No signed XML found! Please sign the raw XML with your USB Token tool first."
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid ""
+"No signed XML found! Please sign the raw XML with your USB Token tool first."
 msgstr "Chưa có XML đã ký! Vui lòng dùng USB Token để ký tệp XML thô trước."
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_inherit_from_old
-msgid "Old Template Format"
-msgstr "Định dạng mẫu cũ"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__ktt
+msgid "Non-payment"
+msgstr "Không thu tiền"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document_line__item_type__4
+msgid "Note / Description (Ghi chu/dien giai)"
+msgstr "Ghi chú, diễn giải"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_total_amount_oc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_oc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_without_vat_oc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_discount_amount_oc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_sale_amount_oc
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_vat_amount_oc
+msgid "OC"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_otp_code
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "OTP Code"
+msgstr "Mã OTP"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_no
+msgid "Official invoice number returned from MISA upon publishing"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_preview_wizard_form
 msgid "Open in New Tab"
 msgstr "Mở trong tab mới"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Origin & Links"
-msgstr "Nguồn gốc & Liên kết"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Origin Documents"
+msgstr "Chứng từ gốc"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Original Document Info"
-msgstr "Thông tin chứng từ gốc"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__reference_type__0
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Original Invoice"
+msgstr "Hóa đơn gốc"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__org_inv_date
@@ -814,11 +1369,6 @@ msgid "Original Invoice Regulation Type"
 msgstr "Loại quy định hóa đơn gốc"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__origin_einvoice_id
-msgid "Original MISA document being adjusted or replaced"
-msgstr "Chứng từ HĐĐT MISA gốc được điều chỉnh hoặc thay thế"
-
-#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__org_inv_series
 msgid "Original Series"
 msgstr "Ký hiệu hóa đơn gốc"
@@ -834,95 +1384,138 @@ msgid "Original e-Invoice"
 msgstr "Hóa đơn gốc"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__payment_method_name__khac
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_system_type__other
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_type__other
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__tax_authority_code_type__other
+msgid "Other"
+msgstr "Khác"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__pos_order_id
+msgid "POS Order"
+msgstr "Đơn điểm bán"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_certificate__sign_type__5
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__sign_type__5
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_system_type__m
+msgid "POS Register"
+msgstr "Máy tính tiền"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__14
+msgid "POS invoice replacement"
+msgstr "Thay thế hóa đơn máy tính tiền"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__buyer_passport
+msgid "Passport"
+msgstr "Hộ chiếu"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_password
+msgid "Password"
+msgstr "Mật khẩu kết nối"
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__payment_method_name
 msgid "Payment Method"
 msgstr "Hình thức thanh toán"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_petrol
-msgid "Petrol Template"
-msgstr "Mẫu hóa đơn xăng dầu"
+msgid "Petrol Station"
+msgstr "Bán lẻ xăng dầu"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_petrol
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__is_petrol
 msgid "Petrol station invoice template"
 msgstr "Bán lẻ xăng dầu"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__pos_order_id
-msgid "Point of Sale Order"
-msgstr "Đơn điểm bán"
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid ""
+"Please configure ClientID, Tax Code, Username, and Password for meInvoice on"
+" company %s."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Please enter the OTP code before clicking Verify 2FA."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_pos_order
+msgid "Point of Sale Orders"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__view_url
-msgid "Preview / View URL"
-msgstr "Đường dẫn xem trước"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_preview_url
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__preview_url
 msgid "Preview URL"
 msgstr "Đường dẫn xem trước"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_preview_wizard_form
 msgid "Preview e-Invoice"
 msgstr "Xem trước HĐĐT"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Preview e-Invoice (5 min)"
-msgstr "Xem trước HĐĐT (5 phút)"
-
-#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__old_index
-msgid "Previous Meter Index (Chỉ số cũ)"
-msgstr "Chỉ số cũ (Đồng hồ)"
+msgid "Previous Meter Index"
+msgstr "Chỉ số cũ"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Product / Item Information"
-msgstr "Thông tin Hàng hóa / Dịch vụ"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document_line__item_type__2
+msgid "Promotional Item (Khuyen mai)"
+msgstr "Khuyến mại"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Publish Signed XML (Token)"
-msgstr "Phát hành XML đã ký (Token)"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Publish Signed XML"
+msgstr "Phát hành XML đã ký"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Publish e-Invoice (HSM / POS)"
-msgstr "Phát hành HĐĐT (HSM / POS)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_token
+msgid "Publish Token"
+msgstr "Mã Token phát hành"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Publish e-Invoice"
+msgstr "Phát hành hóa đơn"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__published
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
 msgid "Published"
 msgstr "Đã phát hành"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:634
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Published signed XML successfully. InvNo: %s, TransactionID: %s"
 msgstr "Phát hành XML đã ký thành công. Số HĐ: %s, Mã giao dịch: %s"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:536
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Published successfully on MISA meInvoice."
 msgstr "Phát hành thành công lên hệ thống MISA meInvoice."
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:533
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Published successfully on MISA meInvoice. InvNo: %s, TransactionID: %s"
 msgstr "Phát hành thành công lên MISA meInvoice. Số HĐ: %s, Mã giao dịch: %s"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:508
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Publishing failed: %s (%s)"
 msgstr "Phát hành thất bại: %s (%s)"
 
@@ -937,26 +1530,35 @@ msgid "Quantity"
 msgstr "Số lượng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Quantity & Pricing"
-msgstr "Số lượng & Đơn giá"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
+msgid "Quantity and Price"
+msgstr "Số lượng và giá"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__raw_xml
-msgid "Raw Unsigned XML (Token Flow)"
+msgid "Raw XML"
+msgstr "Nội dung XML thô"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__raw_xml_file
+msgid "Raw XML File"
 msgstr "Tệp XML chưa ký"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__raw_xml_filename
+msgid "Raw XML Filename"
+msgstr "Tên tệp XML thô"
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:580
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "Raw XML generated for USB Token signing. TransactionID: %s"
 msgstr "Đã tạo XML thô để ký bằng USB Token. Mã giao dịch: %s"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__adjust_replace_reason_code
-msgid "Reason Code (Circular 91 / Appendix XVII)"
-msgstr "Mã lý do (Thông tư 91 / Phụ lục XVII)"
+msgid "Reason Code"
+msgstr "Lý do điều chỉnh"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__receiver_email
@@ -970,8 +1572,8 @@ msgstr "Tên người nhận"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_in_full_name
-msgid "Receiver Person Name"
-msgstr "Họ và tên người nhận hàng"
+msgid "Receiver Person"
+msgstr "Người tiếp nhận"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_in_address
@@ -980,8 +1582,8 @@ msgstr "Địa chỉ kho nhận hàng"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_in_legal_name
-msgid "Receiving Entity Legal Name (Tên đơn vị nhận)"
-msgstr "Tên đơn vị nhận hàng"
+msgid "Receiving Entity"
+msgstr "Đơn vị nhận hàng"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_in_tax_code
@@ -990,8 +1592,8 @@ msgstr "Mã số thuế đơn vị nhận"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__ref_id
-msgid "Ref ID (GUID)"
-msgstr "Mã Ref ID (GUID)"
+msgid "Ref ID"
+msgstr "Mã định danh"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__name
@@ -999,57 +1601,94 @@ msgid "Reference"
 msgstr "Mã chứng từ"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Reference & Reason (Circular 91 / Appx XVII)"
-msgstr "Tham chiếu & Lý do (TT91 / Phụ lục XVII)"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Related Entities"
+msgstr "Đơn vị liên quan"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Replacement / Adjustment"
-msgstr "Thay thế / Điều chỉnh"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__replaced
+msgid "Replaced"
+msgstr "Đã thay thế"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__reference_type__1
+msgid "Replacement Invoice"
+msgstr "Hóa đơn thay thế"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__invoice_note
+msgid "Replacement Note"
+msgstr "Ghi chú thay thế"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__6
+msgid "Replacement for registered asset return"
+msgstr "Thay thế do trả hàng có đăng ký sở hữu"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
+msgid "Replacement or Adjustment"
+msgstr "Thay thế hoặc điều chỉnh"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
 msgid "Reset to Draft"
 msgstr "Đặt lại về dự thảo"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/pos_order.py:54
-#: addons/dn_misa_connector_meinvoice/models/pos_order.py:71
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/pos_order.py:0
 msgid "Retail Customer"
 msgstr "Khách lẻ"
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/pos_order.py:55
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/pos_order.py:0
 msgid "Retail Store"
 msgstr "Cửa hàng bán lẻ"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__room_no
-msgid "Room / Table No."
+msgid "Room Number"
 msgstr "Số phòng"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__line_number
+msgid "STT"
+msgstr "STT"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_type__2
+msgid "Sales Invoice"
+msgstr "Hóa đơn bán hàng"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_search
 msgid "Search Digital Certificates"
 msgstr "Tìm kiếm chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "Search Invoice Templates"
 msgstr "Tìm kiếm mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Search MISA e-Invoices"
-msgstr "Tìm kiếm HĐĐT MISA"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
+msgid "Search e-Invoices"
+msgstr "Tìm kiếm hóa đơn điện tử"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__receiver_email
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__receiver_email
 msgid "Semicolon-separated emails, max 255 chars"
 msgstr "Danh sách email phân tách bằng dấu chấm phẩy, tối đa 255 ký tự"
 
@@ -1059,19 +1698,10 @@ msgid "Send Email Upon Publishing"
 msgstr "Gửi email cho khách sau khi phát hành"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__is_invoice_summary
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_send_summary
 msgid "Send Summary"
 msgstr "Gửi bảng tổng hợp"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__is_invoice_summary
-msgid "Send Summary to Tax Authority"
-msgstr "Gửi bảng tổng hợp dữ liệu tới CQT"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__sort_order
-msgid "Sequential order starting from 1 (NULL for discount/note)"
-msgstr "Số thứ tự tăng dần từ 1 (để trống với chiết khấu/ghi chú)"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__serial_number
@@ -1079,29 +1709,45 @@ msgid "Serial Number"
 msgstr "Số sê-ri chứng thư số"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Series & Invoice Info"
-msgstr "Thông tin Ký hiệu & Hóa đơn"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Series Parsing"
-msgstr "Bóc tách ký hiệu hóa đơn"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
+msgid "Series Analysis"
+msgstr "Phân tích ký hiệu"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__service_fee_rate
-msgid "Service Fee Rate (%)"
-msgstr "Tỷ lệ phí dịch vụ (%)"
+msgid "Service Fee Rate"
+msgstr "Phí dịch vụ"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__1
+msgid "Settlement value adjustment"
+msgstr "Điều chỉnh giá trị quyết toán"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__sign_type
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__sign_type
 msgid "Sign Type"
 msgstr "Hình thức ký số"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__signed
+msgid "Signed"
+msgstr "Đã ký số"
+
+#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__signed_xml
-msgid "Signed XML (Token Flow)"
+msgid "Signed XML"
+msgstr "Nội dung XML đã ký"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__signed_xml_file
+msgid "Signed XML File"
 msgstr "Tệp XML đã ký"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__signed_xml_filename
+msgid "Signed XML Filename"
+msgstr "Tên tệp XML đã ký"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__sort_order
@@ -1110,100 +1756,125 @@ msgstr "Thứ tự sắp xếp"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__excise_tax_rate
-msgid "Special Consumption Tax Rate (%)"
-msgstr "Thuế suất thuế TTĐB (%)"
+msgid "Special Consumption Tax Rate"
+msgstr "Thuế TTĐB"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document_line__item_type__1
+msgid "Standard Goods / Service (Hang hoa/dich vu)"
+msgstr "Hàng hóa, dịch vụ"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_system_type__t
+msgid "Standard Invoice"
+msgstr "Hóa đơn thường"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__invoice_system_type
+msgid "Standard or POS cash register"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__state
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
 msgid "Status"
 msgstr "Trạng thái"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Stock Delivery Note (PXK)"
-msgstr "Phiếu xuất kho điện tử (PXK)"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/stock_picking.py:70
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/stock_picking.py:0
 msgid "Stock Dispatch Transfer %s"
 msgstr "Lệnh điều chuyển hàng hóa %s"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__journal_memo
-msgid "Stock Memo / Reason"
-msgstr "Lý do xuất kho / Ghi chú kho"
-
-#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__picking_id
-msgid "Stock Picking (Delivery)"
-msgstr "Phiếu xuất kho"
+msgid "Stock Picking"
+msgstr "Phiếu kho"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_total_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_total_amount_oc
 msgid "Stock Total Value"
 msgstr "Tổng giá trị xuất kho"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__stock_total_amount_oc
-msgid "Stock Total Value (OC)"
-msgstr "Tổng giá trị xuất kho "
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__name
 msgid "Subject Name"
 msgstr "Tên chủ thể chứng thư"
 
 #. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_without_vat
+msgid "Subtotal before VAT in Company Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__amount_without_vat_oc
+msgid "Subtotal before VAT in Original Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_certificate.py:100
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Successfully connected to MISA meInvoice and obtained token."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_certificate.py:0
 msgid "Successfully synchronized %s certificate(s) for company %s."
 msgstr "Đã đồng bộ thành công %s chứng thư số cho công ty %s."
 
 #. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:163
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:0
 msgid "Successfully synchronized %s template(s) for company %s."
 msgstr "Đã đồng bộ thành công %s mẫu hóa đơn cho công ty %s."
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Successfully verified meInvoice 2FA and saved publish token."
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
 msgid "Sync Certificates from MISA"
 msgstr "Đồng bộ chứng thư số từ MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
 msgid "Sync Templates from MISA"
 msgstr "Đồng bộ mẫu hóa đơn từ MISA"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__tax_authority_code_type
-msgid "Tax Authority Code Status"
-msgstr "Trạng thái mã CQT"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__invoice_system_type
+msgid "System Type"
+msgstr "Hình thức phát hành"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Tax Category"
-msgstr "Nhóm thuế suất"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_tax_code
+msgid "Tax Code"
+msgstr "Mã số thuế"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_form
 msgid "Tax Rate Line"
 msgstr "Dòng thuế suất"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_tree
 msgid "Tax Rate Summary"
 msgstr "Tổng hợp thuế suất"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Tax Rate Summary (TaxRateInfo)"
-msgstr "Bảng tổng hợp thuế suất (TaxRateInfo)"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__tax_line_ids
@@ -1211,103 +1882,148 @@ msgid "Tax Summary Lines"
 msgstr "Các dòng tổng hợp thuế"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Technical & XML Payloads"
-msgstr "Dữ liệu kỹ thuật & XML"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_form
+msgid "Tax Type"
+msgstr "Loại thuế"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Template Flags"
-msgstr "Đặc tính mẫu hóa đơn"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Technical XML Data"
+msgstr "Dữ liệu kỹ thuật XML"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_template_no
-msgid "Template Form Number"
-msgstr "Mẫu số hóa đơn"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__10
+msgid "Telecom prepaid card adjustment"
+msgstr "Điều chỉnh dịch vụ viễn thông"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:0
+msgid "Template"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
+msgid "Template Attributes"
+msgstr "Thuộc tính mẫu"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__template_id_misa
+msgid "Template Code"
+msgstr "Mã mẫu"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
 msgid "Template Information"
 msgstr "Thông tin Mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__template_name
 msgid "Template Name"
 msgstr "Tên mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__template_name
-msgid "Template Title"
-msgstr "Tiêu đề mẫu hóa đơn"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_template_no
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__inv_template_no
+msgid "Template Number"
+msgstr "Số mẫu hóa đơn"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_more_vat_rate
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__name
+msgid "Template display name and series"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__inv_template_no
+msgid "Template form number"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__is_more_vat_rate
 msgid "Template supports multiple VAT rates"
 msgstr "Nhiều thuế suất"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_invoice_template
-msgid "Templates & Series"
-msgstr "Mẫu số & Ký hiệu hóa đơn"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "Test meInvoice Connection"
+msgstr "Kiểm tra kết nối meInvoice"
 
 #. module: dn_misa_connector_meinvoice
-msgid "This preview link has been generated by MISA meInvoice and is valid for"
-msgstr "Đường dẫn xem trước này được tạo bởi MISA meInvoice và có hiệu lực trong"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_preview_wizard_form
+msgid ""
+"This preview link has been generated by MISA meInvoice and is valid for "
+"<strong>5 minutes</strong>."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_token_expiry
+msgid "Token Expiry"
+msgstr "Hạn Token meInvoice"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_oc
 msgid "Total Amount"
 msgstr "Tổng tiền thanh toán"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_oc
-msgid "Total Amount (OC)"
-msgstr "Tổng tiền thanh toán "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount
+msgid "Total Amount (CC)"
+msgstr "Tổng thanh toán quy đổi"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_discount_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_without_vat_oc
+msgid "Total Before VAT"
+msgstr "Tổng trước thuế"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_without_vat
+msgid "Total Before VAT (CC)"
+msgstr "Tổng trước thuế quy đổi"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_discount_amount_oc
 msgid "Total Discount"
 msgstr "Tổng tiền chiết khấu"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_discount_amount_oc
-msgid "Total Discount (OC)"
-msgstr "Tổng tiền chiết khấu "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_discount_amount
+msgid "Total Discount (CC)"
+msgstr "Tổng chiết khấu quy đổi"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_sale_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_sale_amount_oc
 msgid "Total Sale Amount"
 msgstr "Tổng tiền hàng"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_sale_amount_oc
-msgid "Total Sale Amount (OC)"
-msgstr "Tổng tiền hàng "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_sale_amount
+msgid "Total Sale Amount (CC)"
+msgstr "Tổng tiền hàng quy đổi"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_vat_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_vat_amount_oc
 msgid "Total VAT"
 msgstr "Tổng tiền thuế GTGT"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_vat_amount_oc
-msgid "Total VAT (OC)"
-msgstr "Tổng tiền thuế GTGT "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_vat_amount
+msgid "Total VAT (CC)"
+msgstr "Tổng tiền thuế quy đổi"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_without_vat
-msgid "Total Without VAT"
-msgstr "Tổng tiền chưa thuế GTGT"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__transaction_id
+msgid "Transaction ID"
+msgstr "Mã giao dịch"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__total_amount_without_vat_oc
-msgid "Total Without VAT (OC)"
-msgstr "Tổng tiền chưa thuế GTGT "
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__8
+msgid "Transaction cancellation adjustment"
+msgstr "Điều chỉnh do hủy giao dịch"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Total in words..."
-msgstr "Số tiền viết bằng chữ..."
+#: model:ir.model,name:dn_misa_connector_meinvoice.model_stock_picking
+msgid "Transfer"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__transport_contract_code
@@ -1316,28 +2032,24 @@ msgstr "Số hợp đồng vận chuyển"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__transport
-msgid "Transport Means (Phương tiện vận chuyển)"
+msgid "Transport Means"
 msgstr "Phương tiện vận chuyển"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__transporter_name
-msgid "Transporter Name (Họ tên người vận chuyển)"
-msgstr "Họ tên người vận chuyển"
+msgid "Transporter Name"
+msgstr "Người vận chuyển"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_inherit_from_old
-msgid "True if inherited from old template format"
-msgstr "Định dạng cũ"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "USB Token XML (SignType 1)"
-msgstr "XML cho USB Token (Ký loại 1)"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__ref_id
-msgid "Unique GUID reference sent to MISA for deduplication"
-msgstr "Mã định danh duy nhất"
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_certificate__sign_type__1
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__sign_type__1
+msgid "USB Token"
+msgstr "Chữ ký số Token"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__unit_price
@@ -1350,37 +2062,67 @@ msgid "Unit of Measure"
 msgstr "Đơn vị tính"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "Utilities (Water/Electricity)"
-msgstr "Tiện ích (Điện / Nước)"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_username
+msgid "Username"
+msgstr "Tài khoản kết nối"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "Utilities"
+msgstr "Dịch vụ điện nước"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount_oc
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__vat_amount_oc
 msgid "VAT Amount"
 msgstr "Tiền thuế GTGT"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount_oc
-msgid "VAT Amount (OC)"
-msgstr "Tiền thuế GTGT "
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__vat_amount
+msgid "VAT Amount (CC)"
+msgstr "Tiền thuế GTGT quy đổi"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "VAT Breakdown"
-msgstr "Phân bổ thuế GTGT"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount
+msgid "VAT Amount in Company Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_amount_oc
+msgid "VAT Amount in Original Currency"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
+msgid "VAT Details"
+msgstr "Bảng thuế GTGT"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__invoice_type__1
+msgid "VAT Invoice"
+msgstr "Hóa đơn GTGT"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_rate_name
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__vat_rate_name
 msgid "VAT Rate"
 msgstr "Thuế suất GTGT"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_rate_name
-msgid "VAT Rate Name"
-msgstr "Tên loại thuế suất GTGT"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__vat_rate_name
+msgid ""
+"VAT rate name according to MISA standard (e.g. 0%, 5%, 8%, 10%, KCT, "
+"KHONGTHUE)"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__is_active_cert
+msgid "Valid"
+msgstr "Hiệu lực"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_search
 msgid "Valid Certificates"
 msgstr "Chứng thư số còn hiệu lực"
 
@@ -1390,220 +2132,172 @@ msgid "Valid From"
 msgstr "Hiệu lực từ ngày"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__is_active_cert
-msgid "Valid Status"
-msgstr "Trạng thái hiệu lực"
-
-#. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_certificate__valid_to
 msgid "Valid To"
 msgstr "Hiệu lực đến ngày"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
 msgid "Validity Period"
 msgstr "Thời hạn hiệu lực"
 
 #. module: dn_misa_connector_meinvoice
-#. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:187
-#, python-format
-msgid "When Buyer Tax Code or Buyer Budget Code is provided, both Buyer Legal Name and Buyer Address are strictly required by tax authority regulations."
-msgstr "Khi có Mã số thuế người mua hoặc Mã đơn vị SDNS, quy định thuế bắt buộc phải có đầy đủ Tên pháp lý và Địa chỉ người mua."
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document_line__item_type__5
+msgid "Vehicle / Transportation (Van tai/kinh doanh xe)"
+msgstr "Vận tải, kinh doanh xe"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_invoice_template__is_send_summary
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
+msgid "Vehicle and Transport Details"
+msgstr "Chi tiết xe và vận tải"
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "Verification Successful"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "Verify 2FA"
+msgstr "Xác thực 2FA"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_einvoice_document__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+msgid ""
+"When Buyer Tax Code or Buyer Budget Code is provided, both Buyer Legal Name "
+"and Buyer Address are strictly required by tax authority regulations."
+msgstr ""
+"Khi có Mã số thuế người mua hoặc Mã đơn vị SDNS, quy định thuế bắt buộc phải"
+" có đầy đủ Tên pháp lý và Địa chỉ người mua."
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__active
+msgid "Whether this template is active"
+msgstr ""
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__is_send_summary
 msgid "Whether this template sends summary data to tax authority"
 msgstr "Gửi bảng tổng hợp"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__adjust_replace_reason_code__3
+msgid "Wholesale electricity price adjustment"
+msgstr "Điều chỉnh giá bán buôn điện"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__tax_authority_code_type__c
+msgid "With CQT Code"
+msgstr "Có mã CQT"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
 msgid "With CQT Code (C)"
 msgstr "Có mã của CQT (C)"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_move_form_inherit_misa
-msgid "account.move.form.inherit.misa"
-msgstr "account.move.form.inherit.misa"
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_misa_invoice_template__tax_authority_code_type
+msgid "With or without tax authority code"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_count
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_invoice_template__tax_authority_code_type__k
+msgid "Without CQT Code"
+msgstr "Không mã CQT"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields.selection,name:dn_misa_connector_meinvoice.selection__misa_einvoice_document__state__created
+msgid "XML Created"
+msgstr "Đã tạo XML"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
+msgid "XML Files"
+msgstr "Tệp dữ liệu XML"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_bank_statement_line__misa_einvoice_count
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_account_move__misa_einvoice_count
 msgid "e-Invoice Count"
 msgstr "Số lượng HĐĐT"
 
 #. module: dn_misa_connector_meinvoice
 #: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document_line__document_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_preview_wizard__document_id
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_tax_line__document_id
 msgid "e-Invoice Document"
 msgstr "Chứng từ HĐĐT"
 
 #. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.action_misa_einvoice_document
-msgid "e-Invoice Documents"
-msgstr "Hóa đơn điện tử"
-
-#. module: dn_misa_connector_meinvoice
 #. odoo-python
-#: addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:674
-#, python-format
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
 msgid "e-Invoice Preview"
 msgstr "Xem trước Hóa đơn điện tử"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_einvoice_document
-msgid "e-Invoices & Receipts"
-msgstr "Hóa đơn & Biên lai điện tử"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__inv_series
-msgid "e.g. 1C26TYY, 1C26MYY, 6C26TAA"
-msgstr "Ký hiệu hóa đơn MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice
-msgid "e.g. Hóa đơn GTGT điện tử"
-msgstr "vd: Hóa đơn GTGT điện tử"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.certificate
-msgid "misa.certificate"
-msgstr "Chứng thư số MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_form
-msgid "misa.certificate.form"
-msgstr "Biểu mẫu Chứng thư số MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_tree
-msgid "misa.certificate.list"
-msgstr "Danh sách Chứng thư số MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_certificate_search
-msgid "misa.certificate.search"
-msgstr "Tìm kiếm Chứng thư số MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.document
-msgid "misa.einvoice.document"
-msgstr "Chứng từ Hóa đơn điện tử MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_form
-msgid "misa.einvoice.document.form"
-msgstr "Biểu mẫu Chứng từ HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.document.line
-msgid "misa.einvoice.document.line"
-msgstr "Chi tiết dòng HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_form
-msgid "misa.einvoice.document.line.form"
-msgstr "Biểu mẫu Dòng HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_line_tree
-msgid "misa.einvoice.document.line.list"
-msgstr "Danh sách Dòng HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_tree
-msgid "misa.einvoice.document.list"
-msgstr "Danh sách Hóa đơn điện tử MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_document_search
-msgid "misa.einvoice.document.search"
-msgstr "Tìm kiếm Hóa đơn điện tử MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.preview.wizard
-msgid "misa.einvoice.preview.wizard"
-msgstr "Cửa sổ xem trước HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_preview_wizard_form
-msgid "misa.einvoice.preview.wizard.form"
-msgstr "Biểu mẫu xem trước HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.einvoice.tax.line
-msgid "misa.einvoice.tax.line"
-msgstr "Dòng thuế suất HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_form
-msgid "misa.einvoice.tax.line.form"
-msgstr "Biểu mẫu Dòng thuế suất HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_einvoice_tax_line_tree
-msgid "misa.einvoice.tax.line.list"
-msgstr "Danh sách Dòng thuế suất HĐĐT MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:misa.invoice.template
-msgid "misa.invoice.template"
-msgstr "Mẫu hóa đơn điện tử MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
-msgid "misa.invoice.template.form"
-msgstr "Biểu mẫu Mẫu hóa đơn MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_tree
-msgid "misa.invoice.template.list"
-msgstr "Danh sách Mẫu hóa đơn MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_search
-msgid "misa.invoice.template.search"
-msgstr "Tìm kiếm Mẫu hóa đơn MISA"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_pos_order_form_inherit_misa
-msgid "pos.order.form.inherit.misa"
-msgstr "pos.order.form.inherit.misa"
-
-#. module: dn_misa_connector_meinvoice
-#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_picking_form_inherit_misa
-msgid "stock.picking.form.inherit.misa"
-msgstr "stock.picking.form.inherit.misa"
-
-#. module: dn_misa_connector_meinvoice
-#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_misa_einvoice_document__is_pxk
-msgid "Is PXK (Stock Delivery Note)"
-msgstr "Là phiếu xuất kho (PXK)"
-
-#. module: dn_misa_connector_meinvoice
 #: model:ir.actions.act_window,name:dn_misa_connector_meinvoice.action_misa_einvoice_document
-msgid "Hóa đơn điện tử"
+#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_einvoice_document
+msgid "e-Invoices"
 msgstr "Hóa đơn điện tử"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.actions.act_window,name:dn_misa_connector_meinvoice.action_misa_certificate
-msgid "Chứng thư số"
-msgstr "Chứng thư số"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_misa_invoice_template_form
+msgid "e.g. VAT e-Invoice"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.actions.act_window,name:dn_misa_connector_meinvoice.action_misa_invoice_template
-msgid "Mẫu hóa đơn"
-msgstr "Mẫu hóa đơn"
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/misa_certificate.py:0
+#: code:addons/dn_misa_connector_meinvoice/models/misa_einvoice_document.py:0
+#: code:addons/dn_misa_connector_meinvoice/models/misa_invoice_template.py:0
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "error_message"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_einvoice_document
-msgid "Hóa đơn và biên lai"
-msgstr "Hóa đơn và biên lai"
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "meInvoice 2FA"
+msgstr "Xác thực 2FA meInvoice"
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_certificate
-msgid "Chứng thư số"
-msgstr "Chứng thư số"
+#. odoo-python
+#: code:addons/dn_misa_connector_meinvoice/models/res_company.py:0
+msgid "meInvoice 2FA verification failed: %s (%s)"
+msgstr ""
 
 #. module: dn_misa_connector_meinvoice
-#: model:ir.ui.menu,name:dn_misa_connector_meinvoice.menu_misa_invoice_template
-msgid "Mẫu hóa đơn"
-msgstr "Mẫu hóa đơn"
+#: model:ir.model.fields,field_description:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_base_url
+msgid "meInvoice Base URL"
+msgstr "Đường dẫn meInvoice"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "meInvoice Configuration"
+msgstr "Cấu hình phát hành meInvoice"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "meInvoice Connection"
+msgstr "Kết nối meInvoice"
+
+#. module: dn_misa_connector_meinvoice
+#: model_terms:ir.ui.view,arch_db:dn_misa_connector_meinvoice.view_company_form_inherit_meinvoice
+msgid "meInvoice Credentials"
+msgstr "Thông tin kết nối meInvoice"
+
+#. module: dn_misa_connector_meinvoice
+#: model:ir.model.fields,help:dn_misa_connector_meinvoice.field_res_company__misa_meinvoice_token_expiry
+msgid "meInvoice token expiration time"
+msgstr ""

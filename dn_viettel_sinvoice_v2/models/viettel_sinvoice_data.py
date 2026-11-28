@@ -11,7 +11,7 @@ class ViettelSinvoiceData(models.Model):
 
     @api.model
     def _default_vsi_item_type(self):
-        if self._context.get('default_display_type') in ('line_note', 'line_section'):
+        if self.env.context.get('default_display_type') in ('line_note', 'line_section'):
             return 'ghi_chu'
         return 'hang_hoa'
     
@@ -31,17 +31,17 @@ class ViettelSinvoiceData(models.Model):
             if res.sinvoice_id.currency_id and res.sinvoice_id.currency_id != res.sinvoice_id.company_id.currency_id:
                 currency = res.sinvoice_id.currency_id
                 date = res.sinvoice_id.date
-                price_subtotal_signed = currency._convert(price_subtotal_signed, res.sinvoice_id.company_id.currency_id, res.company_id or res.env.user.company_id, date or fields.Date.today())
+                price_subtotal_signed = currency._convert(price_subtotal_signed, res.sinvoice_id.company_id.currency_id, res.company_id or res.env.company, date or fields.Date.today())
             sign = res.sinvoice_id.type in ['in_refund', 'out_refund'] and -1 or 1
             res.price_subtotal_signed = price_subtotal_signed * sign
 
     @api.model
     def _default_account(self):
-        if self._context.get('company_id'):
-            company = self.env['res.company'].browse(self._context.get('company_id'))
-        if self._context.get('journal_id'):
-            journal = self.env['account.journal'].browse(self._context.get('journal_id'))
-            if self._context.get('type') in ('out_invoice', 'in_refund'):
+        if self.env.context.get('company_id'):
+            company = self.env['res.company'].browse(self.env.context.get('company_id'))
+        if self.env.context.get('journal_id'):
+            journal = self.env['account.journal'].browse(self.env.context.get('journal_id'))
+            if self.env.context.get('type') in ('out_invoice', 'in_refund'):
                 if journal:
                     return journal.default_account_id.id
                 elif company:

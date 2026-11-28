@@ -51,21 +51,22 @@ class VnEinvoiceXml(models.Model):
     xml_file = fields.Binary(string='XML File', attachment=True)
     xml_filename = fields.Char(string='XML Filename')
 
-    seller_tax_code = fields.Char(string='Seller Tax Code', index=True, tracking=True)
-    seller_name = fields.Char(string='Seller Name')
-    invoice_series = fields.Char(string='Invoice Series', index=True)
-    invoice_number = fields.Char(string='Invoice Number', index=True)
-    invoice_date = fields.Date(string='Invoice Date', index=True)
+    seller_tax_code = fields.Char(string='Seller Tax Code', index=True, tracking=True, readonly=True)
+    seller_name = fields.Char(string='Seller Name', readonly=True)
+    invoice_series = fields.Char(string='Invoice Series', index=True, readonly=True)
+    invoice_number = fields.Char(string='Invoice Number', index=True, readonly=True)
+    invoice_date = fields.Date(string='Invoice Date', index=True, readonly=True)
 
     currency_id = fields.Many2one(
         'res.currency',
         string='Currency',
         required=True,
         default=lambda self: self.env.company.currency_id,
+        readonly=True,
     )
-    amount_untaxed = fields.Monetary(string='Untaxed Amount', currency_field='currency_id')
-    amount_tax = fields.Monetary(string='Tax Amount', currency_field='currency_id')
-    amount_total = fields.Monetary(string='Total Amount', currency_field='currency_id')
+    amount_untaxed = fields.Monetary(string='Untaxed Amount', currency_field='currency_id', readonly=True)
+    amount_tax = fields.Monetary(string='Tax Amount', currency_field='currency_id', readonly=True)
+    amount_total = fields.Monetary(string='Total Amount', currency_field='currency_id', readonly=True)
 
     partner_id = fields.Many2one('res.partner', string='Vendor', tracking=True)
     move_id = fields.Many2one('account.move', string='Vendor Bill', copy=False, readonly=True)
@@ -105,6 +106,30 @@ class VnEinvoiceXml(models.Model):
                 rec.name = f"{series}-{number}".strip('-')
             else:
                 rec.name = rec.xml_filename or _('New VN E-Invoice')
+
+    def action_create_vendor(self):
+        """Find existing vendor by tax code (MST) or create a new vendor."""
+        for rec in self:
+            if rec.partner_id:
+                continue
+            tax_code = (rec.seller_tax_code or '').strip()
+            seller_name = (rec.seller_name or '').strip()
+            if not tax_code and not seller_name:
+                raise UserError(_('Seller Tax Code or Seller Name is required to create a vendor.'))
+            partner = False
+            if tax_code:
+                partner = self.env['res.partner'].search([
+                    ('vat', '=', tax_code),
+                    '|', ('company_id', '=', False), ('company_id', '=', rec.company_id.id),
+                ], limit=1)
+            if not partner:
+                partner = self.env['res.partner'].create({
+                    'name': seller_name or tax_code,
+                    'vat': tax_code or False,
+                    'is_company': True,
+                    'supplier_rank': 1,
+                })
+            rec.partner_id = partner
 
     def _get_xml_text(self, node, xpath_expr, default=''):
         if node is None:

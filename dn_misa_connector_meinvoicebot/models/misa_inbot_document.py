@@ -162,11 +162,10 @@ class MisaInbotDocument(models.Model):
     related_line_ids = fields.One2many('misa.inbot.related.line', 'document_id', string='Related Invoices')
     fee_line_ids = fields.One2many('misa.inbot.fee.line', 'document_id', string='Fee Lines')
 
-    _sql_constraints = [
-        ('misa_inbot_invoice_unique',
-         'unique(company_id, invoice_id, is_inbot)',
-         'Invoice ID must be unique per company and direction!'),
-    ]
+    _misa_inbot_invoice_unique = models.Constraint(
+        'UNIQUE(company_id, invoice_id, is_inbot)',
+        'Invoice ID must be unique per company and direction!',
+    )
 
     @api.depends('series', 'invoice_no', 'invoice_date', 'seller_name')
     def _compute_name(self):

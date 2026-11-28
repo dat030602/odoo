@@ -232,19 +232,7 @@ class AccountInvoice(models.Model):
         return True 
 
     def get_partner_address(self, partner):
-        address = ''
-        if partner:
-            if partner.street:
-                address += partner.street
-            if partner.wards_id:
-                address += len(address) > 0 and ', ' + partner.wards_id.name or partner.wards_id.name
-            if partner.district_id:
-                address += len(address) > 0 and ', ' + partner.district_id.name or partner.district_id.name
-            if partner.state_id:
-                address += len(address) > 0 and ', ' + partner.state_id.name or partner.state_id.name
-            if partner.country_id:
-                address += len(address) > 0 and ', ' + partner.country_id.name or partner.country_id.name
-        return address
+        return partner.contact_address_complete or '' if partner else ''
 
     @api.depends('sinvoice_ids', 'sinvoice_ids.sinvoice_line_ids.invoiceNumber')
     def _compute_number_invoice(self):
