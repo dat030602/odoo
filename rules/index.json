@@ -1,0 +1,26 @@
+[
+  {
+    "id": "subagent-routing",
+    "name": "Subagent Routing + Anti-Fabrication",
+    "file": "rules/subagent-routing.md",
+    "description": "MASTER workflow rule. Defines the always-on anti-fabrication gate, skills_index.json lookup, tier classification (Q/T/S/M/L), and planner-first routing. Points to .agents/skills/odoo-routing/SKILL.md for full pipeline rules."
+  },
+  {
+    "id": "coding-style",
+    "name": "Coding Style",
+    "file": "rules/coding-style.md",
+    "description": "General coding style rules: imports at top (stdlib → third-party → local), naming conventions, indentation, and code formatting standards. Apply when writing or reviewing any code."
+  },
+  {
+    "id": "security",
+    "name": "Security Guidelines",
+    "file": "rules/security.md",
+    "description": "Mandatory pre-commit security checklist: no hardcoded secrets, input validation, SQL injection prevention (parameterized queries), XSS prevention, CSRF protection, rate limiting, and safe error messages. Apply to every commit."
+  },
+  {
+    "id": "post-task-report",
+    "name": "Post-Task Report",
+    "file": "rules/post-task-report.md",
+    "description": "Always-on rule mandating that every final report to the user follows .agents/skills/post-task-report/SKILL.md (Vietnamese, concise, exact 6-section structure, and all reporting constraints)."
+  }
+]
