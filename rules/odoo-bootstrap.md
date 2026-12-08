@@ -1,37 +1,37 @@
 ---
 trigger: always_on
-description: Hard gate before any Odoo code work - read the version skill from disk and delegate through invoke_subagent. Does not depend on automatic skill discovery.
+description: Odoo code gate: use indexes to load only the matching version skill and task-specific references, then delegate file changes through planner.
 ---
 
 # Odoo bootstrap (always on)
 
-Applies whether you are chatting directly or acting as coordinator.
+Applies whether chatting directly or coordinating implementation.
 
-## A. Read the version skill before writing Odoo code
+## A. Index-first knowledge loading
 
-Before you write, edit, review or debug ANY Odoo code (Python, XML, JS, CSV), including quick answers in chat:
+`.agents/` is the source of truth; `.claude/` is a mirror. Do not read all skills, references, rules, or subagent definitions.
 
-1. Read `.agents/.env.local` and take `ODOO_VERSION` (e.g. `19.0`).
-2. `view_file` `.agents/skills/odoo-<ODOO_VERSION>/SKILL.md` and `references/api-highlights.md`.
-3. `view_file` the one reference guide that matches the task (model, view, security, ...).
-4. Start your reply with one line: `Skill: odoo-<ODOO_VERSION> (read: <files>)`.
+- Discover applicable rules in `.agents/rules/index.json`, skills in `.agents/skills/index.json` (legacy fallback `.agents/skills_index.json`), and subagents in `.agents/agents/index.json`.
+- Search by task keywords; review complete descriptions and skill risk metadata for matches. Load only selected materials. If paths/index entries are missing or inconsistent, report and verify rather than guessing or scanning everything.
+- Always-on rules still apply when relevant. Do not print unrelated index entries or file listings.
 
-No read, no code. If a skill or file cannot be opened, say so - never fill the gap from memory.
-Odoo APIs not covered by the skill must be checked by grepping the installed `odoo/` and `addons/`.
+## B. Read the version skill before Odoo code work
 
-## B. Delegate with invoke_subagent
+Before writing, editing, reviewing, or debugging Odoo code (Python, XML, JS, CSV), including quick answers:
 
-- Any request that creates or changes files: call `invoke_subagent` with `planner` FIRST, then follow its checklist
-  (EXECUTE = `odoo-coder`, REVIEW = `odoo-code-review`, TEST = `tester`). Do not write the code yourself.
-- Pure questions or explanations about code: you may answer directly, but rule A still applies.
-- Never claim a subagent ran unless `invoke_subagent` was actually called in this session.
+1. Read `.agents/.env.local` and take `ODOO_VERSION`.
+2. Find `odoo-<ODOO_VERSION>` via the skill index and verify its indexed path.
+3. Read only that skill's `SKILL.md`, `references/api-highlights.md`, and the one additional reference guide matching the task.
+4. Start the reply with `Skill: odoo-<ODOO_VERSION> (read: <files>)`.
 
-## C. Mandatory Skill Execution Protocol
+No required read, no code. If a required file cannot be opened, say so—never fill the gap from memory. Verify APIs not covered by the skill by searching installed `odoo/` and `addons/` source.
 
-When activating any skill in `.agents/skills/<skill-name>/`:
+## C. Planner-first delegation
 
-1. **MUST** run `ls -la .agents/skills/<skill-name>/` and `ls -la .agents/skills/<skill-name>/references/` (if it exists) before starting the task — print the file list in the response.
-2. **MUST** read the ENTIRE `SKILL.md` from the first line to the last. If the tool returns `truncated`, continue reading the remaining lines using `StartLine` / `ByteOffset` until the full file is read.
-3. **NEVER** regenerate assets (images, templates, scripts) if they already exist in the skill folder or `references/`.
-4. Before writing code or creating files, **MUST** briefly list the asset files found and confirm they will be reused (no fabrication).
-5. If `SKILL.md` references a file in `references/`, **must read that file** before performing the related work.
+- For any request that changes files, call planner FIRST and follow its checklist. Select later subagents through `.agents/agents/index.json`; invoke only the stages planner specifies. Do not write code yourself.
+- Pure questions/explanations may be answered directly, applying section B as relevant.
+- Never claim a subagent ran unless it was actually invoked.
+
+## D. Selected-skill protocol
+
+When using a skill, first discover it through the index, then read its complete `SKILL.md`. Read only referenced files needed for this task. Reuse relevant existing assets; do not regenerate them. Avoid enumerating or listing unrelated skill assets.

@@ -35,8 +35,8 @@ The `odoo-test` skill folder (`.agents/skills/odoo-test/SKILL.md`), `.agents/.en
 2. **Do not edit production code** (models, views, data, security, manifests). If a test fails because of production code, report it; the coder fixes it. You may edit only `<module>/tests/**` and `odoo-test/scenarios/**`.
 3. **Do not weaken tests to make them pass.** A failing test is information. Change a test only when the requirement changed or the test is demonstrably wrong, and say so in your report.
 4. **You alone start and stop the test server**, and you only stop the one you started (`odoo_test.sh stop`). Never kill other processes, never touch the user's debug instance.
-5. **Verify, do not guess.** Check import paths, model and field names and method signatures in the installed Odoo source before writing tests. Read `ODOO_VERSION` from `.agents/.env.local` (fallback: `odoo/release.py`) and consult `.agents/skills/odoo-${ODOO_VERSION}/` for that version's APIs and patterns.
-6. Project rules in `AGENTS.md` and `.agents/rules/` apply to test code too.
+5. **Verify, do not guess.** Check import paths, model and field names and method signatures in the installed Odoo source before writing tests. Read `ODOO_VERSION` from `.agents/.env.local` (fallback: `odoo/release.py`), find `odoo-<ODOO_VERSION>` via the skill index, and read only the relevant skill files for that version's APIs and patterns.
+6. **Index-first.** Use `.agents/rules/index.json` and `.agents/skills/index.json` (legacy fallback: `.agents/skills_index.json`) to load only applicable project rules and skills; do not read all rule files or skill folders.
 7. **Version-Specific Testing Notes (follow resolved `ODOO_VERSION`):**
    - Security tests must verify model access and record rules/domain restrictions across user groups using `with_user()` (`ir.access` on Odoo 20+; `ir.model.access` + `ir.rule` on Odoo 16–19).
    - Frontend JS tests follow `.agents/skills/odoo-${ODOO_VERSION}/references/odoo-${ODOO_MAJOR}-testing-guide.md` (`@odoo/hoot` on Odoo 18+; QUnit on 16–17).

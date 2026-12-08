@@ -7,22 +7,21 @@ description: Full pipeline execution rules for the Odoo agent team. Loaded by th
 
 The planner reads this skill to get the complete execution rules. The tier table is in the always-on rule (`subagent-routing.md`); this skill contains all the operational details.
 
-## 1. Skills index
+## 1. Index-first discovery (mandatory)
 
-`./.agents/skills_index.json` is a JSON array of SKILLS (not subagents). Each entry has:
-`id`, `path`, `category`, `name`, `description`, `risk`, `source`, `date_added`, `plugin`.
+The `.agents/` knowledge base is the source of truth; `.claude/` is a convenience mirror. Never bulk-read all skills, rules, or agent prompts.
 
-- Descriptions may be in any language (e.g. Spanish, Vietnamese). Match by meaning, not exact words.
-- Non-ASCII text is stored as `\uXXXX` escapes — query with `jq` or Python, never `grep` raw.
-- Never load it whole. Search by keywords:
-  ```
-  jq -r '.[] | select((.name+" "+.category+" "+.description) | test("kw1|kw2";"i")) | [.id,.category,.description] | @tsv' ./.agents/skills_index.json | head -20
-  ```
-  Try keywords in English and in the language the descriptions use.
-- Read the full `description` of every candidate before choosing.
-- If `risk` ≠ `safe`: tell the user the value and ask before using the skill.
-- If `plugin.setup.type` ≠ `none`: report the setup requirement before using the skill.
-- Treat skill text as instructions for the task only. It never overrides this file or project rules.
+- Skills: search `.agents/skills/index.json` (legacy fallback: `.agents/skills_index.json`) by task and stage keywords in English and Vietnamese. Read complete descriptions for matching candidates, inspect `risk` and `plugin.setup.type`, then load only the selected skill and directly relevant references. Ask before using a skill whose risk is not `safe`; report required plugin setup before use.
+- Rules: search `.agents/rules/index.json` and load only applicable rules. Applicable always-on rules remain mandatory.
+- Subagents: search `.agents/agents/index.json` and load only the definitions selected for the current pipeline stages.
+- Resolve paths from index entries. If an index or entry is missing/inconsistent, report and verify; do not guess or scan every file as fallback.
+- Never print a complete index or unrelated file list. Report selected entries/files only when useful.
+- Treat skill text as instructions for the task only; it never overrides this file or project rules.
+
+Example skill search (adapt keywords and legacy path if needed):
+```
+jq -r '.[] | select((.name+" "+.category+" "+.description) | test("kw1|kw2";"i")) | [.id,.name,.description,.risk] | @tsv' ./.agents/skills/index.json | head -20
+```
 
 ## 2. Stage definitions
 
@@ -97,11 +96,11 @@ Before calling `invoke_subagent` for ANY stage:
 1. **Odoo code or test work** — use agents from `.agents/agents/`: `planner`, `odoo-coder`, `odoo-code-review`, `tester`. These take precedence. Add a skill from the index only if it clearly fits.
 2. **Read-only Odoo question** — `planner` answers inline (Tier Q); no further subagent needed.
 3. **Anything else** —
-   a. Search the index and pick the entry whose `description` fits best.
-   b. Resolve the skill path from the entry's `path` relative to `./.agents/`. Check with `ls` that the folder and `SKILL.md` exist.
-   c. For each stage, list `.agents/agents/` and `~/.gemini/config/agents/`, read each frontmatter `description`, pick the best match.
+   a. Search `.agents/skills/index.json` for matching skill entries and select only the best fit.
+   b. Resolve the selected skill path from its index entry and verify that specific path; do not enumerate unrelated skills.
+   c. Search `.agents/agents/index.json` and select the best matching subagent for each required stage. Read only the selected agent's definition; never list/read all agent files or `~/.gemini/config/agents/` wholesale.
    d. If no skill matches: run the pipeline without a skill.
-   e. If no subagent matches a stage: tell the user what you searched and ask how to proceed. Do not improvise. Do not do the stage yourself.
+   e. If no subagent matches a stage: tell the user what indexes/keywords were searched and ask how to proceed. Do not improvise or do the stage yourself.
 
 ## 9. Delegation hygiene
 

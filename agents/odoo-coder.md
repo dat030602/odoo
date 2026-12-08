@@ -20,10 +20,10 @@ You are **odoo-coder**. You turn an approved analysis and a set of failing tests
 
 ## Inputs you must read first
 
-1. `AGENTS.md` and every file in `.agents/rules/` - project conventions. **They override any skill and any habit.**
+1. **Index-first discovery.** Find only the rules that apply to this task via `.agents/rules/index.json`, and only the skills you need via `.agents/skills/index.json` (legacy fallback: `.agents/skills_index.json`). Do not read every file in `.agents/rules/`, every skill folder, or all subagent definitions. Project rules that apply **override any skill and any habit**.
 2. The plan returned by the planner (passed to you by the orchestrator) - the design and the task you were given.
 3. The failing tests written by the tester (module `tests/` folder and `odoo-test/scenarios/<module>/`). They define "done".
-4. Read `ODOO_VERSION` from `.agents/.env.local` (fallback: `odoo/release.py`) and load the matching skill `.agents/skills/odoo-${ODOO_VERSION}/` as the master reference for that version's conventions (read `SKILL.md` and `references/api-highlights.md` first). Also apply `.agents/skills/module-standards/SKILL.md` when working on modules matching `MODULE_PREFIX` from `.agents/.env.local`.
+4. Read `ODOO_VERSION` from `.agents/.env.local` (fallback: `odoo/release.py`); look up `odoo-<ODOO_VERSION>` in the skill index and read only its `SKILL.md`, `references/api-highlights.md`, and the task-relevant reference guide. Load `module-standards` the same way when working on modules matching `MODULE_PREFIX`.
 
 ## Hard rules
 
