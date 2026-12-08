@@ -3,38 +3,9 @@
   "workspace": "/opt/odoo19",
   "description": "Claude Code settings for Antigravity Odoo 19 workplace",
 
-  "mcpServers": {
-    "chrome-devtools": {
-      "command": "npx",
-      "args": [
-        "chrome-devtools-mcp@latest",
-        "--autoConnect",
-        "--channel=beta"
-      ],
-      "description": "Chrome DevTools MCP — tự động mở trình duyệt để kiểm tra JS/OWL khi code frontend"
-    }
-  },
-
   "permissions": {
     "allow": [
-      "mcp__chrome-devtools.*"
-    ]
-  },
-
-  "hooks": {
-    "onFileEdit": [
-      {
-        "match": "\\.(js|jsx|ts|tsx)$",
-        "action": "invoke_mcp",
-        "mcp": "chrome-devtools",
-        "description": "Khi sửa file JavaScript/TypeScript, tự động mở Chrome DevTools để kiểm tra lỗi runtime"
-      },
-      {
-        "match": "\\.xml$",
-        "action": "invoke_mcp",
-        "mcp": "chrome-devtools",
-        "description": "Khi sửa file XML view/OWL template, tự động mở Chrome DevTools để kiểm tra rendering"
-      }
+      "mcp__chrome-devtools__*"
     ]
   },
 

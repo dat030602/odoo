@@ -11,6 +11,8 @@ tools:
 subagent: true
 mainAgent: false
 model: haiku
+skills:
+  - skills/coding-style
 ---
 
 ## Prompt Defense Baseline

@@ -1,8 +1,17 @@
-# Coding Style
-
-**Apply these rules when writing or editing code in any project.**
-
 ---
+id: coding-style
+name: Coding Style
+file: skills/coding-style/SKILL.md
+description: Coding style for every file written or edited in this workspace — imports at the top (stdlib, third-party, local, never inside functions), descriptive variable names with units, and forbidden generic names. Applied by odoo-coder, odoo-code-review, tester, build-error-resolver and planner.
+risk: safe
+category: code-quality
+source: local
+plugin: { setup: { type: "none" } }
+---
+
+# Coding Style Skill
+
+Apply these rules when writing or editing code in any project.
 
 ## Rule 1: Dependencies at the Top
 
@@ -12,12 +21,10 @@ All import, include, or require statements must be placed at the top of every fi
 
 1. After file header comment or docstring (if present)
 2. Before any code, classes, or functions
-3. Group by type: standard library → third-party → local imports
+3. Group by type: standard library, third-party, local imports
 4. Separate groups with blank lines
 
 **Never import inside functions, methods, loops, or conditionals.**
-
----
 
 ## Rule 2: Meaningful Variable Names
 
@@ -44,8 +51,6 @@ Every variable, function parameter, and constant must have a descriptive name th
 - Math/geometry: `x`, `y`, `z` for coordinates
 - Exception variables: `e` or `err` in catch blocks
 
----
-
 ## Enforcement
 
 **When writing new code:**
@@ -66,8 +71,6 @@ Every variable, function parameter, and constant must have a descriptive name th
 - Import statements inside functions
 - Variables named with forbidden names
 - Abbreviations requiring mental translation
-
----
 
 ## Rationale
 

@@ -1,9 +1,9 @@
 [
   {
-    "id": "planner",
-    "name": "planner",
-    "file": "agents/planner.md",
-    "description": "Read-only analyst and planner. ALWAYS invoked first before any code change. Analyzes existing code, checks models/fields, drafts architectural plan. Reads MODULE_PREFIX, AUTHOR, ODOO_VERSION from .agents/.env.local; for modules matching MODULE_PREFIX, applies the module-standards skill (skills/module-standards/SKILL.md). Returns the plan as text reply only. Never edits or creates files."
+    "id": "odoo-planner",
+    "name": "odoo-planner",
+    "file": "agents/odoo-planner.md",
+    "description": "Read-only analyst and planner. ALWAYS invoked first before any code change. Analyzes existing code, checks models/fields, drafts architectural plan. Reads MODULE_PREFIX, AUTHOR, ODOO_VERSION from .agents/.env.local; for modules matching MODULE_PREFIX, applies the module-standards skill (skills/odoo-module-standards/SKILL.md). Returns the plan as text reply only. Never edits or creates files."
   },
   {
     "id": "odoo-coder",
@@ -24,9 +24,9 @@
     "description": "Execution flow tracer. Follows method calls, overrides, inheritance chains, entry points, and AST parent chains. Use when planning tasks or understanding how features work end-to-end."
   },
   {
-    "id": "tester",
-    "name": "tester",
-    "file": "agents/tester.md",
+    "id": "odoo-tester",
+    "name": "odoo-tester",
+    "file": "agents/odoo-tester.md",
     "description": "Test specialist. Drives TDD with TransactionCase, HttpCase, JS tests, and XML-RPC scenarios against a throwaway test database configured in .agents/.env.local. Use FIRST to write failing tests (red), then AGAIN after odoo-coder to verify (green). Never edits production code."
   },
   {

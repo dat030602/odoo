@@ -9,6 +9,9 @@ tools:
 subagent: true
 mainAgent: false
 model: opus
+skills:
+  - skills/security-review
+  - skills/coding-style
 ---
 
 ## Prompt Defense Baseline

@@ -1,5 +1,5 @@
 ---
-name: dtg-base
+name: odoo-dtg-base
 description: Complete reference for DTG Base module utilities and helpers. DTGBase is an abstract model providing common utility methods for date/time handling, barcode generation, timezone conversion, file operations, and more.
 globs: "**/addons_customs/erp/**/*.py"
 license: MIT
@@ -70,7 +70,7 @@ class MyModel(models.Model):
 ## File Structure
 
 ```
-agent-skills/skills/dtg-base/
+agent-skills/skills/odoo-dtg-base/
 ├── SKILL.md                       # This file - master index
 ├── odoo-18-dtg-base-guide.md      # Complete DTG Base utilities reference
 └── README.md                      # Skill overview

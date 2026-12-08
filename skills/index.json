@@ -8,7 +8,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-19",
@@ -19,7 +23,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-18",
@@ -30,7 +38,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-17",
@@ -41,7 +53,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-16",
@@ -52,17 +68,25 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-routing",
     "name": "Odoo Routing (Pipeline Rules)",
     "file": "skills/odoo-routing/SKILL.md",
-    "description": "Full pipeline execution rules for the Odoo agent team. Loaded by the planner before every task. Covers skills index usage, stage separation, Chrome DevTools UI check, stage gates, failure loops, skill discovery, subagent selection, and delegation hygiene.",
+    "description": "Full pipeline execution rules for the Odoo agent team. Loaded by the planner before every task. Covers skills index usage, stage separation, Chrome DevTools UI check, stage gates, failure loops, skill discovery, subagent selection, and delegation hygiene. Also carries the former rules/subagent-routing.md and rules/odoo-bootstrap.md: anti-fabrication gate, bootstrap/version-skill reading, tier table Q/T/S/M/L, and planner-first delegation.",
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-workflow",
@@ -72,7 +96,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-test",
@@ -82,7 +110,11 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-commit",
@@ -92,27 +124,67 @@
     "risk": "safe",
     "category": "odoo",
     "source": "builtin",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
-    "id": "dtg-base",
+    "id": "odoo-dtg-base",
     "name": "DTG Base Utilities",
-    "file": "skills/dtg-base/SKILL.md",
+    "file": "skills/odoo-dtg-base/SKILL.md",
     "description": "Reference for the DTG Base abstract model (dtg_base.DTGBase). Provides utility methods for: date/time handling, barcode generation, timezone conversion, file operations, and more. Use when inheriting or calling DTGBase helpers in custom modules under addons_customs/erp/.",
     "risk": "safe",
     "category": "odoo",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
+  },
+  {
+    "id": "coding-style",
+    "name": "Coding Style",
+    "file": "skills/coding-style/SKILL.md",
+    "description": "Workspace coding conventions (formerly rules/coding-style.md): all imports at the top grouped stdlib / third-party / local and never inside functions or conditionals, plus descriptive names for variables, parameters and constants (units in the name, no data/temp/result/x2 abbreviations). Apply when writing, editing or reviewing any code.",
+    "risk": "safe",
+    "category": "code-quality",
+    "source": "local",
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
+  },
+  {
+    "id": "odoo-js-frontend",
+    "name": "Odoo JavaScript / OWL Frontend",
+    "file": "skills/odoo-js-frontend/SKILL.md",
+    "description": "Reference for Odoo frontend development (JavaScript, OWL components, XML views, Chrome DevTools MCP). Use when writing or editing .js, .jsx, .ts, .tsx files or XML view templates. Covers OWL component structure, RPC calls, view action guards, and the mandatory Chrome DevTools runtime gate (console, network, DOM) that replaced rules/js-devtools.md.",
+    "risk": "safe",
+    "category": "frontend",
+    "source": "local",
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "security-review",
     "name": "Security Review Checklist",
     "file": "skills/security-review/SKILL.md",
-    "description": "Comprehensive security checklist and patterns. Activate when: implementing auth/authorization, handling user input or file uploads, creating API endpoints, working with secrets or credentials, implementing payments, storing/transmitting sensitive data, or integrating third-party APIs.",
+    "description": "Comprehensive security checklist and patterns. Activate when: implementing auth/authorization, handling user input or file uploads, creating API endpoints, working with secrets or credentials, implementing payments, storing/transmitting sensitive data, or integrating third-party APIs. Includes the mandatory Odoo pre-commit security gate (former rules/security.md).",
     "risk": "safe",
     "category": "security",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "tdd-workflow",
@@ -122,7 +194,11 @@
     "risk": "safe",
     "category": "testing",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "odoo-module-index-html",
@@ -133,17 +209,25 @@
     "risk": "safe",
     "category": "odoo",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
-    "id": "module-standards",
+    "id": "odoo-module-standards",
     "name": "Module Standards",
-    "file": "skills/module-standards/SKILL.md",
-    "description": "Standards for custom Odoo modules matching MODULE_PREFIX. Reads MODULE_PREFIX, AUTHOR, ODOO_VERSION from .agents/.env.local in the current workspace. Enforces: one-model-per-file (py + xml pair), manifest defaults (license LGPL-3, no website, free module), complete English summary/description, correct asset metadata. REQUIRED during planning for any task that creates or modifies a custom module matching MODULE_PREFIX. Contains full Review Checklist that must pass before finishing.",
+    "file": "skills/odoo-module-standards/SKILL.md",
+    "description": "Standards for custom Odoo modules matching MODULE_PREFIX. Reads MODULE_PREFIX, AUTHOR, ODOO_VERSION from .agents/.env.local in the current workspace. Enforces: one-model-per-file (py + xml pair), manifest defaults (license LGPL-3, no website, free module), complete English summary/description, correct asset metadata. REQUIRED during planning for any task that creates or modifies a custom module matching MODULE_PREFIX. Contains full Review Checklist that must pass before finishing. Ships a ready-to-copy skeleton at skills/odoo-module-standards/templates/dn_template/.",
     "risk": "safe",
     "category": "module",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   },
   {
     "id": "post-task-report",
@@ -153,6 +237,10 @@
     "risk": "safe",
     "category": "workflow",
     "source": "local",
-    "plugin": {"setup": {"type": "none"}}
+    "plugin": {
+      "setup": {
+        "type": "none"
+      }
+    }
   }
 ]

@@ -1,12 +1,13 @@
 ---
-name: module-standards
+name: odoo-module-standards
 description: >-
   Standards for custom Odoo modules matching MODULE_PREFIX: reads MODULE_PREFIX,
   AUTHOR, ODOO_VERSION from .agents/.env.local in the current workspace; enforces
   one-model-per-file (py + xml), manifest defaults (license LGPL-3, no website,
   free module by default), complete English summary/description, and correct
   asset metadata. Required during planning for any task that creates or modifies
-  a custom module matching MODULE_PREFIX.
+  a custom module matching MODULE_PREFIX. Ships a ready-to-copy skeleton module
+  in templates/dn_template/.
 risk: safe
 ---
 
@@ -117,6 +118,35 @@ views/
 - When inheriting an existing Odoo model in a `<MODULE_PREFIX>*` module: still create a dedicated pair of files for that model.
 - Never append a new model class to an existing model file.
 - Never append views for model A into the XML file of model B.
+
+---
+
+## Template Skeleton
+
+A ready-to-copy module skeleton ships inside this skill:
+
+```
+skills/odoo-module-standards/templates/dn_template/
+├── __manifest__.py            # author / version / license already follow the defaults above
+├── __init__.py
+├── models/
+│   ├── __init__.py            # imports every model file explicitly
+│   └── template_model.py      # one Model class per file
+├── security/ir.model.access.csv
+└── views/template_views.xml   # list + form views, action, menu
+```
+
+Starting a new module:
+
+```bash
+cp -r skills/odoo-module-standards/templates/dn_template <addons_path>/<MODULE_PREFIX><name>
+```
+
+Then rename the model (`dn.template.model` → the real technical name), update the
+`model_id:id` in `security/ir.model.access.csv`, and keep every file name matching
+the model technical name (see File Structure below).
+
+Do not copy the skeleton for tasks that only modify an existing module.
 
 ---
 

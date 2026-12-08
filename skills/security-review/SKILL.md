@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides comprehensive security checklist and patterns.
+description: Use this skill when adding authentication, handling user input, working with secrets, creating API endpoints, or implementing payment/sensitive features. Provides the mandatory pre-commit security gate (no hardcoded secrets, validated input, parameterized SQL, XSS/CSRF, authz, rate limiting, safe error messages) plus the full security checklist and patterns. Formerly rules/security.md.
 license: MIT
 ---
 
@@ -8,6 +8,54 @@ license: MIT
 
 > All code involving auth/input/secrets/payment must go through this checklist.
 > Detailed code patterns (Bad vs Good) for each vulnerability: see `references/vulnerability-patterns.md`.
+
+## Odoo Pre-Commit Security Gate (mandatory)
+
+Run before ANY commit in this workspace:
+
+- [ ] No hardcoded secrets (API keys, passwords, tokens)
+- [ ] All user inputs validated
+- [ ] SQL injection prevention (parameterized queries)
+- [ ] XSS prevention (sanitized HTML)
+- [ ] CSRF protection enabled
+- [ ] Authentication/authorization verified
+- [ ] Rate limiting on all endpoints
+- [ ] Error messages don't leak sensitive data
+
+### Secret management
+
+```typescript
+// NEVER: hardcoded secret
+const apiKey = "sk-proj-xxxxx"
+
+// ALWAYS: environment variable, fail fast when absent
+const apiKey = process.env.OPENAI_API_KEY
+if (!apiKey) {
+  throw new Error('OPENAI_API_KEY not configured')
+}
+```
+
+```python
+# NEVER: hardcoded secret
+api_key = "sk-proj-xxxxx"
+
+# ALWAYS: environment variable, fail fast when absent
+import os
+
+api_key = os.environ.get("OPENAI_API_KEY")
+if not api_key:
+    raise RuntimeError("OPENAI_API_KEY not configured")
+```
+
+### Security response protocol
+
+If a security issue is found:
+
+1. STOP immediately.
+2. Hand the change to the `security-reviewer` subagent.
+3. Fix CRITICAL issues before continuing.
+4. Rotate any exposed secret.
+5. Re-read the rest of the module for the same pattern.
 
 ## When to Activate
 

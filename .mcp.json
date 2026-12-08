@@ -1,4 +1,3 @@
-
 {
   "mcpServers": {
     "chrome-devtools": {
@@ -7,6 +6,103 @@
         "chrome-devtools-mcp@latest",
         "--autoConnect",
         "--channel=beta"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
+        "/opt/odoo19",
+        "/opt/.claude"
+      ]
+    },
+    "git": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "mcp-server-git==2026.12.5",
+        "mcp-server-git",
+        "--repository",
+        "/opt/odoo19"
+      ]
+    },
+    "fetch": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "mcp-server-fetch==2026.12.5",
+        "mcp-server-fetch"
+      ]
+    },
+    "time": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "mcp-server-time==2026.12.5",
+        "mcp-server-time",
+        "--local-timezone",
+        "Asia/Ho_Chi_Minh"
+      ]
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory@2.2.3"
+      ]
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking@2.2.1"
+      ]
+    },
+    "sqlite": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "mcp-server-sqlite==2025.4.25",
+        "mcp-server-sqlite",
+        "--db-path",
+        "/opt/odoo19/dev.sqlite"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--headless"
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres@0.6.2",
+        "${ODOO_DB_URL}"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@4.9.8"
+      ]
+    },
+    "markitdown": {
+      "command": "pipx",
+      "args": [
+        "run",
+        "--spec",
+        "markitdown-mcp==0.0.1a9",
+        "markitdown-mcp"
       ]
     }
   }

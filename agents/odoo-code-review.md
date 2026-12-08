@@ -11,6 +11,8 @@ mainAgent: false
 model: opus
 skills:
   - skills/odoo-19.0
+  - skills/coding-style
+  - skills/security-review
 ---
 
 # Odoo Code Review
@@ -24,7 +26,7 @@ Review Odoo code changes against clear criteria, identify risks, and score using
 Before reviewing, resolve `ODOO_VERSION` (one of `16.0`, `17.0`, `18.0`, `19.0`, `20.0`) in this order. Stop at the first one that succeeds:
 
 1. **Explicit argument** passed to the agent invocation (e.g. `odoo_version: "20.0"`) or stated by the user.
-2. **Workspace config**: `ODOO_VERSION` in `.agents/.env.local` (in the current workspace root) or the Odoo version stated in `CLAUDE.md` / `AGENTS.md`.
+2. **Workspace config**: `ODOO_VERSION` in `.claude/.env.local` (workspace root `/opt`) or the Odoo version stated in `/opt/CLAUDE.md`.
 3. **The odoo-workflow helper**: the `version` line of `python3 <helper> env`, where `<helper>` is the `helper` the invocation passes (with its flags) or the newest `~/.claude/plugins/cache/unclecat-agent-skills/agent-skills/*/skills/odoo-workflow/scripts/odoo_trace.py`. It reads `.claude/odoo.json`, `.odoo-version`, `.claude/launch.json` and the conf the way step 4 describes. Exit 2 (`SETUP ERROR`, for example a version in `.claude/odoo.json` or `.odoo-version` that disagrees with `odoo/release.py`): stop and ask.
 4. **Without the helper**: `grep -n "^version_info" <odoo_root>/odoo/release.py` (`(18, 0, ...)` → `18.0`) in the core located by `odoo_root` in `.claude/odoo.json`, the `odoo-bin` configuration in `.claude/launch.json` whose addons path covers the cwd, or the one `*.conf` whose uncommented `addons_path` covers the cwd, searched from the parent directory upwards (each level and its subdirectories; Odoo ignores `#` / `;` comment lines). An `odoo_version` in `.claude/odoo.json` or the first line of a `.odoo-version` file (cwd or nearest parent) must match it.
 5. **Serie-prefixed manifest versions**: only `version` values (`'version'` or `"version"` keys) in workspace `__manifest__.py` files with four or five parts that start with the serie (`18.0.1.0`, `18.0.1.0.0`, `20.0.1.0.0`). Ignore short versions such as `'1.2'` or `'1.0.3'`; never count leading numbers.
