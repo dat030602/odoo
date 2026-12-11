@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_shift_hours" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.shift.hours</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <block title="Shift Hours" name="shift_hours_settings">
+                    <setting string="Default Shift Mode" company_dependent="1" help="Default shift calculation mode for the company.">
+                        <field name="shift_mode"/>
+                    </setting>
+                    <setting string="Override Native Overtime" company_dependent="1" help="Use shift segment boundaries to compute overtime hours instead of native overtime rulesets when a shift is active.">
+                        <field name="override_native_overtime"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

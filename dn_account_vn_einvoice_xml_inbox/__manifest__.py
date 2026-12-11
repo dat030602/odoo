@@ -11,7 +11,7 @@ Vietnamese E-Invoice (Circular 78/2021/TT-BTC & Decree 123/2020/ND-CP) XML Inbox
 - Handles KCT/KKKNT tax labels and mixed-sign adjustment invoices
 - Creates draft vendor bills (account.move)
     """,
-    'author': 'Majorbird',
+    'author': 'Dyan',
     'license': 'LGPL-3',
     'images': ['static/description/banner.png'],
     'depends': ['account', 'purchase', 'stock', 'uom', 'mail'],

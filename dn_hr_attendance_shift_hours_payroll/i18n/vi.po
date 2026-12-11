@@ -1,0 +1,143 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dn_hr_attendance_shift_hours_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 01:42+0000\n"
+"PO-Revision-Date: 2026-11-29 01:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model,name:dn_hr_attendance_shift_hours_payroll.model_hr_shift_type
+msgid "Attendance Shift Type"
+msgstr "Loại ca chấm công"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__holiday_work_entry_type_id
+msgid "Holiday Work Entry Type"
+msgstr "Loại công ngày lễ"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_payslip__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__night_work_entry_type_id
+msgid "Night Work Entry Type"
+msgstr "Loại công ca đêm"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__overtime_work_entry_type_id
+msgid "Overtime Work Entry Type"
+msgstr "Loại công tăng ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__gap_paid_work_entry_type_id
+msgid "Paid Gap Work Entry Type"
+msgstr "Loại công khoảng nghỉ có lương"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model,name:dn_hr_attendance_shift_hours_payroll.model_hr_payslip
+msgid "Pay Slip"
+msgstr "Phiếu lương"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_payroll.hr_shift_type_view_form_inherit_payroll
+msgid "Payroll"
+msgstr "Bảng lương"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_payroll.hr_shift_type_view_form_inherit_payroll
+msgid "Payroll Integration"
+msgstr "Tích hợp bảng lương"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__regular_work_entry_type_id
+msgid "Regular Work Entry Type"
+msgstr "Loại công tiêu chuẩn"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,display_code:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_gap_paid
+msgid "SG"
+msgstr "SG"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,display_code:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_holiday
+msgid "SH"
+msgstr "SH"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,display_code:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_night
+msgid "SN"
+msgstr "SN"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,display_code:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_overtime
+msgid "SO"
+msgstr "SO"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,display_code:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_regular
+msgid "SR"
+msgstr "SR"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,name:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_holiday
+msgid "Shift Holiday Hours"
+msgstr "Giờ ngày lễ theo ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,name:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_night
+msgid "Shift Night Hours"
+msgstr "Giờ làm đêm theo ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,name:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_overtime
+msgid "Shift Overtime Hours"
+msgstr "Giờ tăng ca theo ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,name:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_gap_paid
+msgid "Shift Paid Gap Hours"
+msgstr "Giờ khoảng nghỉ có lương theo ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:hr.work.entry.type,name:dn_hr_attendance_shift_hours_payroll.work_entry_type_shift_regular
+msgid "Shift Regular Hours"
+msgstr "Giờ tiêu chuẩn theo ca"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__use_shift_payroll
+msgid "Use Shift Hours in Payroll"
+msgstr "Dùng giờ theo ca trong bảng lương"
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model:ir.model.fields,help:dn_hr_attendance_shift_hours_payroll.field_hr_shift_type__use_shift_payroll
+msgid ""
+"When enabled, payslip worked days are computed from attendance shift hour "
+"lines instead of standard work entries."
+msgstr ""
+"Khi bật, ngày công trên phiếu lương được tính từ chi tiết giờ làm theo ca "
+"thay vì mục công tiêu chuẩn."
+
+#. module: dn_hr_attendance_shift_hours_payroll
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_payroll.hr_shift_type_view_form_inherit_payroll
+msgid "Work Entry Type Mapping"
+msgstr "Ánh xạ loại công"

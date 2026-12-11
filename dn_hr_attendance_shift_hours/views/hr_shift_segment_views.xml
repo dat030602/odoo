@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_shift_segment_view_list" model="ir.ui.view">
+        <field name="name">hr.shift.segment.list</field>
+        <field name="model">hr.shift.segment</field>
+        <field name="arch" type="xml">
+            <list string="Shift Segments">
+                <field name="sequence" widget="handle"/>
+                <field name="shift_type_id"/>
+                <field name="name"/>
+                <field name="hour_from" widget="float_time"/>
+                <field name="hour_to" widget="float_time"/>
+                <field name="day_offset"/>
+                <field name="is_overnight"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_shift_segment_view_form" model="ir.ui.view">
+        <field name="name">hr.shift.segment.form</field>
+        <field name="model">hr.shift.segment</field>
+        <field name="arch" type="xml">
+            <form string="Shift Segment">
+                <sheet>
+                    <group>
+                        <field name="shift_type_id"/>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="hour_from" widget="float_time"/>
+                        <field name="hour_to" widget="float_time"/>
+                        <field name="day_offset"/>
+                        <field name="is_overnight"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
+

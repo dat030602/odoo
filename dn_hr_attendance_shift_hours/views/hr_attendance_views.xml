@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attendance_tree_inherit_shift_hours" model="ir.ui.view">
+        <field name="name">hr.attendance.list.inherit.shift.hours</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="shift_type_id" optional="show"/>
+                <field name="work_date" optional="show"/>
+                <field name="regular_hours" widget="float_time" optional="hidden"/>
+                <field name="night_hours" widget="float_time" optional="show"/>
+                <field name="break_hours" widget="float_time" optional="hidden"/>
+                <field name="paid_hours" widget="float_time" optional="show"/>
+                <field name="weighted_hours" widget="float_time" optional="show"/>
+                <field name="shift_anomaly" optional="hidden"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_attendance_view_form_inherit_shift_hours" model="ir.ui.view">
+        <field name="name">hr.attendance.form.inherit.shift.hours</field>
+        <field name="model">hr.attendance</field>
+        <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='check_out']" position="after">
+                <field name="shift_type_id"/>
+                <field name="work_date"/>
+                <field name="shift_anomaly"/>
+            </xpath>
+            <xpath expr="//field[@name='worked_hours']" position="after">
+                <field name="regular_hours" widget="float_time"/>
+                <field name="night_hours" widget="float_time"/>
+                <field name="break_hours" widget="float_time"/>
+                <field name="paid_hours" widget="float_time"/>
+                <field name="weighted_hours" widget="float_time"/>
+            </xpath>
+            <xpath expr="//sheet/group" position="after">
+                <separator string="Shift Hours Breakdown" invisible="not hours_line_ids"/>
+                <field name="hours_line_ids" readonly="1" invisible="not hours_line_ids">
+                    <list>
+                        <field name="work_date"/>
+                        <field name="line_type"/>
+                        <field name="hours" widget="float_time"/>
+                        <field name="multiplier"/>
+                        <field name="weighted_hours" widget="float_time"/>
+                        <field name="is_holiday"/>
+                        <field name="has_leave_overlap"/>
+                    </list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

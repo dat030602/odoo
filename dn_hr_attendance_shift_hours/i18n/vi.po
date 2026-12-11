@@ -1,0 +1,571 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dn_hr_attendance_shift_hours
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 01:42+0000\n"
+"PO-Revision-Date: 2026-11-29 01:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__active
+msgid "Active"
+msgstr "Hoạt động"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_search
+msgid "Archived"
+msgstr "Đã lưu trữ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_hr_attendance
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__attendance_id
+msgid "Attendance"
+msgstr "Chấm công"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.view_company_form_inherit_shift_hours
+msgid "Attendance Shift Hours"
+msgstr "Giờ làm theo ca chấm công"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_hr_attendance_hours_line
+msgid "Attendance Shift Hours Line"
+msgstr "Chi tiết giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_hr_shift_segment
+msgid "Attendance Shift Segment"
+msgstr "Phân đoạn ca chấm công"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_hr_shift_type
+msgid "Attendance Shift Type"
+msgstr "Loại ca chấm công"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__break_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__break_hours
+msgid "Break Hours"
+msgstr "Giờ nghỉ giữa ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__night_workdate_basis__calendar_day
+msgid "Calendar Day"
+msgstr "Ngày theo lịch"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__code
+msgid "Code"
+msgstr "Mã"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_res_company
+msgid "Companies"
+msgstr "Công ty"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__company_id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__company_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_search
+msgid "Company"
+msgstr "Công ty"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_res_config_settings
+msgid "Config Settings"
+msgstr "Cài đặt cấu hình"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__create_uid
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__create_uid
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__create_uid
+msgid "Created by"
+msgstr "Được tạo bởi"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__create_date
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__create_date
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__create_date
+msgid "Created on"
+msgstr "Được tạo vào"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__day_offset
+msgid "Day Offset"
+msgstr "Độ lệch ngày"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,help:dn_hr_attendance_shift_hours.field_hr_shift_segment__day_offset
+msgid ""
+"Day offset relative to the shift start date (0 for same day, 1 for next "
+"day)."
+msgstr ""
+"Độ lệch ngày so với ngày bắt đầu ca (0 cho cùng ngày, 1 cho ngày hôm sau)."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_company__shift_mode
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_config_settings__shift_mode
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.res_config_settings_view_form_inherit_shift_hours
+msgid "Default Shift Mode"
+msgstr "Chế độ ca mặc định"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.res_config_settings_view_form_inherit_shift_hours
+msgid "Default shift calculation mode for the company."
+msgstr "Chế độ tính giờ ca mặc định cho công ty."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,help:dn_hr_attendance_shift_hours.field_hr_employee__shift_type_id
+msgid "Default shift configuration used for attendance hour calculations."
+msgstr "Cấu hình ca mặc định dùng để tính giờ chấm công."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_company__display_name
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__rounding_mode__down
+msgid "Down"
+msgstr "Làm tròn xuống"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance__shift_anomaly__early_out
+msgid "Early Check-Out"
+msgstr "Về sớm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model,name:dn_hr_attendance_shift_hours.model_hr_employee
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__employee_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__hour_from
+msgid "From Hour"
+msgstr "Từ giờ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "General"
+msgstr "Chung"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Generate Working Schedule"
+msgstr "Tạo lịch làm việc"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Grace & Rounding"
+msgstr "Thời gian du di & Làm tròn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__grace_in_minutes
+msgid "Grace In (Minutes)"
+msgstr "Du di vào ca (phút)"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__grace_out_minutes
+msgid "Grace Out (Minutes)"
+msgstr "Du di tan ca (phút)"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance_hours_line__line_type__holiday
+msgid "Holiday"
+msgstr "Ngày lễ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__mult_holiday
+msgid "Holiday Multiplier"
+msgstr "Hệ số ngày lễ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__hours
+msgid "Hours"
+msgstr "Số giờ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__hours_line_ids
+msgid "Hours Breakdown"
+msgstr "Bảng phân bổ giờ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_employee__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_company__id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__write_uid
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__write_uid
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__write_uid
+msgid "Last Updated by"
+msgstr "Cập nhật lần cuối bởi"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__write_date
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__write_date
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__write_date
+msgid "Last Updated on"
+msgstr "Cập nhật lần cuối vào"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance__shift_anomaly__late_in
+msgid "Late Check-In"
+msgstr "Đi muộn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__has_leave_overlap
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Leave Overlap"
+msgstr "Trùng ngày nghỉ phép"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Line Type"
+msgstr "Loại dòng"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__split_max_gap_hours
+msgid "Max Paid Gap Hours"
+msgstr "Số giờ nghỉ giữa ca có lương tối đa"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance__shift_anomaly__missing_checkout
+msgid "Missing Check-Out"
+msgstr "Quên chấm công ra"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__shift_mode__multi
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__res_company__shift_mode__multi
+msgid "Multi-Shift"
+msgstr "Đa ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__multiplier
+msgid "Multiplier"
+msgstr "Hệ số"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Multipliers & Break"
+msgstr "Hệ số & Nghỉ giữa ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__rounding_mode__nearest
+msgid "Nearest"
+msgstr "Gần nhất"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance_hours_line__line_type__night
+msgid "Night"
+msgstr "Ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__night_end_hour
+msgid "Night End Hour"
+msgstr "Giờ kết thúc ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__night_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Night Hours"
+msgstr "Giờ làm đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__mult_night
+msgid "Night Multiplier"
+msgstr "Hệ số làm đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__shift_mode__night_only
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__res_company__shift_mode__night_only
+msgid "Night Shift"
+msgstr "Ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Night Shift Rules"
+msgstr "Quy tắc ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__night_start_hour
+msgid "Night Start Hour"
+msgstr "Giờ bắt đầu ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__night_workdate_basis
+msgid "Night Work Date Basis"
+msgstr "Căn cứ ngày công ca đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.constraint,message:dn_hr_attendance_shift_hours.constraint_hr_shift_type_check_night_hours
+msgid "Night start and end hours must be between 0 and 24."
+msgstr "Giờ bắt đầu và giờ kết thúc ca đêm phải nằm trong khoảng từ 0 đến 24."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance__shift_anomaly__none
+msgid "None"
+msgstr "Không có"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__shift_mode__off
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__res_company__shift_mode__off
+msgid "Off (Odoo Default)"
+msgstr "Tắt (Mặc định Odoo)"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance__shift_anomaly__overlap_office
+msgid "Overlap Office"
+msgstr "Trùng giờ hành chính"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__is_overnight
+msgid "Overnight"
+msgstr "Qua đêm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.res_config_settings_view_form_inherit_shift_hours
+msgid "Override Native Overtime"
+msgstr "Ghi đè tăng ca mặc định"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_company__override_native_overtime
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_res_config_settings__override_native_overtime
+msgid "Override Native Overtime with Shift Calculation"
+msgstr "Ghi đè tăng ca mặc định bằng tính toán theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance_hours_line__line_type__overtime
+msgid "Overtime"
+msgstr "Tăng ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__mult_overtime
+msgid "Overtime Multiplier"
+msgstr "Hệ số tăng ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance_hours_line__line_type__gap_paid
+msgid "Paid Gap"
+msgstr "Khoảng nghỉ có lương"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__paid_hours
+msgid "Paid Hours"
+msgstr "Giờ tính lương"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__split_gap_paid
+msgid "Pay Gap Between Segments"
+msgstr "Trả lương khoảng nghỉ giữa các phân đoạn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__is_holiday
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Public Holiday"
+msgstr "Ngày nghỉ lễ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_attendance_hours_line__line_type__regular
+msgid "Regular"
+msgstr "Giờ tiêu chuẩn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__mult_regular
+msgid "Regular Multiplier"
+msgstr "Hệ số giờ tiêu chuẩn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__rounding_minutes
+msgid "Rounding Increment (Minutes)"
+msgstr "Bước làm tròn (phút)"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__rounding_mode
+msgid "Rounding Mode"
+msgstr "Kiểu làm tròn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__name
+msgid "Segment Name"
+msgstr "Tên phân đoạn"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.constraint,message:dn_hr_attendance_shift_hours.constraint_hr_shift_segment_check_segment_hours
+msgid "Segment hours must be between 0 and 24."
+msgstr "Giờ của phân đoạn phải nằm trong khoảng từ 0 đến 24."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__sequence
+msgid "Sequence"
+msgstr "Trình tự"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__shift_anomaly
+msgid "Shift Anomaly"
+msgstr "Bất thường ca làm"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.res_config_settings_view_form_inherit_shift_hours
+msgid "Shift Hours"
+msgstr "Giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.actions.act_window,name:dn_hr_attendance_shift_hours.action_hr_attendance_hours_line
+#: model:ir.ui.menu,name:dn_hr_attendance_shift_hours.menu_hr_attendance_hours_line
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_list
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_view_form_inherit_shift_hours
+msgid "Shift Hours Breakdown"
+msgstr "Chi tiết giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__shift_mode
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_search
+msgid "Shift Mode"
+msgstr "Chế độ ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__name
+msgid "Shift Name"
+msgstr "Tên ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__shift_overtime_hours
+msgid "Shift Overtime Hours"
+msgstr "Giờ tăng ca theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__regular_hours
+msgid "Shift Regular Hours"
+msgstr "Giờ tiêu chuẩn theo ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_segment_view_form
+msgid "Shift Segment"
+msgstr "Phân đoạn ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__segment_ids
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_segment_view_list
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Shift Segments"
+msgstr "Các phân đoạn ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__night_workdate_basis__shift_start
+msgid "Shift Start Date"
+msgstr "Ngày bắt đầu ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__shift_type_id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_employee__shift_type_id
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__shift_type_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Shift Type"
+msgstr "Loại ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.actions.act_window,name:dn_hr_attendance_shift_hours.action_hr_shift_type
+#: model:ir.ui.menu,name:dn_hr_attendance_shift_hours.menu_hr_shift_type
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_list
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_search
+msgid "Shift Types"
+msgstr "Các loại ca"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.constraint,message:dn_hr_attendance_shift_hours.constraint_hr_shift_type_check_multipliers
+msgid "Shift multipliers must be non-negative."
+msgstr "Các hệ số ca không được âm."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__shift_mode__split_only
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__res_company__shift_mode__split_only
+msgid "Split Shift"
+msgstr "Ca gãy"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "Split Shift Rules"
+msgstr "Quy tắc ca gãy"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_segment__hour_to
+msgid "To Hour"
+msgstr "Đến giờ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_list
+msgid "Total Hours"
+msgstr "Tổng số giờ"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_list
+msgid "Total Weighted Hours"
+msgstr "Tổng giờ quy đổi"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__line_type
+msgid "Type"
+msgstr "Loại"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours.selection__hr_shift_type__rounding_mode__up
+msgid "Up"
+msgstr "Làm tròn lên"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.res_config_settings_view_form_inherit_shift_hours
+msgid ""
+"Use shift segment boundaries to compute overtime hours instead of native "
+"overtime rulesets when a shift is active."
+msgstr ""
+"Sử dụng ranh giới phân đoạn ca để tính giờ tăng ca thay cho bộ quy tắc tăng "
+"ca mặc định của hệ thống khi ca đang hoạt động."
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__weighted_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__weighted_hours
+msgid "Weighted Hours"
+msgstr "Giờ quy đổi"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance__work_date
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_attendance_hours_line__work_date
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_attendance_hours_line_view_search
+msgid "Work Date"
+msgstr "Ngày công"
+
+#. module: dn_hr_attendance_shift_hours
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours.field_hr_shift_type__resource_calendar_id
+msgid "Working Schedule"
+msgstr "Lịch làm việc"
+
+#. module: dn_hr_attendance_shift_hours
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours.hr_shift_type_view_form
+msgid "e.g. Night Shift 22:00-06:00"
+msgstr "VD: Ca đêm 22:00-06:00"

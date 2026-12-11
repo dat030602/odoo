@@ -1,0 +1,234 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* dn_hr_attendance_shift_hours_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 01:42+0000\n"
+"PO-Revision-Date: 2026-11-29 01:45+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__attendance_id
+msgid "Attendance"
+msgstr "Chấm công"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_graph
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_pivot
+msgid "Attendance Shift Hours Analysis"
+msgstr "Phân tích giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model,name:dn_hr_attendance_shift_hours_report.model_hr_attendance_shift_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_list
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Attendance Shift Hours Report"
+msgstr "Báo cáo giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.actions.act_window,help:dn_hr_attendance_shift_hours_report.action_hr_attendance_shift_report
+msgid ""
+"Attendance shift hours breakdowns (regular, night, paid gap, overtime, and "
+"holiday) will appear here."
+msgstr ""
+"Chi tiết giờ làm theo ca (giờ tiêu chuẩn, ca đêm, khoảng nghỉ có lương, "
+"tăng ca và ngày lễ) sẽ hiển thị tại đây."
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__break_hours
+msgid "Break Hours"
+msgstr "Giờ nghỉ giữa ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__company_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Company"
+msgstr "Công ty"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__department_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Department"
+msgstr "Phòng ban"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__shift_anomaly__early_out
+msgid "Early Check-Out"
+msgstr "Về sớm"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__employee_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Employee"
+msgstr "Nhân viên"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__line_type__holiday
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Holiday"
+msgstr "Ngày lễ"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__hours
+msgid "Hours"
+msgstr "Số giờ"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__id
+msgid "ID"
+msgstr "ID"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__shift_anomaly__late_in
+msgid "Late Check-In"
+msgstr "Đi muộn"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__has_leave_overlap
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Leave Overlap"
+msgstr "Trùng ngày nghỉ phép"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__line_type
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Line Type"
+msgstr "Loại dòng"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__shift_anomaly__missing_checkout
+msgid "Missing Check-Out"
+msgstr "Quên chấm công ra"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__multiplier
+msgid "Multiplier"
+msgstr "Hệ số"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "My Attendances"
+msgstr "Chấm công của tôi"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "My Team"
+msgstr "Nhóm của tôi"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__line_type__night
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Night"
+msgstr "Ca đêm"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.actions.act_window,help:dn_hr_attendance_shift_hours_report.action_hr_attendance_shift_report
+msgid "No shift hours data found"
+msgstr "Không tìm thấy dữ liệu giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__shift_anomaly__none
+msgid "None"
+msgstr "Không có"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__shift_anomaly__overlap_office
+msgid "Overlap Office"
+msgstr "Trùng giờ hành chính"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__line_type__overtime
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Overtime"
+msgstr "Tăng ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__overtime_hours
+msgid "Overtime Hours"
+msgstr "Giờ tăng ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__line_type__gap_paid
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Paid Gap"
+msgstr "Khoảng nghỉ có lương"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__paid_hours
+msgid "Paid Hours"
+msgstr "Giờ tính lương"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__is_holiday
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Public Holiday"
+msgstr "Ngày nghỉ lễ"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields.selection,name:dn_hr_attendance_shift_hours_report.selection__hr_attendance_shift_report__line_type__regular
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Regular"
+msgstr "Giờ tiêu chuẩn"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__shift_anomaly
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Shift Anomaly"
+msgstr "Bất thường ca làm"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.actions.act_window,name:dn_hr_attendance_shift_hours_report.action_hr_attendance_shift_report
+#: model:ir.ui.menu,name:dn_hr_attendance_shift_hours_report.menu_hr_attendance_shift_report
+msgid "Shift Hours Analysis"
+msgstr "Phân tích giờ làm theo ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__shift_type_id
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Shift Type"
+msgstr "Loại ca"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_list
+msgid "Total Hours"
+msgstr "Tổng số giờ"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_list
+msgid "Total Weighted Hours"
+msgstr "Tổng giờ quy đổi"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__weighted_hours
+msgid "Weighted Hours"
+msgstr "Giờ quy đổi"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "With Anomaly"
+msgstr "Có bất thường"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__work_date
+#: model_terms:ir.ui.view,arch_db:dn_hr_attendance_shift_hours_report.hr_attendance_shift_report_view_search
+msgid "Work Date"
+msgstr "Ngày công"
+
+#. module: dn_hr_attendance_shift_hours_report
+#: model:ir.model.fields,field_description:dn_hr_attendance_shift_hours_report.field_hr_attendance_shift_report__worked_hours
+msgid "Worked Hours"
+msgstr "Giờ đã làm"

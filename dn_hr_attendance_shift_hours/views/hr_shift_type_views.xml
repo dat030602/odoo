@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_shift_type_view_list" model="ir.ui.view">
+        <field name="name">hr.shift.type.list</field>
+        <field name="model">hr.shift.type</field>
+        <field name="arch" type="xml">
+            <list string="Shift Types">
+                <field name="name"/>
+                <field name="code" optional="show"/>
+                <field name="shift_mode"/>
+                <field name="night_workdate_basis" optional="show"/>
+                <field name="break_hours" widget="float_time" optional="show"/>
+                <field name="mult_night" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_shift_type_view_form" model="ir.ui.view">
+        <field name="name">hr.shift.type.form</field>
+        <field name="model">hr.shift.type</field>
+        <field name="arch" type="xml">
+            <form string="Shift Type">
+                <header>
+                    <button name="action_generate_calendar"
+                            type="object"
+                            string="Generate Working Schedule"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Night Shift 22:00-06:00"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="general_config" string="General">
+                            <field name="code"/>
+                            <field name="shift_mode"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group name="multipliers_config" string="Multipliers &amp; Break">
+                            <field name="break_hours" widget="float_time"/>
+                            <field name="mult_regular"/>
+                            <field name="mult_night"/>
+                            <field name="mult_overtime"/>
+                            <field name="mult_holiday"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group name="night_config" string="Night Shift Rules" invisible="shift_mode not in ('night_only', 'multi')">
+                            <field name="night_workdate_basis"/>
+                            <field name="night_start_hour" widget="float_time"/>
+                            <field name="night_end_hour" widget="float_time"/>
+                        </group>
+                        <group name="split_config" string="Split Shift Rules" invisible="shift_mode not in ('split_only', 'multi')">
+                            <field name="split_gap_paid"/>
+                            <field name="split_max_gap_hours" widget="float_time" invisible="not split_gap_paid"/>
+                        </group>
+                        <group name="grace_rounding_config" string="Grace &amp; Rounding">
+                            <field name="grace_in_minutes"/>
+                            <field name="grace_out_minutes"/>
+                            <field name="rounding_minutes"/>
+                            <field name="rounding_mode"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="segments" string="Shift Segments">
+                            <field name="segment_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                    <field name="day_offset"/>
+                                    <field name="is_overnight" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_shift_type_view_search" model="ir.ui.view">
+        <field name="name">hr.shift.type.search</field>
+        <field name="model">hr.shift.type</field>
+        <field name="arch" type="xml">
+            <search string="Shift Types">
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group name="group_by">
+                    <filter string="Shift Mode" name="group_shift_mode" context="{'group_by': 'shift_mode'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_shift_type" model="ir.actions.act_window">
+        <field name="name">Shift Types</field>
+        <field name="res_model">hr.shift.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_shift_type_view_search"/>
+    </record>
+
+    <menuitem id="menu_hr_shift_type"
+              name="Shift Types"
+              parent="hr_attendance.menu_hr_attendance_configuration"
+              action="action_hr_shift_type"
+              sequence="20"
+              groups="hr_attendance.group_hr_attendance_manager"/>
+</odoo>
+

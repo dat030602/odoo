@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_inherit_shift_hours" model="ir.ui.view">
+        <field name="name">res.company.form.inherit.shift.hours</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Attendance Shift Hours" name="shift_hours_group">
+                    <field name="shift_mode"/>
+                    <field name="override_native_overtime"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
